@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 660 342" width="660" height="342" role="img" aria-labelledby="title desc">
+<title id="title">兩次合併的方向</title>
+<desc id="desc">組員先將 B 合入 main 成為 D。我將 D 合入自己的 C 得到 E。組員審查後，E 再合入 main 成為 F。</desc>
+<rect width="660" height="342" rx="16" fill="#fafafa"/>
+<g fill="#191919" font-family="Arial, Noto Sans CJK TC, sans-serif">
+<g font-size="23" font-weight="bold"><text x="26" y="60">組員</text><text x="26" y="145">main</text><text x="26" y="234">ethan</text></g>
+<g stroke="#252525" stroke-width="3.6" fill="none">
+<path d="M146 137H595M146 137C192 137 180 52 232 52S278 137 330 137M146 137C192 137 180 226 232 226H462C528 226 532 137 595 137M330 137C394 137 397 226 462 226"/>
+</g>
+<path fill="#252525" d="M404 193l-20-10 17-12Z M535 170l-2 22-17-12Z"/>
+<g stroke="#191919" stroke-width="3" fill="white"><circle cx="146" cy="137" r="21"/><circle cx="232" cy="52" r="21"/><circle cx="232" cy="226" r="21"/><circle cx="330" cy="137" r="21"/></g>
+<circle cx="462" cy="226" r="22"/><circle cx="595" cy="137" r="22"/>
+<g font-size="23" font-weight="bold" text-anchor="middle"><text x="146" y="145">A</text><text x="232" y="60">B</text><text x="232" y="234">C</text><text x="330" y="145">D</text><text x="462" y="234" fill="white">E</text><text x="595" y="145" fill="white">F</text></g>
+<g font-size="21"><text x="304" y="60">組員先合併 PR #1</text><text x="513" y="100">合併 PR #2</text></g>
+<path stroke="#bbb" d="M25 269H635"/>
+<g font-size="22" font-weight="bold"><text x="26" y="313">D → E　我解決衝突</text><text x="336" y="313">E → F　團隊採用整合結果</text></g>
+</g></svg>

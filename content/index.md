@@ -38,7 +38,7 @@ date: 2026-12-17
 
 ## 04｜DevOps
 
-- Git
+- [[git-merge-conflict|Git 合併衝突｜存檔後，為什麼還要 git add？]]
 - GitHub Actions
 - Docker
 - Kubernetes

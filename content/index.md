@@ -1,8 +1,55 @@
 ﻿---
-title: Welcome to Quartz
-date: 2026-12-16
+title: Ethan's Engineering Notebook
 ---
 
-This is a blank Quartz installation.
-See the [documentation](https://quartz.jzhao.xyz) for how to get started.
+# Cloud Infrastructure & DevOps
 
+歡迎來到我的技術學習筆記。
+
+這裡記錄我從網路基礎、Linux 系統管理，
+一路學習到雲端架構、DevOps 與 SRE 的過程。
+
+每篇文章盡量包含架構、原理、實作與故障排除。
+
+---
+
+## 01｜Linux 系統管理
+
+- Linux 基礎操作
+- 使用者與權限管理
+- Shell Script
+- 系統故障排除
+
+## 02｜Network 網路工程
+
+- TCP/IP
+- VLAN
+- Routing
+- OSPF
+- VPN
+- Cisco Packet Tracer
+
+## 03｜Cloud 雲端架構
+
+- AWS
+- Google Cloud
+- [[SAA和ACE差在哪|SAA 和 ACE 差在哪]]
+
+## 04｜DevOps
+
+- Git
+- GitHub Actions
+- Docker
+- Kubernetes
+- Terraform
+
+## 05｜實作專案
+
+- [[我的學習部落格會怎麼運作]]
+- [[三站筆記]]
+
+---
+
+## About Me
+
+[[關於我]]

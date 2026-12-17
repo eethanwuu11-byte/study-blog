@@ -1,5 +1,6 @@
 ﻿---
 title: Ethan's Engineering Notebook
+date: 2026-12-17
 ---
 
 # Cloud Infrastructure & DevOps

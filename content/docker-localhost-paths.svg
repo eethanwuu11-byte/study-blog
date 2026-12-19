@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 440" width="720" height="440" role="img" aria-labelledby="title desc">
+<title id="title">同一個 localhost，從哪裡出發？</title>
+<desc id="desc">主機透過 8080 轉送到 Web。Checker 連 localhost 只會回到自己。改用 Compose 服務名稱後，Checker 能直接連 Web 的 80。</desc>
+<rect width="720" height="440" rx="14" fill="#fafafa"/>
+<g font-family="Arial, 'Noto Sans CJK TC', sans-serif" fill="#181818">
+<g font-size="19" font-weight="bold"><text x="24" y="39">請求從哪裡出發？</text><text x="519" y="39">實際抵達哪裡？</text></g>
+<path d="M24 56H696M24 176H696M24 296H696" stroke="#c8c8c8" stroke-width="1.6"/>
+<g fill="#222"><rect x="24" y="86" width="145" height="58" rx="7"/><rect x="24" y="206" width="145" height="58" rx="7"/><rect x="24" y="326" width="145" height="58" rx="7"/></g>
+<g font-size="22" font-weight="bold" fill="#fff" text-anchor="middle"><text x="96" y="123">主機</text><text x="96" y="243">Checker</text><text x="96" y="363">Checker</text></g>
+<g fill="white" stroke="#202020" stroke-width="2.2"><rect x="518" y="80" width="178" height="71" rx="7"/><rect x="518" y="200" width="178" height="71" rx="7" stroke-dasharray="6 4"/><rect x="518" y="320" width="178" height="71" rx="7"/></g>
+<g fill="none" stroke="#222" stroke-width="3"><path d="M169 115H509M169 355H509"/><path d="M169 235H509" stroke-dasharray="7 6"/></g>
+<path d="M516 115l-14-8v16zM516 235l-14-8v16zM516 355l-14-8v16z" fill="#222"/>
+<g text-anchor="middle" font-size="22" font-weight="bold" font-family="'DejaVu Sans Mono',monospace"><text x="342" y="102">localhost:8080</text><text x="342" y="222">localhost:8080</text><text x="342" y="342">cxcxc-web:80</text></g>
+<g text-anchor="middle" font-size="19"><text x="342" y="145">主機埠轉送</text><text x="342" y="265">連到自己的回送介面</text><text x="342" y="385">同網路的服務名稱</text></g>
+<g text-anchor="middle" font-size="20" font-weight="bold"><text x="607" y="109">Web :80</text><text x="607" y="136">HTTP 200</text><text x="607" y="229">Checker :8080</text><text x="607" y="256">curl 000</text><text x="607" y="349">Web :80</text><text x="607" y="376">HTTP 200</text></g>
+</g></svg>

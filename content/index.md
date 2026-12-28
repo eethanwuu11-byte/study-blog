@@ -39,8 +39,9 @@ date: 2026-12-17
 ## 04｜DevOps
 
 - [[git-merge-conflict|Git 合併衝突｜存檔後，為什麼還要 git add？]]
-- GitHub Actions
+- [[ci-cd-build-test|GitHub Actions 兩次紅燈：少一個引號，和少一行 title，差在哪裡？]]
 - [[docker-localhost|Docker 兩個容器都在運作，為什麼網站卻連不上？]]
+- [[docker-lifecycle|Docker 容器停掉再啟動，還是同一個嗎？]]
 - Kubernetes
 - Terraform
 

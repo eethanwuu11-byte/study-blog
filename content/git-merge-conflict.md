@@ -118,3 +118,9 @@ git status
 第一次 Pull 拿到組員先合併的 D，第二次 Pull 拿到全組確認過的 F。這次本機顯示 `Fast-forward`，因為 D 已經是 F 的祖先，本機的 `main` 只要往前移就好。
 
 我原本以為，兩個分支的檔案要改得一模一樣，衝突才會消失。後來看懂 E 才發現，當時 `main` 只有一筆，`add-ethan` 有兩筆，Git 已經可以合併了。**我需要確認的是，兩筆該留下的資料，有沒有一起進到下一個版本。**
+
+## 一分鐘圖解
+
+<video controls playsinline preload="none" poster="https://eethanwuu11-byte.github.io/study-blog/static/minute/git.jpg" src="https://eethanwuu11-byte.github.io/study-blog/static/minute/git.mp4" aria-label="解完衝突，為什麼還要 git add？，一分鐘中文旁白與繁體中文字幕" style="width:100%;height:auto;aspect-ratio:16/9;display:block;background:#122e40;border-radius:10px"></video>
+
+<a href="https://eethanwuu11-byte.github.io/study-blog/static/minute/git.mp4" target="_blank" rel="noopener">單獨播放影片</a>　01:00 · 中文旁白 · 繁中字幕

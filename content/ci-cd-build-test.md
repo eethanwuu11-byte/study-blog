@@ -131,3 +131,9 @@ done
 5. **把部署與讀者驗收分開。** 前者看 Actions，後者實際打開頁面核對。
 
 兩次畫面最後都寫著 `exit code 1`。真正幫我找到答案的，是往上多讀一行，看看哪個程式在讀哪一份檔案，又是哪條規則讓它停下來。
+
+## 一分鐘圖解
+
+<video controls playsinline preload="none" poster="https://eethanwuu11-byte.github.io/study-blog/static/minute/ci.jpg" src="https://eethanwuu11-byte.github.io/study-blog/static/minute/ci.mp4" aria-label="兩次紅燈，先查哪裡？，一分鐘中文旁白與繁體中文字幕" style="width:100%;height:auto;aspect-ratio:16/9;display:block;background:#122e40;border-radius:10px"></video>
+
+<a href="https://eethanwuu11-byte.github.io/study-blog/static/minute/ci.mp4" target="_blank" rel="noopener">單獨播放影片</a>　01:00 · 中文旁白 · 繁中字幕

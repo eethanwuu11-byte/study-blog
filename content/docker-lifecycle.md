@@ -63,3 +63,9 @@ docker compose -f compose.cxcxc.yaml ps -a -q cxcxc-web
 延伸閱讀　[Docker 兩個容器都在運作，為什麼網站卻連不上？](https://eethanwuu11-byte.github.io/study-blog/docker-localhost)
 
 Docker 官方文件　[stop](https://docs.docker.com/reference/cli/docker/compose/stop/) · [up](https://docs.docker.com/reference/cli/docker/compose/up/) · [ps](https://docs.docker.com/reference/cli/docker/compose/ps/) · [down](https://docs.docker.com/reference/cli/docker/compose/down/) · [資料儲存](https://docs.docker.com/engine/storage/)
+
+## 一分鐘圖解
+
+<video controls playsinline preload="none" poster="https://eethanwuu11-byte.github.io/study-blog/static/minute/life.jpg" src="https://eethanwuu11-byte.github.io/study-blog/static/minute/life.mp4" aria-label="重啟後，還是原來的容器嗎？，一分鐘中文旁白與繁體中文字幕" style="width:100%;height:auto;aspect-ratio:16/9;display:block;background:#122e40;border-radius:10px"></video>
+
+<a href="https://eethanwuu11-byte.github.io/study-blog/static/minute/life.mp4" target="_blank" rel="noopener">單獨播放影片</a>　01:00 · 中文旁白 · 繁中字幕

@@ -121,3 +121,9 @@ R5 後來把兩個查詢拆開計時。三輪唯讀檢查中，有一輪 STS 超
 **我的結論是，20 輪都有收據，13 輪實際執行了握手，13 輪都成功。另 7 輪的遊戲連線狀態仍然未知。** 這份結果無法換算成玩家在這 10 分鐘裡的可用率。這次也沒有測試玩家登入和地圖載入。
 
 下次我會先替 STS 和 EC2 分別記下步驟名稱、耗時、結束碼與錯誤類型，避免把憑證或完整回應寫進日誌。這樣再看到一筆 P2，就能從紀錄查出問題發生在哪一步。
+
+## 一分鐘圖解
+
+<video controls playsinline preload="none" poster="https://eethanwuu11-byte.github.io/study-blog/static/minute/audit.jpg" src="https://eethanwuu11-byte.github.io/study-blog/static/minute/audit.mp4" aria-label="12 筆 P2，斷線 12 次？，一分鐘中文旁白與繁體中文字幕" style="width:100%;height:auto;aspect-ratio:16/9;display:block;background:#122e40;border-radius:10px"></video>
+
+<a href="https://eethanwuu11-byte.github.io/study-blog/static/minute/audit.mp4" target="_blank" rel="noopener">單獨播放影片</a>　01:00 · 中文旁白 · 繁中字幕

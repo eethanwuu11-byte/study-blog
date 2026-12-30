@@ -67,3 +67,8 @@ Git Pull 取得並整合遠端修改。
 透過分散式版本控制，我可以在不同設備上
 管理同一份學習筆記，並維持版本一致性。
 
+## 一分鐘圖解
+
+<video controls playsinline preload="none" poster="https://eethanwuu11-byte.github.io/study-blog/static/minute/cert.jpg" src="https://eethanwuu11-byte.github.io/study-blog/static/minute/cert.mp4" aria-label="SAA 和 ACE，先學哪一個？，一分鐘中文旁白與繁體中文字幕" style="width:100%;height:auto;aspect-ratio:16/9;display:block;background:#122e40;border-radius:10px"></video>
+
+<a href="https://eethanwuu11-byte.github.io/study-blog/static/minute/cert.mp4" target="_blank" rel="noopener">單獨播放影片</a>　01:00 · 中文旁白 · 繁中字幕

@@ -1,0 +1,522 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; connect-src 'none'; form-action 'none'; base-uri 'none'">
+<title>方塊村守備隊｜Luanti 防守模擬</title>
+<style>
+:root{color-scheme:light;--ink:#152f37;--mute:#536b70;--line:#ccdad6;--teal:#096556;--mint:#dff2e8;--warm:#fff3df;--brick:#9e4126}
+*{box-sizing:border-box}
+body{margin:0;background:#e7eeea;color:var(--ink);font:15px/1.52 "Microsoft JhengHei",system-ui,sans-serif}
+button{font:inherit;cursor:pointer;color:inherit;border:1.5px solid var(--line);background:#fff;border-radius:9px;min-height:42px;font-weight:700;padding:8px 13px;touch-action:manipulation;transition:background .15s,border-color .15s,transform .15s}
+button:not(:disabled):hover{border-color:var(--teal);background:#ecf7f2}
+button:active:not(:disabled){transform:translateY(1px)}
+button:focus-visible,summary:focus-visible{outline:3px solid #1484ba;outline-offset:3px}
+button:disabled{opacity:.5;cursor:default}
+button svg{width:21px;height:21px;flex:none;vertical-align:middle}
+header,.line,.links,.grid button,.feed li,.meter,.summary{display:flex;align-items:center}
+header,.line{justify-content:space-between;gap:10px}
+header{background:#14383e;color:white;padding:13px 21px}
+main{max-width:858px;background:#fcfdfb;border-radius:18px;margin:3vh auto;overflow:hidden;box-shadow:0 14px 44px #0a39381a}
+h1,h2,h3,p,ul,ol{margin:0}
+h1{display:flex;align-items:center;font-size:21px;letter-spacing:.04em;gap:10px;line-height:1.35}
+h1 small{font:600 12px/1.2 Consolas,monospace;letter-spacing:.14em;color:#a6d4c9}
+h2{font-size:19px;line-height:1.45}
+h3{font-size:16px}
+#sky{display:block;width:100%;height:auto;background:#b4e2e4}
+#panorama{position:relative}
+#state{position:absolute;left:14px;top:12px;border-radius:6px;padding:4px 10px;background:#103a40ec;font-size:13px;font-weight:bold;color:white}
+#state.warn{background:#893f2b}
+#board{padding:18px 21px 17px}
+#status{display:grid;grid-template-columns:repeat(3,1fr);border-bottom:1px solid var(--line);background:#f3f7f5;padding:11px 0}
+.stat{text-align:center;border-right:1px solid var(--line);font-size:14px}
+.stat:last-child{border-right:none}
+.stat b{color:var(--teal);margin-left:7px}
+.stat span{font-weight:600;color:#456168}
+.stat b.red{color:var(--brick)}
+.stat b.idle{color:#79571c}
+.small{font-size:14px;color:var(--mute);margin:7px 0 13px}
+.tabs{display:flex;border:1px solid var(--line);padding:3px;background:#eaf0ee;border-radius:11px;gap:4px;flex-shrink:0}
+.tabs button{min-height:35px;font-size:14px;padding:5px 16px;border-color:transparent;background:transparent;color:var(--mute)}
+.tabs button[aria-pressed=true]{color:var(--teal);background:white;box-shadow:0 1px 4px #153d3926}
+.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.grid button{gap:9px;text-align:left;padding:10px;justify-content:flex-start;min-height:51px;position:relative;font-size:15px}
+.grid button svg{color:#597580}
+.grid button[aria-pressed=true]{background:var(--warm);border-color:#c07040;color:#87391e}
+.grid button[aria-pressed=true] svg{color:#a14b28}
+.event i{height:14px;width:14px;display:flex;align-items:center;justify-content:center;flex-shrink:0;margin-left:auto;font:700 12px/1 system-ui;border-radius:4px;background:#f4f6f5;border:1px solid #abbfb8}
+.event[aria-pressed=true] i{background:#a8522b;border-color:#a8522b;color:white}
+.links{gap:8px;flex-wrap:wrap}
+.links .primary{flex:1}
+.primary,.primary:not(:disabled):hover{background:var(--teal);border-color:var(--teal);color:white}
+.primary:not(:disabled):hover{background:#004d45}
+.action{margin-top:13px}
+button.flat{border-color:transparent;background:none;font-size:14px;color:#416567;padding:4px 7px;min-height:34px}
+header .flat{color:#dcf9f3;border:1px solid #75989b}
+header .flat:not(:disabled):hover{background:#24535a;border-color:#fff}
+.sub{padding:8px 0 0;color:var(--mute);font-size:14px}
+#note{min-height:45px;padding-top:8px}
+#note b{color:var(--brick)}
+#how{background:white;border-top:1px solid var(--line);padding:13px 21px;color:#486064;font-size:14px}
+summary{font-weight:bold;cursor:pointer;color:#335962}
+#how p{margin-top:8px}
+.half{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:12px}
+.half div{background:#eff5f2;border:1px solid #d2e0dc;border-radius:10px;padding:14px 12px;font-size:14px}
+.half b{font-size:18px;display:block;margin-bottom:4px;color:var(--teal)}
+.chip{border-radius:5px;display:inline-flex;padding:2px 6px;font:700 14px/1.5 Consolas,monospace;color:#09594d;background:#e0f2ea}
+.chip.warn,.warn .chip{background:#fce4cf;color:var(--brick)}
+.chip.bad,.bad .chip{background:#f8dcd5;color:#963923}
+#flags{margin:8px 0 12px;gap:5px;display:flex;flex-wrap:wrap}
+#flags span{font:700 13px/1.6 "Microsoft JhengHei",sans-serif}
+.grid .pick{outline:2px solid #13816e;background:#e7f8ef;outline-offset:-2px}
+#latest{border-left:4px solid var(--teal);padding:10px 13px;margin-top:12px;font-size:14px;line-height:1.6;background:#ebf6f1;min-height:75px;border-radius:0 8px 8px 0}
+#latest.warn{border-color:#c06e27;background:#fff2df}
+#latest b{display:block;margin-bottom:2px}
+#log{font-size:14px;border-top:1px solid var(--line);padding-top:12px;margin-top:14px}
+.feed{padding:0;list-style:none;max-height:248px;overflow:auto;margin-top:7px;overscroll-behavior:contain}
+.feed li{font-size:14px;align-items:start;gap:9px;border-bottom:1px solid #e0eae6;padding:8px 0}
+.feed .chip{font-family:inherit;flex:none;font-size:12px}
+.feed time{font:600 12px/2 Consolas,monospace;color:#547179;white-space:nowrap}
+#hint{color:#175e55;font-size:14px;margin-top:9px}
+.score{font-variant-numeric:tabular-nums;font-size:16px;font-weight:bold;color:var(--teal)}
+#progress{height:6px;border-radius:9px;background:#e1eae7;margin:10px 0}
+#progress div{background:#158775;height:100%;border-radius:9px;transition:width .25s}
+#progress .low{background:#c37429}
+#mission{color:#50676d;font-size:13px;text-align:right}
+#summary{margin:10px 0;line-height:1.65;font-size:15px}
+#summary p{margin-bottom:7px}
+#summary b{color:var(--teal)}
+[hidden]{display:none!important}
+#sky .smoke{animation:rise 4s linear infinite;transform-box:fill-box}
+#sky .cloud{animation:glide 15s ease-in-out infinite alternate}
+#sky .current{animation:run 3s linear infinite}
+#sky .flash{animation:blink 1.9s ease-in-out infinite}
+@keyframes rise{0%{opacity:0;transform:translate(0,2px)}30%{opacity:.8}100%{transform:translate(7px,-8px);opacity:0}}
+@keyframes glide{to{transform:translateX(13px)}}
+@keyframes run{to{stroke-dashoffset:-28}}
+@keyframes blink{50%{opacity:.45}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+@media(max-width:860px){main{margin:0;border-radius:0;box-shadow:none}}
+@media(max-width:580px){header{padding:10px 12px}h1{font-size:18px}h1 small{display:none}#board{padding:12px}h2{font-size:17px}.tabs button{font-size:13px;padding:4px 9px}.stat{font-size:12px}.stat b{display:block;margin:2px 0 0;font-size:13px}.grid{gap:6px}.grid button{padding:8px 3px;flex-direction:column;justify-content:center;gap:4px;text-align:center;font-size:13px}.event i{position:absolute;right:5px;top:5px;width:12px;height:12px}.half div{padding:10px 6px;font-size:12px}.half b{font-size:15px}.links{gap:6px}.links button{padding:7px 9px;font-size:14px}.links .primary{min-width:105px}#how{padding:11px 12px}#state{font-size:11px;padding:2px 5px;left:7px;top:5px}#flags{margin-bottom:9px}.feed li{gap:5px;flex-wrap:wrap}.feed li div{width:100%}.small{font-size:13px}.score{font-size:14px}#mission{font-size:12px}}
+@media(max-width:375px){.line{gap:5px}.tabs button{padding:4px 6px}.grid button{font-size:12px}.grid .chip{font-size:13px}}
+</style></head>
+<body><main>
+<header><h1><svg width="29" height="29" viewBox="0 0 30 30" aria-hidden="true"><path d="M15 2 28 9 15 16 2 9Z" fill="#b2e68e"/><path d="M2 9 15 16 15 29 2 22Z" fill="#4ab59e"/><path d="M28 9 15 16 15 29 28 22Z" fill="#288574"/><path d="M7 13v4l5 3v-4M23 13v6l-4 2v-6" fill="#ddffe8"/></svg>方塊村守備隊 <small>LUANTI / 04</small></h1><button class="flat" id="reset">重新選題</button></header>
+<div id="panorama"><svg viewBox="0 0 400 103" id="sky" role="img" aria-label="方塊村的網路閘門、遊戲主機和備份倉庫" shape-rendering="crispEdges"></svg><span id="state" aria-live="polite"></span></div>
+<div id="status"></div>
+<section id="board" aria-label="遊戲操作"></section>
+<details id="how"><summary>怎麼玩？哪些是演練假設？</summary>
+<p>選一個或多個事件，按「開始防守」。每次派遣一個角色會用掉一次調度，次數是本波事件數加七。你也可以按「自動示範」觀察處理順序，隨時暫停接手。</p>
+<p>維護時由 R1 控制鎖定。R2 管理主機與容器，R3 保護網路，R4 核對世界與備份，R5 驗證玩家重返，R6 比對證據。異常排除後，依序由 R5、R6、R1 驗收。分數從 100 起算，每次無效調度扣 8 分，超出必要修復步驟的服務中斷每回合扣 2 分。</p>
+<p>這是離線教學模型。為了方便練習，假設保護副本與獨立紀錄可用，並模擬流量分流、暫停修復和玩家登入。回合長度、成績與處置結果只適用於遊戲。全程不連接主機或 AWS，也不發送網路請求。</p>
+</details>
+</main>
+<script>
+// A closed simulation. Each key represents an observed effect, never an executable request.
+const events={
+  gate:["入口規則消失","R3","shield","遊戲封包無法通過。"],
+  flood:["流量暴增","R3","wave","入口壅塞，握手不穩。"],
+  host:["主機停機","R2","power","遊戲主機停止回應。"],
+  app:["容器中斷","R2","box","主機恢復後仍須載入遊戲。"],
+  world:["世界遭破壞","R4","cube","玩家進度和預期不符。"],
+  copy:["備份遭刪除","R4","save","主要備份消失，受保護副本仍在。"],
+  probe:["探測器失聯","R5","pulse","收不到新樣本，無法判定玩家狀態。"],
+  fake:["混入假收據","R6","paper","驗簽不符，不能拿來證明連線正常。"],
+  logs:["稽核紀錄缺漏","R6","eye","事件索引不完整，需比對獨立紀錄。"]
+}
+const pairs=[
+ ["gate","host"],["probe","fake"],["host","app"],["gate","flood"],["app","probe"],
+ ["world","copy"],["world","host"],["fake","logs"],["logs","copy"]
+]
+function shuffle(list,r=Math.random){
+ const a=list.slice()
+ for(let i=a.length-1;i>0;i--){let j=Math.floor(r()*(i+1));[a[i],a[j]]=[a[j],a[i]]}
+ return a
+}
+function director(r=Math.random){
+ const keys=Object.keys(events), pool=shuffle(pairs,r)
+ return [[shuffle(keys,r)[0]],pool[0].slice(),[...pool[1],...shuffle(keys.filter(k=>!pool[1].includes(k)),r).slice(0,2)]]
+}
+function create(waves){
+ const s={waves:waves.map(w=>w.slice()),wave:0,turn:0,level:0,hits:0,errors:0,down:0,baseline:0,history:[],done:false}
+ nextWave(s);return s
+}
+function record(s,tag,detail,nature='good'){
+ s.history.unshift({tag,detail,nature,turn:s.turn,w:s.wave+1})
+}
+function nextWave(s){
+ s.active=new Set(s.waves[s.wave])
+ s.hits+=s.active.size
+ s.baseline+=Number(s.active.has('app'))+Number(s.active.has('flood'))+(s.active.has('world')?3+Number(s.active.has('copy')):0)
+ s.lock=false;s.check=false;s.audit=false;s.level=0
+ s.budget=s.active.size+7
+ record(s,'第 '+(s.wave+1)+' 波',[...s.active].map(k=>events[k][0]).join('、'),'bad')
+ automatic(s)
+}
+function automatic(s){
+ const a=s.active
+ if(a.has('world')){
+   record(s,'防守判斷','世界內容異常，先請 R1 暫停自動修復，避免在還原時啟動遊戲。','warn')
+   return
+ }
+ if(a.delete('gate'))record(s,'R3 自動','比對核准設定，補回入口規則。還需要外部握手確認。')
+ if(a.delete('host'))record(s,'R2 自動','EC2 已啟動。仍要檢查容器和玩家連線。')
+}
+function health(s){
+ const a=s.active
+ const net=a.has('gate')||a.has('flood'), compute=a.has('host')||a.has('app')
+ const data=a.has('world'), risky=a.has('copy'), blind=a.has('probe')||a.has('fake')
+ const blocked=s.lock||net||compute||data
+ return {net,compute,data,risky,blind,blocked}
+}
+const acts={
+  lead:['R1','結案覆核','flag'],host:['R2','檢查遊戲','power'],net:['R3','核對入口','shield'],
+  save:['R4','核對存檔','save'],test:['R5','玩家重返','pulse'],audit:['R6','核對證據','paper']
+}
+function actionName(s,k){
+ const a=s.active
+ if(k=='lead')return s.lock?'解除維護':a.has('world')?'啟用維護鎖':'覆核結案'
+ if(k=='host')return a.has('host')?'啟動主機':a.has('app')?'重啟容器':'檢查遊戲'
+ if(k=='net')return a.has('gate')?'回補入口':a.has('flood')?'疏導流量':'檢查入口'
+ if(k=='save')return a.has('copy')?'找保護副本':a.has('world')?'隔離還原':'核對備份'
+ if(k=='test')return a.has('probe')?'恢復探測':s.check?'重驗玩家':'驗證重返'
+ return a.has('fake')?'排除假收據':a.has('logs')?'比對原始檔':s.audit?'再查證據':'彙整證據'
+}
+function best(s){
+ const a=s.active
+ if(a.has('world')&&!s.lock)return 'lead'
+ if(a.has('world'))return 'save'
+ if(s.lock)return 'lead'
+ if(a.has('gate')||a.has('flood'))return 'net'
+ if(a.has('host')||a.has('app'))return 'host'
+ if(a.has('copy'))return 'save'
+ if(a.has('fake')||a.has('logs'))return 'audit'
+ if(!s.check)return 'test'
+ if(!s.audit)return 'audit'
+ return 'lead'
+}
+function hint(s){
+ const a=s.active
+ if(a.has('world')&&!s.lock)return '先鎖定維護，避免自動修復干擾還原。'
+ if(s.lock&&!a.has('world'))return '隔離驗證已通過，可以解除維護並恢復服務。'
+ if(a.has('world')&&a.has('copy'))return '主要備份找不到，先核對受保護的副本。'
+ if(a.has('world'))return '在隔離環境載入世界，核對資料與版本。'
+ if(a.has('gate')||a.has('flood'))return '讓核准的玩家流量能通過網路入口。'
+ if(a.has('host')||a.has('app'))return '確認主機和遊戲容器都在執行。'
+ if(a.has('copy'))return '遊戲在跑，備份仍有風險。核對受保護副本。'
+ if(a.has('fake')||a.has('logs'))return '先整理可信的紀錄，異常收據不能當作恢復證明。'
+ if(a.has('probe'))return '沒有樣本時，先把外部測試恢復。'
+ if(!s.check)return '用外部新連線和玩家進度來驗收。'
+ if(!s.audit)return '把新收據與雲端事件排成同一條時間線。'
+ return '玩家與紀錄都確認了，交回指揮者結案。'
+}
+function step(s,k){
+ if(s.done||!Object.hasOwn(acts,k))return
+ const a=s.active,h=health(s)
+ if(h.blocked)s.down++
+ s.turn++;s.level++
+ const good=msg=>record(s,acts[k][0]+' '+actionNameBefore,msg)
+ const bad=msg=>{s.errors++;record(s,acts[k][0]+' 待處理',msg,'warn')}
+ const actionNameBefore=actionName(s,k)
+ if(k==='lead'){
+   if(a.has('world')&&!s.lock){s.lock=true;good('維護鎖已生效，暫停主機和入口自動修復。現在可以隔離還原。')}
+   else if(s.lock&&a.has('world'))bad('世界還沒驗證，維持鎖定。請 R4 先確認可用的存檔。')
+   else if(s.lock){s.lock=false;good('版本已在隔離區驗證，切回遊戲世界，解除維護。');automatic(s)}
+   else if(a.size||!s.check||!s.audit)bad('還不能結案。'+hint(s))
+   else{
+     good('已核對玩家重返、存檔進度和稽核時間線，本波結案。')
+     if(s.wave===s.waves.length-1){s.done=true;s.won=true;return}
+     s.wave++;nextWave(s);return
+   }
+ } else if(k==='save'){
+   if(a.delete('copy'))good('從私有儲存貯體找回受保護版本，核對版本與校驗值。還沒有改動遊戲世界。')
+   else if(!a.has('world'))bad('存檔目前可用，無須回復到舊版。'+hint(s))
+   else if(!s.lock)bad('還原被攔下。先請 R1 啟用維護鎖，避免遊戲在還原途中啟動。')
+   else{a.delete('world');good('在隔離環境啟動備份，核對資料庫與地圖。請 R1 解除維護，再驗玩家進度。')}
+ } else if(k==='net'||k==='host'){
+   if(s.lock||a.has('world'))bad('正在保護世界資料，暫緩這次修復。'+hint(s))
+   else if(k==='host'&&a.delete('host'))good('主機恢復執行，接著核對遊戲程序。')
+   else if(k==='host'&&a.delete('app'))good('遊戲容器已啟動，世界載入完成。外部是否能進入仍待驗證。')
+   else if(k==='net'&&a.delete('gate'))good('核准的入口規則已補回，等待從外部驗證。')
+   else if(k==='net'&&a.delete('flood'))good('依演練設定分流，入口負載恢復正常。流量控制是本局的假設。')
+   else bad((k==='net'?'入口已正常。':'主機和容器已在執行。')+hint(s))
+ } else if(k==='test'){
+   if(a.delete('probe'))good('外部探測器重新回報樣本。缺資料期間的連線仍然未知，請另做一次重返驗證。')
+   else if(h.blocked)bad('尚未通過重返測試。'+hint(s))
+   else if(a.has('fake'))bad('收據來源可疑，先請 R6 排除異常資料，再取得新的收據。')
+   else if(s.check)bad('重返已經驗證。'+hint(s))
+   else{s.check=true;good('新握手成功，模擬玩家已登入，角色與地圖進度符合預期。')}
+ } else if(k==='audit'){
+   if(a.delete('fake'))good('驗簽與序號比對失敗，隔離可疑收據，重新取得可信樣本。')
+   else if(a.delete('logs'))good('將索引和獨立保留的原始事件交叉比對，補齊本局缺漏。')
+   else if(!s.check||a.size)bad('證據還不完整。'+hint(s))
+   else if(s.audit)bad('時間線已經核對完成，交給 R1 結案。')
+   else{s.audit=true;good('雲端事件、收據序號、驗簽和玩家確認一致。R6 只留證據，結案由 R1 決定。')}
+ }
+ if(s.level>=s.budget){s.done=true;s.won=false;record(s,'本波結束','調度次數已用完。'+hint(s),'bad')}
+}
+function points(s){return Math.max(0,100-s.errors*8-Math.max(0,s.down-s.baseline)*2)}
+
+const iconData={
+ shield:'M12 2 3 6v6q1 7 9 10 8-3 9-10V6L12 2ZM12 7v6m0 3v.1',
+ wave:'M2 6q3-4 7 0t7 0q3-3 6 0M2 12q3-4 7 0t7 0q3-3 6 0M2 18q3-4 7 0t7 0q3-3 6 0',
+ power:'M12 2v10M6 5a9 9 0 1 0 12 0',
+ box:'M3 3h18v8H3zM3 14h18v7H3zM6 7h2M6 17.5h2M16 7h2',
+ cube:'M12 2 2 7v10l10 5 10-5V7ZM2 7l10 5 10-5M12 12v10M7 4.5l10 5',
+ save:'M3 6a9 4 0 1 0 18 0 9 4 0 1 0-18 0M3 6v12a9 4 0 0 0 18 0V6M3 12a9 4 0 0 0 18 0',
+ pulse:'M2 12h5l3-9 5 18 3-9h4',
+ paper:'M14 2H4v20h16V8L14 2ZM14 2v6h6M8 13h8M8 17h6',
+ eye:'M2 12q10-16 20 0-10 16-20 0ZM9 12a3 3 0 1 0 6 0 3 3 0 1 0-6 0',
+ flag:'M5 22V3l14 2-14 9'
+}
+const icon=n=>'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="'+iconData[n]+'"/></svg>'
+function landscape(s){
+ const a=s?s.active:new Set(),h=s?health(s):{}
+ let z='',seed=199
+ function rand(n){seed=seed*16807%2147483647;return Math.floor(seed/2147483647*n)}
+ function r(x,y,w,ht,c){z+='<rect x="'+x+'" y="'+y+'" width="'+w+'" height="'+ht+'" fill="'+c+'"/>'}
+ function path(d,c){z+='<path d="'+d+'" fill="'+c+'"/>'}
+ function start(c){z+='<g class="'+c+'">'}
+ function end(){z+='</g>'}
+ function pine(x,y,u,dark){
+   r(x-u/2,y-u*3,u,u*3,'#614639')
+   for(let j=0;j<4;j++){
+    let w=(5-j)*u,top=y-(5+j*2)*u
+    r(x-w/2,top,w,u*3,dark?'#14534f':'#307252')
+    r(x-w/2,top,Math.ceil(w*.48),u*2,dark?'#21705c':'#549350')
+    r(x-w/2,top,Math.ceil(w*.36),u,dark?'#529865':'#8ab758')
+   }
+ }
+ r(0,0,400,103,'#a8dcdc')
+ r(0,26,400,28,'#c2e5d9')
+ r(0,44,400,13,'#f6e5b8')
+ r(304,7,16,16,'#ffefad');r(302,10,20,10,'#ffefad');r(308,5,8,20,'#ffefad')
+ start('cloud')
+ for(const [x,y,w] of [[1,23,22],[86,12,38],[160,19,17],[244,9,30],[319,24,15],[357,14,21]]){
+    r(x,y,w,3,'#eef8e8');r(x+w*.28,y-3,w*.46,4,'#f7fbec');r(x+w*.55,y-5,5,6,'#f7fbec')
+ }
+ end()
+ for(let j=0;j<2;j++){
+   for(let i=-45;i<430;i+=58){
+     let x=i+rand(20),top=18+rand(17)+j*14
+     for(let y=top;y<68;y+=4){
+       let w=(y-top)*1.24+7
+       r(x-w,y,w*2,5,j?'#6dac9b':'#89c0b4');r(x,y,w,5,j?'#519a91':'#73b1ac')
+       if(y<top+10&&!j){r(x-w,y,w*2,4,'#e6f3df');r(x,y,w,4,'#c9e8dd')}
+     }
+   }
+ }
+ for(let x=0;x<407;x+=6){let hh=rand(9);r(x,57-hh,6,22,'#468a70');r(x+2,54-hh,3,4,'#599574')}
+ r(0,68,400,35,'#94be59');r(0,76,400,3,'#bad571')
+ for(let j=0;j<60;j++)r(rand(400),68+rand(13),2+rand(6),1,'#77ab4b')
+ for(let [x,u] of [[-2,4],[12,3],[26,2],[41,4],[110,3],[119,2],[151,4],[165,3],[244,2],[253,4],[287,3],[351,3],[364,2],[380,4],[399,3]])pine(x,70,u,x%2)
+ // Water channels and planks.
+ for(let x of [132,269]){
+   r(x-9,61,19,36,'#389e9b');r(x-6,72,14,30,'#4eb7b3')
+   for(let j=0;j<8;j++)r(x-6+rand(10),64+rand(14),4,1,'#b5e9d8')
+   r(x-17,76,34,7,'#6d4731')
+   for(let j=-15;j<16;j+=5)r(x+j,75,4,5,'#ce924f')
+   for(let k of [-14,13]){r(x+k,70,3,9,'#865531');r(x+k,70,3,2,'#edba75')}
+ }
+ for(let x of [13,158,278]){
+   let w=x===13?109:x===158?94:114
+   r(x,79,w,6,'#d4ac64');r(x,80,w,3,'#f4d48a')
+ }
+ z+='<path class="current" d="M20 81H380" stroke="'+(h.blocked?'#b94322':'#fff7b8')+'" stroke-width="1.6" stroke-dasharray="5 9"/>'
+ // Entry gate.
+ for(let x of [58,86]){
+   r(x,39,16,37,'#435869');r(x+1,40,11,34,'#819493')
+   for(let i=0;i<5;i++){r(x+1,43+i*6,10,1,'#b3c2b4');r(x+3+(i%2)*4,44+i*6,1,5,'#5b7b7b')}
+   for(let j=-1;j<16;j+=6)r(x+j,34,5,6,'#526573')
+   r(x-2,38,20,4,'#324f57');r(x-2,38,20,1,'#c9d5bf');r(x+4,52,4,8,'#263c49')
+   r(x+5,55,2,4,'#f5bd57')
+ }
+ r(72,47,15,8,'#3a535a');r(72,48,15,3,'#aab5a5')
+ for(let x=73;x<87;x+=4)r(x,55,2,h.net?20:5,'#304750')
+ for(let i=0;i<3;i++)r(74+i*4,51,3,2,h.net?'#fc724c':'#a7eb9d')
+ // Main hall on a stone foundation.
+ function cabin(x,y,w,roof,light,bad){
+    r(x-2,y-3,w+4,5,'#456359');r(x,y-26,w,23,'#865238')
+    for(let j=0;j<4;j++){r(x+2,y-22+j*5,w-4,4,'#bc7744');r(x+2,y-22+j*5,w-6,1,'#efb467')}
+    for(let j of [x,x+w-4])r(j,y-24,4,23,'#714329')
+    for(let j of [x+5,x+w-14]){
+        r(j-1,y-18,11,13,'#513930');r(j,y-17,9,9,bad?'#354b53':'#ffdf80')
+        r(j+4,y-17,1,10,'#734c38');r(j,y-13,9,1,'#734c38');r(j-1,y-7,11,2,'#efbb72')
+    }
+    r(x+w/2-5,y-17,10,16,'#443634');r(x+w/2-4,y-15,8,14,'#77412c')
+    r(x+w/2+1,y-10,2,2,'#ebc478')
+    r(x-6,y-26,w+12,5,'#573a32')
+    for(let j=0;j<5;j++){
+       r(x-6+j*3,y-29-j*3,w+12-j*6,4,roof)
+       r(x-6+j*3,y-29-j*3,w+7-j*6,2,light)
+    }
+    r(x+7,y-44,w-14,3,light)
+ }
+ r(214,24,7,21,'#684d44');r(213,23,9,3,'#a68065')
+ if(!h.compute&&!s?.lock){
+   start('smoke');r(216,16,6,5,'#f5eee2');r(220,10,6,5,'#eef1e0');end()
+ }
+ cabin(176,75,48,'#a8482d','#e27638',h.compute||h.data||s?.lock)
+ r(192,39,16,14,'#793d2c');r(194,41,12,10,'#f6cd80')
+ r(196,43,8,6,h.compute?'#a44632':'#125c51');r(198,44,4,4,h.compute?'#ef9675':'#84dfb5')
+ for(let i=0;i<4;i++)r(190+i*2,39-i*2,20-i*4,2,'#71382c')
+ cabin(302,75,39,'#1c605d','#398e74',h.risky)
+ for(let x of [339,349]){
+   r(x,65,10,11,'#695034');r(x+1,66,8,8,'#df9c4e');r(x+1,68,8,2,'#9f6333');r(x+4,68,2,3,'#ffed9d')
+ }
+ // Player sprite.
+ r(26,72,3,7,'#36445b');r(31,72,3,7,'#36445b');r(25,66,10,8,'#28598a')
+ r(26,58,9,9,'#e6ae6d');r(25,57,11,4,'#5c3931');r(25,60,3,4,'#5c3931')
+ r(32,62,2,2,'#162937');r(25,66,10,2,'#c94e32');r(24,69,3,4,'#f0b870')
+ // Grass and cutaway ground.
+ for(let x=0;x<400;x+=8){
+    let y=87+rand(3);r(x,y,8,18,'#795236');r(x,y,8,6+rand(4),'#a06a43')
+    r(x,y,8,3+rand(3),'#578935');r(x,y,8,2,'#a4d35b')
+    r(x+rand(4),96+rand(6),3,2,'#5d412e')
+ }
+ for(let x of [132,269]){
+    r(x-7,85,16,18,'#197f89');r(x-5,85,10,18,'#4dbebd')
+    r(x-4,86,3,17,'#b2eae1');r(x-8,84,17,3,'#8ae2d4')
+ }
+ for(let j=0;j<32;j++)r(rand(400),84+rand(3),2,2,j%3===0?'#f4ab4c':'#719e37')
+ function pin(x,y,letter){
+   r(x-7,y-7,15,14,'#81321f');r(x-6,y-8,13,15,'#c94726');r(x-2,y+7,5,3,'#81321f')
+   start('flash');r(x-1,y-5,3,6,'#fff3cd');r(x-1,y+3,3,2,'#fff3cd');end()
+ }
+ if(h.net)pin(80,29)
+ if(h.compute||h.data||s?.lock)pin(200,23)
+ if(h.risky)pin(322,19)
+ if(h.blind)pin(30,46)
+ if(a.has('logs'))pin(352,48)
+ return z
+}
+
+const $=id=>document.getElementById(id)
+let chosen=new Set(['gate','app']), mode='free', s=null, timer=null, tip=false, trace=false
+function drawState(){
+ const h=s?health(s):{},a=s?.active||new Set()
+ const text=s?(s.done?(s.won?'任務完成':'調度用完'):s.lock?'維護中':h.blocked?'服務受阻':s.audit?'可以結案':s.check?'重返已確認':'等待驗收'):'模擬待命'
+ $('state').textContent=text
+ $('state').className=h.blocked||s?.won===false?'warn':''
+ $('sky').innerHTML=landscape(s)
+ const entries=[
+  ['網路入口',h.net?'異常':'正常',h.net],
+  ['遊戲主機',s?.lock?'維護':h.compute?'中斷':h.data?'世界受損':'運作中',s?.lock||h.compute||h.data],
+  ['備份倉庫',h.risky?'待找回':'可用',h.risky]
+ ]
+ $('status').innerHTML=entries.map(([title,value,bad])=>'<div class="stat"><span>'+title+'</span><b class="'+(bad?'red':'')+'">'+value+'</b></div>').join('')
+}
+function pick(){
+ const cpu=mode==='cpu'
+ return '<div class="line"><h2>設計一波攻擊</h2><div class="tabs"><button data-go="free" aria-pressed="'+!cpu+'">自由組合</button><button data-go="cpu" aria-pressed="'+cpu+'">電腦出題</button></div></div>'+
+ (cpu?'<p class="small">電腦連出三波，結案後進到下一波。每次重開都會換題。</p><div class="half"><div><b>01　試探</b>一個隨機事件</div><div><b>02　夾擊</b>兩個關聯事件</div><div><b>03　混戰</b>四個同時發生</div></div><p class="small">下一波可能同時影響服務、存檔與證據。每波的調度次數會重置。</p>':
+ '<p class="small">點選一種或多種事件，觀察村莊如何應對。再次點選可取消。</p><div class="grid">'+Object.entries(events).map(([k,[label,role,ic,detail]])=>'<button class="event" data-go="e-'+k+'" aria-pressed="'+chosen.has(k)+'" title="'+detail+'">'+icon(ic)+label+'<i aria-hidden="true">'+(chosen.has(k)?'✓':'')+'</i></button>').join('')+'</div><div class="line sub"><strong>已選 '+chosen.size+' / 9</strong><div><button class="flat" data-go="random">隨機組合</button><button class="flat" data-go="clear">清空</button></div></div>')+
+ '<div class="links action"><button class="primary" data-go="play" '+(!cpu&&!chosen.size?'disabled':'')+'>開始防守　→</button><button data-go="demo" '+(!cpu&&!chosen.size?'disabled':'')+'>自動示範</button></div><div class="sub" id="note">自己調度 R1～R6，或看電腦示範。所有事件只在這一頁模擬。</div>'
+}
+function timeline(){
+ return '<details id="log" '+(trace?'open':'')+'><summary>本局紀錄 · '+s.history.length+' 筆</summary><ol class="feed">'+s.history.map(x=>'<li class="'+x.nature+'"><time>W'+x.w+' · '+String(x.turn).padStart(2,'0')+'</time><span class="chip">'+x.tag+'</span><div>'+x.detail+'</div></li>').join('')+'</ol></details>'
+}
+function recent(){
+ const row=s.history[0]
+ const now=s.history.filter(x=>x.turn===s.turn&&x.w===s.wave+1)
+ return '<div id="latest" role="status" class="'+row.nature+'">'+now.slice().reverse().map(x=>'<div><strong>'+x.tag+'</strong>　'+x.detail+'</div>').join('')+'</div>'
+}
+function playing(){
+ const a=s.active
+ const left=s.budget-s.level
+ let flags=Array.from(a).map(k=>'<span title="'+events[k][3]+'" class="chip bad">'+events[k][0]+'</span>')
+ if(s.lock)flags.push('<span class="chip warn">維護鎖生效</span>')
+ flags.push('<span class="chip '+(s.check?'':'warn')+'">玩家'+(s.check?'已重返':'待確認')+'</span>','<span class="chip '+(s.audit?'':'warn')+'">證據'+(s.audit?'已核對':'待核對')+'</span>')
+ const b=best(s)
+ return '<div class="line"><h2>第 '+(s.wave+1)+' / '+s.waves.length+' 波</h2><div id="mission">調度剩餘 <strong class="score">'+left+' / '+s.budget+'</strong></div></div><div id="progress"><div class="'+(left<=3?'low':'')+'" style="width:'+left/s.budget*100+'%"></div></div><div id="flags">'+flags.join('')+'</div>'+
+ '<div class="grid">'+Object.keys(acts).map(k=>'<button class="'+((tip||timer)&&k===b?'pick':'')+'" data-go="a-'+k+'"><span class="chip">'+acts[k][0]+'</span>'+actionName(s,k)+'</button>').join('')+'</div>'+
+ recent()+
+ ((tip||timer)?'<div id="hint"><b>建議 '+acts[b][0]+'</b>　'+hint(s)+'</div>':'')+
+ '<div class="links action"><button class="primary" data-go="help">'+(tip?'收起提示':'下一步提示')+'</button><button data-go="watch">'+(timer?'暫停示範':'自動示範')+'</button><button data-go="retry">重試本局</button></div>'+timeline()
+}
+function finish(){
+ const miss=s.history.filter(x=>x.nature==='warn'&&x.tag.includes('待處理'))
+ const all=s.waves.slice(0,s.wave+1).flat()
+ const notes=[]
+ if(all.some(k=>['gate','flood','host','app'].includes(k)))notes.push('入口補回或主機啟動後，還需要從外部完成新握手。')
+ if(all.some(k=>['copy','world'].includes(k)))notes.push('備份可讀、隔離還原成功、玩家進度正確，是三項不同的驗收。')
+ if(all.some(k=>['fake','logs','probe'].includes(k)))notes.push('收據缺漏時先標為未知。驗簽通過只證明收據可信，還要核對實際測到哪一步。')
+ return '<div class="line"><h2>'+(s.won?'守住了！玩家已回村':'本波調度用完了')+'</h2><b class="score">'+(s.won?points(s)+' / 100 分':'未結案')+'</b></div>'+
+ '<div class="half"><div><b>'+s.hits+' 個</b>模擬事件</div><div><b>'+s.turn+' 次</b>調度</div><div><b>'+s.errors+' 次</b>無效調度</div></div>'+
+ '<div id="summary">'+(!s.won?'<p><b>重試時先做什麼？</b> '+hint(s)+'</p>':'')+
+ (miss.length?'<p><b>回看一次誤判</b>　'+miss.at(-1).detail+'</p>':'')+
+ notes.map(t=>'<p>'+t+'</p>').join('')+'</div><div class="links action"><button class="primary" data-go="retry">同一組再玩</button><button data-go="again">電腦新題</button><button data-go="choose">自選事件</button></div>'+timeline()
+}
+function paint(focus=''){
+ drawState()
+ $('board').innerHTML=!s?pick():s.done?finish():playing()
+ const log=$('log')
+ if(log)log.ontoggle=()=>{if(log.isConnected)trace=log.open}
+ const node=[...document.querySelectorAll('[data-go]')].find(el=>el.dataset.go===focus)
+ if(node)node.focus({preventScroll:true})
+}
+function stop(){clearInterval(timer);timer=null}
+function watch(){
+ stop()
+ timer=setInterval(()=>{
+  if(document.hidden)return
+  step(s,best(s))
+  if(s.done)stop()
+  paint('watch')
+ },3000)
+}
+function play(waves,auto=false){
+ stop();trace=false;tip=false;s=create(waves)
+ if(auto)watch()
+ paint()
+}
+function reset(){
+ stop();s=null;tip=false;trace=false;paint()
+}
+if(document.fullscreenEnabled){
+ const bar=document.createElement('div')
+ bar.className='links'
+ const full=document.createElement('button')
+ full.className='flat'
+ full.textContent='全螢幕'
+ $('reset').before(bar)
+ bar.append(full,$('reset'))
+ full.onclick=async()=>{
+   try{
+     if(document.fullscreenElement)await document.exitFullscreen()
+     else await document.documentElement.requestFullscreen()
+   }catch{full.hidden=true}
+ }
+ document.addEventListener('fullscreenchange',()=>{full.textContent=document.fullscreenElement?'縮回':'全螢幕'})
+}
+$('reset').onclick=reset
+$('board').addEventListener('click',ev=>{
+ const btn=ev.target.closest('button[data-go]')
+ if(!btn||btn.disabled)return
+ const v=btn.dataset.go
+ if(v==='free'||v==='cpu'){mode=v;paint(v);return}
+ if(v==='choose'){mode='free';reset();return}
+ if(v==='random')chosen=new Set(shuffle(Object.keys(events)).slice(0,2+Math.floor(Math.random()*3)))
+ if(v==='clear')chosen.clear()
+ if(v.startsWith('e-')){
+   const k=v.slice(2);if(chosen.has(k))chosen.delete(k);else chosen.add(k)
+   paint(v)
+   if(chosen.has(k))$('note').innerHTML='<b>'+events[k][0]+'</b>　'+events[k][3]
+   return
+ }
+ if(v==='demo'||v==='play'){
+   if(mode==='free'&&!chosen.size)return
+   play(mode==='cpu'?director():[[...chosen]],v==='demo');return
+ }
+ if(v==='again'){mode='cpu';play(director());return}
+ if(v==='retry'){play(s.waves);return}
+ if(v==='help'){stop();tip=!tip}
+ if(v==='watch'){if(timer)stop();else watch()}
+ if(v.startsWith('a-')){stop();tip=false;step(s,v.slice(2))}
+ paint(v)
+})
+window.addEventListener('pagehide',stop)
+paint()
+
+</script></body></html>

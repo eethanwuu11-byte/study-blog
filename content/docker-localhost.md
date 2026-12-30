@@ -80,3 +80,9 @@ docker compose -f compose.cxcxc.yaml logs --tail 5 cxcxc-checker
 我會先把游標移到指令最前面，看清楚是誰在執行 curl。
 
 這次只差一段 `docker exec cxcxc-checker`，同一個網址就換了目的地。下次看到兩個容器都顯示 `Up`，我會先從真正發出請求的那個容器測一次，再決定要查 DNS、連接埠，還是網頁內容。
+
+## 一分鐘圖解
+
+<video controls playsinline preload="none" poster="https://eethanwuu11-byte.github.io/study-blog/static/minute/network.jpg" src="https://eethanwuu11-byte.github.io/study-blog/static/minute/network.mp4" aria-label="兩個容器都啟動，怎麼連不上？，一分鐘中文旁白與繁體中文字幕" style="width:100%;height:auto;aspect-ratio:16/9;display:block;background:#122e40;border-radius:10px"></video>
+
+<a href="https://eethanwuu11-byte.github.io/study-blog/static/minute/network.mp4" target="_blank" rel="noopener">單獨播放影片</a>　01:00 · 中文旁白 · 繁中字幕

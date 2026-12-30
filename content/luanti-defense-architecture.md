@@ -11,6 +11,8 @@ tags: [AWS, Luanti, SRE, CloudFormation]
 
 我是第四組負責稽核的 R6。手上的紀錄能讓我回答「規則什麼時候回來」，後面兩題還得分別找做外部測試的 R5 和管世界存檔的 R4。把這幾個問題畫在一起，就能看出我們為什麼這樣分工。
 
+<a href="https://eethanwuu11-byte.github.io/study-blog/static/luanti-lab.html" target="_blank" rel="noopener">直接玩「方塊村守備隊」 ↗</a>　也可以在文末直接開始。
+
 ## 從玩家走到世界存檔
 
 ![第四組的 Luanti 防守架構。玩家經 R3 管理的網路抵達 R2 的 EC2，R4 把世界備份複寫到受保護的 S3 副本。R5 從外部測試，R6 核對收據和雲端事件，R1 協調復原驗收。](./luanti-defense-map.svg)
@@ -55,3 +57,13 @@ tags: [AWS, Luanti, SRE, CloudFormation]
 另一份來自 R5 的外部電腦。12 月 30 日的 10 分鐘聯測裡，我收齊 20 筆簽章收據。13 輪完成遊戲握手，另 7 輪在查詢 AWS 時就停下來了。那 7 輪沒有遊戲端的測量結果，兩台電腦驗簽一致也補不了這個空白。完整逐輪判讀收在 [[aws-cloudformation-audit|用 CloudFormation 做攻防稽核，12 筆 P2 代表斷線 12 次嗎？]]。
 
 所以，回到開頭那位玩家的問題。下次我會先回報「入口規則已補回」，等外部重測再補上「已完成新握手」。最後一句「可以回到原本的世界繼續玩」，要等玩家真的重新登入，走回剛才蓋房子的地方，確認進度還在。
+
+## 換你指揮，守住方塊村
+
+試試看同時選「世界遭破壞」和「備份遭刪除」。當前的世界壞了，主要備份也找不到，接下來你會先派誰？
+
+你可以自由組合九種事件，或挑戰電腦安排的三波情境。第一次玩可以先看「自動示範」，再重試同一局。所有事件都在瀏覽器內模擬，遊戲回合和成績只用於教學。
+
+<iframe src="https://eethanwuu11-byte.github.io/study-blog/static/luanti-lab.html" title="方塊村守備隊，Luanti 互動防守模擬" sandbox="allow-scripts" allow="fullscreen" allowfullscreen loading="lazy" style="display:block;width:100%;height:820px;border:0;border-radius:14px;background:#e7eeea"></iframe>
+
+<a href="https://eethanwuu11-byte.github.io/study-blog/static/luanti-lab.html" target="_blank" rel="noopener">在新分頁開啟完整遊戲 ↗</a>

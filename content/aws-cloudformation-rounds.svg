@@ -1,0 +1,74 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="680" height="437" viewBox="0 0 680 437" font-family="Arial, PingFang TC, Microsoft JhengHei, sans-serif" role="img" aria-labelledby="title desc">
+<title id="title">20 輪測試，哪幾筆觸發 P2？</title><desc id="desc">01 到 20 依序排列。三角形是 AWS 查詢失敗，圓圈是握手成功但仍待確認，勾號是正常。</desc>
+<rect x="0" y="0" width="680" height="437" rx="22" fill="#f2f6fa"/>
+<text x="340" y="47" text-anchor="middle" fill="#142f45" font-size="28" font-weight="700">20 輪測試，哪幾筆觸發 P2？</text>
+<rect x="36" y="74" width="23" height="23" rx="5" fill="#d9f5eb"/>
+<text x="69" y="92" text-anchor="start" fill="#006853" font-size="18" font-weight="700">成功 · INFO</text>
+<rect x="218" y="74" width="23" height="23" rx="5" fill="#ffebce"/>
+<text x="251" y="92" text-anchor="start" fill="#934905" font-size="18" font-weight="700">查詢失敗 · P2</text>
+<rect x="431" y="74" width="23" height="23" rx="5" fill="#dfedfc"/>
+<text x="464" y="92" text-anchor="start" fill="#174d85" font-size="18" font-weight="700">成功待確認 · P2</text>
+<rect x="24" y="119" width="56" height="79" rx="10" fill="#d9f5eb"/>
+<text x="52" y="148" text-anchor="middle" fill="#006853" font-size="21" font-weight="700">01</text>
+<path stroke="#006853" d="M41,172 l7,7 15,-16" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-width="4"/>
+<rect x="88" y="119" width="56" height="79" rx="10" fill="#ffebce"/>
+<text x="116" y="148" text-anchor="middle" fill="#934905" font-size="21" font-weight="700">02</text>
+<path d="M116,159 l-13,24 h26 z" fill="#934905"/><path d="M116,167 v7 M116,178 v0.2" stroke="white" stroke-linecap="round" stroke-width="2.7"/>
+<rect x="152" y="119" width="56" height="79" rx="10" fill="#ffebce"/>
+<text x="180" y="148" text-anchor="middle" fill="#934905" font-size="21" font-weight="700">03</text>
+<path d="M180,159 l-13,24 h26 z" fill="#934905"/><path d="M180,167 v7 M180,178 v0.2" stroke="white" stroke-linecap="round" stroke-width="2.7"/>
+<rect x="216" y="119" width="56" height="79" rx="10" fill="#dfedfc"/>
+<text x="244" y="148" text-anchor="middle" fill="#174d85" font-size="21" font-weight="700">04</text>
+<circle cx="244" cy="172" r="10" stroke="#174d85" fill="none" stroke-width="3.5"/>
+<rect x="280" y="119" width="56" height="79" rx="10" fill="#d9f5eb"/>
+<text x="308" y="148" text-anchor="middle" fill="#006853" font-size="21" font-weight="700">05</text>
+<path stroke="#006853" d="M297,172 l7,7 15,-16" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-width="4"/>
+<rect x="344" y="119" width="56" height="79" rx="10" fill="#ffebce"/>
+<text x="372" y="148" text-anchor="middle" fill="#934905" font-size="21" font-weight="700">06</text>
+<path d="M372,159 l-13,24 h26 z" fill="#934905"/><path d="M372,167 v7 M372,178 v0.2" stroke="white" stroke-linecap="round" stroke-width="2.7"/>
+<rect x="408" y="119" width="56" height="79" rx="10" fill="#dfedfc"/>
+<text x="436" y="148" text-anchor="middle" fill="#174d85" font-size="21" font-weight="700">07</text>
+<circle cx="436" cy="172" r="10" stroke="#174d85" fill="none" stroke-width="3.5"/>
+<rect x="472" y="119" width="56" height="79" rx="10" fill="#d9f5eb"/>
+<text x="500" y="148" text-anchor="middle" fill="#006853" font-size="21" font-weight="700">08</text>
+<path stroke="#006853" d="M489,172 l7,7 15,-16" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-width="4"/>
+<rect x="536" y="119" width="56" height="79" rx="10" fill="#ffebce"/>
+<text x="564" y="148" text-anchor="middle" fill="#934905" font-size="21" font-weight="700">09</text>
+<path d="M564,159 l-13,24 h26 z" fill="#934905"/><path d="M564,167 v7 M564,178 v0.2" stroke="white" stroke-linecap="round" stroke-width="2.7"/>
+<rect x="600" y="119" width="56" height="79" rx="10" fill="#ffebce"/>
+<text x="628" y="148" text-anchor="middle" fill="#934905" font-size="21" font-weight="700">10</text>
+<path d="M628,159 l-13,24 h26 z" fill="#934905"/><path d="M628,167 v7 M628,178 v0.2" stroke="white" stroke-linecap="round" stroke-width="2.7"/>
+<rect x="24" y="212" width="56" height="79" rx="10" fill="#dfedfc"/>
+<text x="52" y="241" text-anchor="middle" fill="#174d85" font-size="21" font-weight="700">11</text>
+<circle cx="52" cy="265" r="10" stroke="#174d85" fill="none" stroke-width="3.5"/>
+<rect x="88" y="212" width="56" height="79" rx="10" fill="#d9f5eb"/>
+<text x="116" y="241" text-anchor="middle" fill="#006853" font-size="21" font-weight="700">12</text>
+<path stroke="#006853" d="M105,265 l7,7 15,-16" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-width="4"/>
+<rect x="152" y="212" width="56" height="79" rx="10" fill="#d9f5eb"/>
+<text x="180" y="241" text-anchor="middle" fill="#006853" font-size="21" font-weight="700">13</text>
+<path stroke="#006853" d="M169,265 l7,7 15,-16" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-width="4"/>
+<rect x="216" y="212" width="56" height="79" rx="10" fill="#d9f5eb"/>
+<text x="244" y="241" text-anchor="middle" fill="#006853" font-size="21" font-weight="700">14</text>
+<path stroke="#006853" d="M233,265 l7,7 15,-16" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-width="4"/>
+<rect x="280" y="212" width="56" height="79" rx="10" fill="#d9f5eb"/>
+<text x="308" y="241" text-anchor="middle" fill="#006853" font-size="21" font-weight="700">15</text>
+<path stroke="#006853" d="M297,265 l7,7 15,-16" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-width="4"/>
+<rect x="344" y="212" width="56" height="79" rx="10" fill="#ffebce"/>
+<text x="372" y="241" text-anchor="middle" fill="#934905" font-size="21" font-weight="700">16</text>
+<path d="M372,252 l-13,24 h26 z" fill="#934905"/><path d="M372,260 v7 M372,271 v0.2" stroke="white" stroke-linecap="round" stroke-width="2.7"/>
+<rect x="408" y="212" width="56" height="79" rx="10" fill="#dfedfc"/>
+<text x="436" y="241" text-anchor="middle" fill="#174d85" font-size="21" font-weight="700">17</text>
+<circle cx="436" cy="265" r="10" stroke="#174d85" fill="none" stroke-width="3.5"/>
+<rect x="472" y="212" width="56" height="79" rx="10" fill="#d9f5eb"/>
+<text x="500" y="241" text-anchor="middle" fill="#006853" font-size="21" font-weight="700">18</text>
+<path stroke="#006853" d="M489,265 l7,7 15,-16" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-width="4"/>
+<rect x="536" y="212" width="56" height="79" rx="10" fill="#ffebce"/>
+<text x="564" y="241" text-anchor="middle" fill="#934905" font-size="21" font-weight="700">19</text>
+<path d="M564,252 l-13,24 h26 z" fill="#934905"/><path d="M564,260 v7 M564,271 v0.2" stroke="white" stroke-linecap="round" stroke-width="2.7"/>
+<rect x="600" y="212" width="56" height="79" rx="10" fill="#dfedfc"/>
+<text x="628" y="241" text-anchor="middle" fill="#174d85" font-size="21" font-weight="700">20</text>
+<circle cx="628" cy="265" r="10" stroke="#174d85" fill="none" stroke-width="3.5"/>
+<rect x="24" y="309" width="632" height="107" rx="12" fill="#ffffff"/>
+<text x="340" y="348" text-anchor="middle" fill="#142f45" font-size="24" font-weight="700">7 筆查詢失敗 ＋ 5 筆等待確認 ＝ 12 筆 P2</text>
+<text x="340" y="387" text-anchor="middle" fill="#425d72" font-size="18" font-weight="400">第 19 輪無法判定，第 20 輪握手成功，還需一次成功才能解除。</text>
+</svg>

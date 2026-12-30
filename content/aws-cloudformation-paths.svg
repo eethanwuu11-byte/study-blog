@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="680" height="529" viewBox="0 0 680 529" font-family="Arial, PingFang TC, Microsoft JhengHei, sans-serif" role="img" aria-labelledby="title desc">
+<title id="title">同一台遊戲主機，兩條驗證路徑</title><desc id="desc">CloudFormation 部署的稽核系統負責事件追蹤。另一端由 R5 做外部握手，R6 在本機讀回簽章收據。</desc>
+<rect x="0" y="0" width="680" height="529" rx="22" fill="#f2f6fa"/>
+<text x="340" y="47" text-anchor="middle" fill="#142f45" font-size="28" font-weight="700">同一台遊戲主機，兩條驗證路徑</text>
+<rect x="20" y="72" width="640" height="207" rx="15" fill="#ffffff"/>
+<rect x="42" y="90" width="43" height="32" rx="7" fill="#174d85"/>
+<text x="63.5" y="113" text-anchor="middle" fill="#ffffff" font-size="19" font-weight="700">01</text>
+<text x="101" y="115" text-anchor="start" fill="#142f45" font-size="23" font-weight="700">雲端稽核｜AWS 發生什麼事？</text>
+<path d="M221,182 L243,182" fill="none" stroke="#425d72" stroke-width="2.4" stroke-linecap="round"/>
+<path fill="#425d72" d="M248,182 l-10,-6 v12 Z"/>
+<path d="M431,182 L453,182" fill="none" stroke="#425d72" stroke-width="2.4" stroke-linecap="round"/>
+<path fill="#425d72" d="M458,182 l-10,-6 v12 Z"/>
+<rect x="20" y="300" width="640" height="207" rx="15" fill="#ffffff"/>
+<rect x="42" y="318" width="43" height="32" rx="7" fill="#006853"/>
+<text x="63.5" y="341" text-anchor="middle" fill="#ffffff" font-size="19" font-weight="700">02</text>
+<text x="101" y="343" text-anchor="start" fill="#142f45" font-size="23" font-weight="700">外部聯測｜這一輪連得上嗎？</text>
+<path d="M221,410 L243,410" fill="none" stroke="#425d72" stroke-width="2.4" stroke-linecap="round"/>
+<path fill="#425d72" d="M248,410 l-10,-6 v12 Z"/>
+<path d="M431,410 L453,410" fill="none" stroke="#425d72" stroke-width="2.4" stroke-linecap="round"/>
+<path fill="#425d72" d="M458,410 l-10,-6 v12 Z"/>
+<rect x="43" y="138" width="174" height="88" rx="11" fill="#dfedfc"/>
+<text x="130" y="173" text-anchor="middle" fill="#174d85" font-size="21" font-weight="700">EventBridge</text>
+<text x="130" y="204" text-anchor="middle" fill="#174d85" font-size="18" font-weight="400">5 條事件規則</text>
+<rect x="253" y="138" width="174" height="88" rx="11" fill="#dfedfc"/>
+<text x="340" y="173" text-anchor="middle" fill="#174d85" font-size="21" font-weight="700">Lambda</text>
+<text x="340" y="204" text-anchor="middle" fill="#174d85" font-size="18" font-weight="400">事件分級</text>
+<rect x="463" y="138" width="174" height="88" rx="11" fill="#dfedfc"/>
+<text x="550" y="173" text-anchor="middle" fill="#174d85" font-size="21" font-weight="700">DynamoDB</text>
+<text x="550" y="204" text-anchor="middle" fill="#174d85" font-size="18" font-weight="400">按事件 ID 建索引</text>
+<text x="340" y="260" text-anchor="middle" fill="#425d72" font-size="18" font-weight="400">CloudFormation 建立 16 項資源，日誌留在 CloudWatch。</text>
+<rect x="43" y="366" width="174" height="88" rx="11" fill="#d9f5eb"/>
+<text x="130" y="401" text-anchor="middle" fill="#006853" font-size="21" font-weight="700">R5 核對目標</text>
+<text x="130" y="432" text-anchor="middle" fill="#006853" font-size="18" font-weight="400">STS 與 EC2</text>
+<rect x="253" y="366" width="174" height="88" rx="11" fill="#d9f5eb"/>
+<text x="340" y="401" text-anchor="middle" fill="#006853" font-size="21" font-weight="700">遊戲握手</text>
+<text x="340" y="432" text-anchor="middle" fill="#006853" font-size="18" font-weight="400">核對通過才執行</text>
+<rect x="463" y="366" width="174" height="88" rx="11" fill="#d9f5eb"/>
+<text x="550" y="401" text-anchor="middle" fill="#006853" font-size="21" font-weight="700">R6 驗簽</text>
+<text x="550" y="432" text-anchor="middle" fill="#006853" font-size="18" font-weight="400">唯讀取回收據</text>
+<text x="340" y="488" text-anchor="middle" fill="#425d72" font-size="18" font-weight="400">查詢失敗時，R5 仍會寫一筆狀態為 unknown 的收據。</text>
+</svg>

@@ -144,6 +144,7 @@ summary{font-weight:bold;cursor:pointer;color:#335962}
 #replay button{background:white;color:#12594e;flex:none;min-height:34px;font-size:13px;padding:5px 9px}
 @media(max-width:520px){#replay{padding:5px 10px}#replay span{font-size:12px}}
 
+#panorama{scroll-margin-block:6px}
 #crew{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
 #crew .move,.barricade g{transform-box:fill-box;transform-origin:center}
 #crew .move{animation-duration:var(--dur);animation-delay:var(--start);animation-timing-function:ease-out;animation-fill-mode:both}
@@ -786,6 +787,10 @@ function clearTeam(){
  $('crew').innerHTML='';$('steps').innerHTML=''
  $('steps').hidden=true;$('sceneText').hidden=false;$('againTeam').hidden=true
 }
+// Reveal a clipped map after explicit input. Auto-play never pulls a reader back.
+function revealMap(){
+ $('panorama').scrollIntoView({block:'nearest',inline:'nearest',behavior:'instant'})
+}
 function duty({role,kind,auto,blocked}){
  const title=acts[role][0]+' '+(auto?'自動':team[role][0])
  return '<div class="duty'+(blocked?' blocked':'')+'" style="--coat:'+team[role][1]+'"><b>'+title+'</b>'+
@@ -859,11 +864,13 @@ $('againFX').onclick=()=>{
  if(timer){stop();paint()}
  if(introTimer)returnToScene()
  else playEffects(true)
+ revealMap()
 }
 $('againTeam').onclick=()=>{
  if(!s||!lastPlan.length||closing)return
  if(timer){stop();paint()}
  showPhase()
+ revealMap()
 }
 function pick(){
  const cpu=mode==='cpu'
@@ -933,6 +940,7 @@ function play(waves,auto=false){
  stop();trace=false;tip=false;s=create(waves)
  if(auto)watch()
  beginWave()
+ revealMap()
 }
 function reset(){
  stop();stopScene();clearTeam()
@@ -959,7 +967,7 @@ $('board').addEventListener('click',ev=>{
  const btn=ev.target.closest('button[data-go]')
  if(!btn||btn.disabled)return
  const v=btn.dataset.go
- if(v==='forward'&&closing){beginWave();return}
+ if(v==='forward'&&closing){beginWave();revealMap();return}
  if(v==='free'||v==='cpu'){mode=v;paint(v);return}
  if(v==='choose'){mode='free';reset();return}
  if(v==='random')chosen=new Set(shuffle(Object.keys(events)).slice(0,2+Math.floor(Math.random()*3)))
@@ -980,6 +988,7 @@ $('board').addEventListener('click',ev=>{
  if(v==='watch'){if(timer)stop();else watch()}
  if(v.startsWith('a-')){stop();tip=false;dispatch(v.slice(2))}
  paint(v)
+ if(v.startsWith('a-')||(v==='watch'&&timer))revealMap()
 })
 window.addEventListener('pagehide',stop)
 paint()

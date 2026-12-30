@@ -121,7 +121,6 @@ summary{font-weight:bold;cursor:pointer;color:#335962}
 #sky .fx-erase{transform-origin:left;animation:wipe 2.7s steps(6) infinite}
 #sky .fx-scan{animation:scan 2.7s linear infinite}
 #sky .fx-gap{animation:gap 2s steps(6) infinite}
-#sky .fx-repair{animation:restore 1.8s ease-out both;opacity:0}
 @keyframes signalPulse{0%,100%{transform:scale(.91)}50%{transform:scale(1.12)}}
 @keyframes packet{0%{transform:translateX(-14px)}85%{transform:translateX(var(--travel));opacity:1}100%{transform:translateX(var(--travel));opacity:0}}
 @keyframes grille{0%,85%,100%{transform:translateY(-13px)}13%,72%{transform:translateY(0)}}
@@ -140,22 +139,97 @@ summary{font-weight:bold;cursor:pointer;color:#335962}
 @keyframes wipe{0%,20%,100%{transform:scaleX(1)}65%,81%{transform:scaleX(.18)}}
 @keyframes scan{0%{transform:translateY(0)}49%{transform:translateY(18px)}100%{transform:translateY(0)}}
 @keyframes gap{0%,40%{opacity:0}41%{opacity:1}96%,100%{transform:translateX(17px);opacity:0}}
-@keyframes restore{0%{opacity:0;transform:scale(.5) translateY(5px)}18%,75%{opacity:1;transform:translateY(-4px)}100%{opacity:0;transform:translateY(-13px)}}
 #replay{display:flex;gap:8px;align-items:center;justify-content:space-between;background:#e8f0ed;padding:6px 16px;border-bottom:1px solid #cfddd7}
 #replay span{font-size:13px;color:#2d5153;line-height:1.4}
 #replay button{background:white;color:#12594e;flex:none;min-height:34px;font-size:13px;padding:5px 9px}
 @media(max-width:520px){#replay{padding:5px 10px}#replay span{font-size:12px}}
-@media(prefers-reduced-motion:reduce){#sky .fx-repair{opacity:1}}
+
+#crew{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+#crew .move,.barricade g{transform-box:fill-box;transform-origin:center}
+#crew .move{animation-duration:var(--dur);animation-delay:var(--start);animation-timing-function:ease-out;animation-fill-mode:both}
+#crew .arrive{animation-name:stride;animation-timing-function:steps(10)}
+#crew .work{animation-name:tool;animation-iteration-count:4;transform-origin:12% 75%}
+#crew .land{animation-name:land}
+#crew .depart{animation-name:leave;opacity:0}
+#crew .scanDown,#crew .travel{animation-name:crossMap;opacity:0;animation-timing-function:linear}
+#crew .shine{animation-name:shine;opacity:0}
+#crew .trace{animation-name:readout;transform-origin:left;animation-timing-function:steps(13)}
+#crew .broadcast{animation-name:broadcast;opacity:0}
+#crew .openLid{transform-origin:bottom left;transform:rotate(-52deg);animation-name:liftLid}
+#crew .retract{animation-name:retract;opacity:0;transform-origin:top;animation-timing-function:steps(9)}
+#crew .halt{animation-name:halt}
+#crew .pull,#crew .push{animation-name:lever;transform-origin:bottom}
+#crew .push{animation-direction:reverse}
+.barricade .arm{transform-origin:left}
+#sky[data-job="lock"] .arm{animation:rail .85s .69s both ease-in-out}
+#sky[data-job="lock"] .pad{animation:secure .65s 1.52s both}
+#crew .barricade .arm{animation:rail .85s .87s reverse both ease-in-out}
+#crew .barricade .pad{animation:secure .55s .43s reverse both}
+#sky[data-job="enter"] .traveller{animation:returnHome 2.4s steps(33) both}
+@keyframes stride{0%{transform:translateX(var(--x));opacity:0}25%{opacity:1;transform:translate(calc(var(--x)*.7),-3px)}50%{transform:translate(calc(var(--x)*.48),0)}75%{transform:translate(calc(var(--x)*.21),-3px)}100%{transform:none}}
+@keyframes tool{0%,100%{transform:none}47%{transform:rotate(-33deg)}75%{transform:rotate(10deg)}}
+@keyframes land{0%{opacity:0;transform:translate(var(--x),var(--y)) scale(.75)}16%{opacity:1}83%{transform:translateY(-2px)}100%{opacity:1;transform:none}}
+@keyframes leave{0%{opacity:1;transform:none}66%{opacity:1}100%{opacity:0;transform:translate(var(--x),var(--y))}}
+@keyframes crossMap{0%{opacity:0;transform:none}12%,81%{opacity:1}100%{opacity:0;transform:translate(var(--x),var(--y))}}
+@keyframes shine{0%{opacity:0;transform:scale(.3)}40%{opacity:1}100%{opacity:0;transform:rotate(90deg) scale(1.5)}}
+@keyframes readout{0%{transform:scaleX(0)}100%{transform:scaleX(1)}}
+@keyframes broadcast{0%{opacity:0;transform:scale(.5)}30%,60%{opacity:1}100%{transform:scale(1.78);opacity:0}}
+@keyframes liftLid{from{transform:none}to{transform:rotate(-52deg)}}
+@keyframes retract{0%{transform:none;opacity:1}90%{opacity:1}100%{transform:scaleY(.15);opacity:0}}
+@keyframes halt{0%{opacity:0;transform:translateY(10px)}40%,80%{transform:translateX(-3px)}60%{transform:translateX(3px)}100%{transform:none}}
+@keyframes lever{from{transform:rotate(-32deg)}to{transform:rotate(30deg)}}
+@keyframes rail{from{transform:rotate(-85deg)}to{transform:none}}
+@keyframes secure{0%{transform:translateY(-16px);opacity:0}67%{transform:translateY(2px)}100%{transform:none;opacity:1}}
+@keyframes returnHome{0%,12%{transform:translateX(-158px)}37%{transform:translate(-110px,-2px)}64%{transform:translate(-54px,-6px)}85%{transform:translate(-12px,0)}93%{transform:translate(-5px,-3px)}100%{transform:none}}
+#dispatch{flex:1;min-width:0}
+#replay{padding:7px 15px}
+#steps{display:grid;gap:7px}
+.duty{display:grid;align-items:center;grid-template-columns:78px repeat(3,1fr);gap:8px}
+.duty b,.grid .chip.role{color:#fff;background:var(--coat)}
+.duty b{font-size:13px;line-height:1.5;border-radius:5px;padding:4px 0;text-align:center;white-space:nowrap}
+#replay .phase{display:block;position:relative;text-align:center;font-size:14px;font-weight:700;color:var(--coat);line-height:1.5;background:linear-gradient(#c8dad4,#c8dad4) bottom/100% 3px no-repeat;padding-bottom:5px;animation:explain .93s var(--delay) both}
+.phase:after{content:"";display:block;position:absolute;bottom:0;left:0;right:0;height:3px;background:var(--coat);transform-origin:left;animation:readout .93s var(--delay) linear both}
+@keyframes explain{0%{color:#536b70}10%,100%{color:var(--coat)}}
+#reruns{display:flex;gap:6px;align-items:center}
+#replay button{min-height:35px;white-space:nowrap}
+#steps .held{color:#783a1c;font-weight:600;font-size:13px;grid-column:2/-1;line-height:1.45}
+#steps .blocked b{background:#86431b}
+#replay:has(.blocked){background:#fff1d9}
+.grid .role{font-family:inherit;font-size:13px;font-weight:700;white-space:nowrap}
+@media(max-width:720px){
+ #replay{padding:6px 10px}.duty{grid-template-columns:64px repeat(3,1fr);gap:5px}
+ #replay .phase,.duty b{font-size:13px}
+ #replay button{padding:5px 7px}.grid .role{font-size:12px;padding:2px 5px}
+ .grid button{gap:6px;font-size:14px}
+}
+@media(max-width:580px){
+ #replay{flex-wrap:wrap;gap:4px 8px;padding:6px 10px}
+ #dispatch:has(#steps:not([hidden])){flex-basis:100%}
+ #reruns{margin-left:auto}
+ #replay button{min-height:31px;font-size:12px;padding:4px 9px}
+ #replay .phase,.duty b{font-size:12px}
+ .duty{gap:4px;grid-template-columns:60px repeat(3,1fr)}
+ .grid button{font-size:13px;gap:4px}
+ #status{padding:7px 0}
+ #sky[data-job="probe"]~#state{left:auto;right:6px}
+}
+@media(max-width:375px){.grid button{font-size:12px}.duty{grid-template-columns:52px repeat(3,1fr)}#replay .phase,.duty b{font-size:11px}}
+#panorama[data-still="true"] #crew *,#panorama[data-still="true"] .barricade *,#panorama[data-still="true"] .traveller,#steps[data-still="true"] .phase,#steps[data-still="true"] .phase:after{animation:none!important}
+@media(prefers-reduced-motion:reduce){.phase:after{animation:none!important}}
 
 </style></head>
 <body><main>
 <header><h1><svg width="29" height="29" viewBox="0 0 30 30" aria-hidden="true"><path d="M15 2 28 9 15 16 2 9Z" fill="#b2e68e"/><path d="M2 9 15 16 15 29 2 22Z" fill="#4ab59e"/><path d="M28 9 15 16 15 29 28 22Z" fill="#288574"/><path d="M7 13v4l5 3v-4M23 13v6l-4 2v-6" fill="#ddffe8"/></svg>方塊村守備隊 <small>LUANTI / 04</small></h1><button class="flat" id="reset">重新選題</button></header>
-<div id="panorama"><svg viewBox="0 0 400 103" id="sky" role="img" aria-label="方塊村的網路閘門、遊戲主機和備份倉庫" shape-rendering="crispEdges"></svg><span id="state" aria-live="polite"></span></div>
+<div id="panorama"><svg viewBox="0 0 400 103" id="sky" role="img" aria-label="方塊村的網路閘門、遊戲主機和備份倉庫" shape-rendering="crispEdges"></svg><svg viewBox="0 0 400 103" id="crew" aria-hidden="true" shape-rendering="crispEdges"></svg><span id="state" aria-live="polite"></span></div>
 <div id="status"></div>
-<div id="replay" hidden><span id="sceneText" aria-live="polite"></span><button id="againFX">↻ 重播本波</button></div>
+<div id="replay" hidden>
+ <div id="dispatch" aria-live="polite" aria-atomic="true"><span id="sceneText"></span><div id="steps" hidden></div></div>
+ <div id="reruns"><button id="againFX">↻ 攻擊</button><button id="againTeam" hidden>↻ 防守</button></div>
+</div>
 <section id="board" aria-label="遊戲操作"></section>
 <details id="how"><summary>怎麼玩？哪些是演練假設？</summary>
 <p>選一個或多個事件，按「開始防守」。每次派遣一個角色會用掉一次調度，次數是本波事件數加七。你也可以按「自動示範」觀察處理順序，隨時暫停接手。</p>
+<p>隊員頭上的代號和下方按鈕相同。跟著三格進度看處理過程。按「↻ 防守」可以重看最近一次調度，包含接手的自動修復。重播會暫停示範，不扣分也不消耗調度。</p>
 <p>維護時由 R1 控制鎖定。R2 管理主機與容器，R3 保護網路，R4 核對世界與備份，R5 驗證玩家重返，R6 比對證據。異常排除後，依序由 R5、R6、R1 驗收。分數從 100 起算，每次無效調度扣 8 分，超出必要修復步驟的服務中斷每回合扣 2 分。</p>
 <p>這是離線教學模型。為了方便練習，假設保護副本與獨立紀錄可用，並模擬流量分流、暫停修復和玩家登入。回合長度、成績與處置結果只適用於遊戲。全程不連接主機或 AWS，也不發送網路請求。</p>
 </details>
@@ -381,7 +455,7 @@ function landscape(s){
    r(x+5,55,2,4,'#f5bd57')
  }
  r(72,47,15,8,'#3a535a');r(72,48,15,3,'#aab5a5')
- for(let x=73;x<87;x+=4)r(x,55,2,h.net?20:5,'#304750')
+ for(let x=73;x<87;x+=4)r(x,55,2,a.has('gate')?20:5,'#304750')
  for(let i=0;i<3;i++)r(74+i*4,51,3,2,h.net?'#fc724c':'#a7eb9d')
  // Main hall on a stone foundation.
  function cabin(x,y,w,roof,light,bad){
@@ -413,10 +487,12 @@ function landscape(s){
  for(let x of [339,349]){
    r(x,65,10,11,'#695034');r(x+1,66,8,8,'#df9c4e');r(x+1,68,8,2,'#9f6333');r(x+4,68,2,3,'#ffed9d')
  }
- // Player sprite.
+ // After a confirmed external login the original player stays by the village hall.
+ z+='<g transform="translate('+(s?.check?158:0)+' 0)"><g class="traveller">'
  r(26,72,3,7,'#36445b');r(31,72,3,7,'#36445b');r(25,66,10,8,'#28598a')
  r(26,58,9,9,'#e6ae6d');r(25,57,11,4,'#5c3931');r(25,60,3,4,'#5c3931')
  r(32,62,2,2,'#162937');r(25,66,10,2,'#c94e32');r(24,69,3,4,'#f0b870')
+ end();end()
  // Grass and cutaway ground.
  for(let x=0;x<400;x+=8){
     let y=87+rand(3);r(x,y,8,18,'#795236');r(x,y,8,6+rand(4),'#a06a43')
@@ -432,8 +508,7 @@ function landscape(s){
 }
 
 // Overlay each effect at an independent location so combinations remain legible.
-const focusPoint={gate:[80,44],flood:[42,63],host:[199,28],app:[157,32],world:[238,55],copy:[322,34],probe:[28,43],fake:[122,28],logs:[370,39]}
-function mapEffects(view,repaired=[]){
+function mapEffects(view){
  const a=view?.active||new Set()
  let svg=''
  const add=t=>svg+=t
@@ -513,38 +588,188 @@ function mapEffects(view,repaired=[]){
    effect('logs',casing+rows+g('fx-scan',r(356,29,34,2,'#ff7f50'))+
      repeat(4,i=>g('fx-gap',r(371,30+i*5,10,3,'#e84a39'),delay(i*.53))))
  }
- if(view?.lock)add(at(201,59,r(-8,-7,16,14,'#214151')+r(-5,-12,10,8,'#214151')+r(-3,-10,6,4,cream)+r(-2,-4,4,8,gold)))
- for(const k of repaired){
-   const [x,y]=focusPoint[k]
-   add(at(x,y,g('fx-repair',r(-9,-10,18,20,'#e2ffbb')+r(-11,-8,22,16,'#e2ffbb')+r(-9,-8,18,16,'#087058')+
-    line('M-6 0l4 4 8-9','#efffda',3)+repeat(5,i=>spark(-4+i*2,0,i,'#e5ffa0')))))
- }
+ if(view?.lock)add(maintenanceBarrier())
  return svg
 }
 
+// Each dispatch is a presentation of a completed engine step. It never updates the score.
+const team={
+ lead:['指揮','#8b451b','#ffc24c',151,1],
+ host:['主機','#244d96','#70b8ff',246,-1],
+ net:['網路','#006361','#50e4cb',109,-1],
+ save:['存檔','#60419b','#c7a2ff',286,1],
+ test:['測試','#9c3652','#ff96ae',227,-1],
+ audit:['稽核','#34516d','#a0dcff',320,1]
+}
+const stages={
+ lock:['暫停修復','放下柵欄','鎖定維護'],
+ unlock:['確認版本','解除鎖定','恢復調度'],
+ close:['核對進度','覆核證據','升旗結案'],
+ host:['主機離線','啟動 EC2','主機上線'],
+ app:['重組容器','啟動遊戲','載入世界'],
+ gate:['核對規則','補回規則','拉起閘門'],
+ flood:['偵測壅塞','分流封包','入口順暢'],
+ copy:['開啟保險箱','取回副本','核對版本'],
+ world:['載入備份','重建地圖','隔離驗證'],
+ probe:['重接探測器','送出訊號','收到樣本'],
+ enter:['建立新連線','玩家入村','核對進度'],
+ fake:['比對簽章','隔離假收據','保留真收據'],
+ logs:['找出缺漏','比對原始檔','補齊索引'],
+ audit:['收集收據','比對事件','時間線吻合']
+}
+const dRect=(x,y,w,h,c)=>'<rect x="'+x+'" y="'+y+'" width="'+w+'" height="'+h+'" fill="'+c+'"/>'
+const dAt=(x,y,b)=>'<g transform="translate('+x+' '+y+')">'+b+'</g>'
+const dPath=(p,c,w)=>'<path d="'+p+'" '+(w?'fill="none" stroke="'+c+'" stroke-width="'+w+'"':'fill="'+c+'"')+'/>'
+const multiple=(n,fn)=>Array.from({length:n},(_,i)=>fn(i)).join('')
+const motion=(name,content,delay=0,ms=650,x=0,y=0)=>'<g class="move '+name+'" style="--start:'+delay+'ms;--dur:'+ms+'ms;--x:'+x+'px;--y:'+y+'px">'+content+'</g>'
+const navy='#182f41',white='#fff9dd',amber='#ffbf40',aqua='#5cf2de',coral='#fb6545'
+function maintenanceBarrier(){
+ const r=dRect
+ const bar=r(176,64,48,9,navy)+r(177,65,46,6,amber)+multiple(6,i=>dAt(179+7*i,65,dPath('M0 6l3-6h4l-3 6Z',navy)))
+ const pad=r(191,50,18,15,navy)+r(193,52,14,11,amber)+r(198,55,4,6,navy)+dPath('M195 51V44H205V51',navy,4)
+ return '<g class="barricade">'+r(176,59,4,19,navy)+r(220,59,4,19,navy)+
+  '<g class="arm">'+bar+'</g><g class="pad">'+pad+'</g></g>'
+}
+function worker(role,x,dir){
+ const r=dRect,p=dPath,at=dAt,[,coat,cap]=team[role]
+ const tool={
+  lead:r(8,-18,2,13,navy)+r(9,-18,7,5,cap)+r(9,-18,7,1,white),
+  host:p('M9 -7l5-8',navy,4)+p('M10 -7l5-8','#d1ebef',2)+p('M12 -19v5h5l2-4-4 1v-4Z','#e7fbff'),
+  net:p('M9 -15l6-2 5 2v7l-5 5-6-5Z',navy)+p('M11 -14l4-1 3 1v5l-3 3-4-3Z',cap)+r(12,-13,2,4,white),
+  save:r(10,-16,9,10,navy)+r(11,-15,7,8,cap)+r(12,-15,4,3,white)+r(12,-10,5,2,navy),
+  test:r(10,-15,7,10,navy)+r(14,-20,2,5,navy)+r(11,-13,5,3,aqua)+r(12,-8,2,1,white),
+  audit:p('M10 -7l4-6',navy,3)+r(12,-20,10,10,navy)+r(14,-18,6,6,'#9adfde')+r(15,-17,3,3,white)
+ }[role]
+ const body=r(-6,-14,12,14,navy)+r(-5,-12,10,7,coat)+r(-4,-12,2,6,cap)+r(-5,-5,10,1,amber)+
+  r(-7,-21,14,10,navy)+r(-5,-20,11,8,'#ffc481')+r(3,-17,2,3,navy)+r(-6,-18,3,4,coat)+
+  r(-7,-24,13,6,navy)+r(-5,-26,9,3,navy)+r(-5,-23,10,4,coat)+r(-4,-25,7,4,cap)+
+  r(-6,-21,15,2,cap)+r(2,-24,3,3,white)+r(-8,-12,4,6,coat)+r(-8,-7,4,3,'#ffc481')+
+  r(-1,-3,2,3,'#d9ac68')+r(-7,-2,6,2,navy)+r(1,-2,6,2,navy)+
+  motion('work',r(3,-11,7,5,coat)+tool+r(8,-11,4,4,'#ffc481'),560,490)
+ const badge=r(-12,-43,24,14,white)+r(-11,-42,22,12,coat)+p('M-3 -30h6l-3 4Z',coat)+
+  '<text x="0" y="-32.5" text-anchor="middle" fill="white" font-size="10" font-family="Arial,sans-serif" font-weight="bold" shape-rendering="geometricPrecision">'+acts[role][0]+'</text>'
+ return at(x,84,motion('arrive',r(-9,-1,18,2,'#26353166')+'<g transform="scale('+dir+' 1)">'+body+'</g>'+badge,0,560,-dir*22))
+}
+function defenseArt(job,view){
+ const {role,kind,blocked}=job
+ const r=dRect,at=dAt,p=dPath,m=motion,n=multiple,[,,light,x,dir]=team[role]
+ const box=(x,y,w,h,c)=>r(x-1,y-1,w+2,h+2,navy)+r(x,y,w,h,c)
+ const doc=(x,y,col=white)=>box(x,y,14,18,col)+r(x+2,y+3,9,2,navy)+r(x+2,y+7,7,2,navy)+r(x+2,y+12,10,3,'#487790')
+ const beam=(x,y,w,h,t=700)=>m('scanDown',r(x-2,y-1,w+4,4,'#41dbe990')+r(x,y,w,2,white),t,850,0,h)
+ const arrow=(x,y,c)=>at(x,y,p('M0 0h6v-3l7 5-7 5V4H0Z',navy)+p('M1 1h6v-2l4 3-4 3V3H1Z',c))
+ const rise=(b,t=700,dx=0,dy=12,ms=520)=>m('land',b,t,ms,dx,dy)
+ const lamp=(x,y,w,c)=>box(x,y,w,4,c)+r(x+1,y+1,w-2,1,white)
+ const flash=(x,y,t)=>m('shine',at(x,y,p('M-6 0h12M0 -6V6',white,2)),t,570)
+ let art='',px=x,facing=dir
+ if(kind==='app'){px=130;facing=1}
+ if(kind==='fake'){px=155;facing=-1}
+ if(kind==='probe'){px=58;facing=-1}
+ if(kind==='audit'){px=248;facing=-1}
+ if(kind==='world')facing=-1
+ if(blocked){
+  const atX=px+facing*29
+  art=at(atX,50,m('halt',p('M-6 -13H6L13 -6V6L6 13H-6L-13 6V-6Z',navy)+p('M-5 -11H5L11 -5V5L5 11H-5L-11 5V-5Z',amber)+r(-2,-8,4,10,navy)+r(-2,5,4,3,navy),180,550))
+ }else if(kind==='lock'||kind==='unlock'){
+  const lock=kind==='lock'
+  // The lowered gate remains in the base map throughout maintenance.
+  art=(lock?'':m('depart',maintenanceBarrier(),1870,420,0,14))+
+   box(162,67,11,9,navy)+m(lock?'pull':'push',r(166,55,3,15,'#e5e7d3')+box(164,53,7,6,amber),410,650)+
+   n(2,i=>rise(lamp(175+i*42,54,7,lock?amber:aqua),1450+i*200,0,-4))
+ }else if(kind==='close'){
+  art=rise(doc(152,13),250,-25,-4)+rise(doc(171,13,'#b3eaf4'),640,23,-5)+beam(151,14,35,17,1050)+
+   rise(r(199,4,3,28,navy),980,0,18)+rise(r(201,5,28,14,navy)+r(202,6,26,12,light)+r(206,8,8,8,white)+r(208,10,4,4,team.lead[1])+r(217,9,8,2,white)+r(217,13,6,2,white),1760,0,17,730)+flash(231,9,2370)
+ }else if(kind==='host'){
+  art=box(178,11,43,16,navy)+r(221,15,4,8,navy)+
+   m('depart',r(181,14,6,10,coral),700,120)+
+   n(5,i=>rise(r(181+8*i,14,6,10,i<2?amber:aqua),710+i*250,0,2,170))+
+   m('depart',r(176,49,48,26,'#10213999'),1300,830)+
+   p('M200 27V39',navy,3)+rise(p('M200 27V39',aqua,2),1660,0,-10)+
+   rise(box(192,39,16,14,navy)+p('M197 42l-2 3v3l2 2h6l2-2v-3l-2-3M200 40v6',aqua,2),1910,0,4)+flash(208,39,2290)
+ }else if(kind==='app'){
+  const unit=(x,y)=>box(x,y,26,8,'#35608e')+r(x+2,y+2,13,2,white)+r(x+19,y+2,4,4,aqua)
+  art=box(145,17,30,35,'#192a44')+n(3,i=>rise(unit(147,41-i*11),320+i*440,[-19,21,-12][i],-13,560))+
+   rise(p('M175 45h17',navy,4)+p('M175 45h17',aqua,2),1610,-16,0)+
+   n(2,i=>m('depart',r(181+i*29,58,9,9,navy),1680+i*300,200)+flash(186+i*29,63,1920+i*300))
+ }else if(kind==='gate'){
+  art=m('retract',n(4,i=>r(73+i*4,54,2,22,navy))+box(71,71,18,4,coral),1250,970)+
+   rise(doc(73,18),200,20,0)+beam(72,19,16,16,480)+n(3,i=>rise(lamp(71+7*i,46,5,aqua),900+260*i,0,-6,200))+
+   (!view.active.has('flood')?n(3,i=>m('travel',arrow(45,70,aqua),1910+i*210,800,49,0)):'')
+ }else if(kind==='flood'){
+  art=n(3,i=>n(3,j=>m('travel',arrow(0,54+9*i,coral),j*235+i*75,830,41,0)))+
+   rise(box(43,57,12,15,navy)+p('M44 65h4v-5h5M48 65v4h5',aqua,2),650,0,-15)+
+   n(2,i=>n(3,j=>m('travel',arrow(54,61+6*i,aqua),1070+j*430,920,31,i?9:-13)))+
+   n(2,i=>rise(arrow(61,47+i*29,aqua),2040+i*180,-15,0))
+ }else if(kind==='copy'){
+  const lid=box(310,51,24,8,'#d89239')+r(319,52,5,7,white)
+  art=box(310,59,24,16,'#a26429')+r(311,61,22,3,amber)+r(319,61,6,7,navy)+
+   m('openLid',lid,370,620)+rise(doc(319,24,'#f2dcff'),790,-5,32,780)+
+   beam(317,24,18,17,1460)+rise(box(329,35,9,9,team.save[1])+r(331,37,5,5,light),2010,9,5)+flash(340,32,2400)
+ }else if(kind==='world'){
+  // Move tiles from the protected copy into a sandbox while the live gate stays down.
+  const crack='M155 102l19-11-3-6 21-4 10 7 14-4 9-8 11 6 14-3 9 15 11 3'
+  const block=(x,y)=>box(x,y,13,11,'#945e38')+r(x,y,13,5,'#70a43f')+r(x,y,13,2,'#dafc85')+r(x+3,y+7,3,2,'#d18a4d')
+  art=m('depart',p(crack,'#823027',9)+p(crack,'#ff903b',4),1150,1000)+
+   rise(doc(314,29,'#eedbff'),50,0,30)+
+   n(7,i=>rise(block(245-i*14,87),420+i*190,69+i*14,-49,710))+
+   rise(box(231,33,35,38,'#163357'),960,0,-12)+
+   n(2,i=>rise(block(235+14*i,55),1230+i*210,75-i*14,-20))+
+   rise(r(244,46,9,10,'#b26f43')+r(240,41,17,8,'#76b750')+r(243,37,10,5,'#bce752'),1660,10,-12)+
+   beam(232,34,33,35,2040)
+ }else if(kind==='probe'){
+  art=r(25,36,4,17,navy)+r(20,51,14,3,navy)+m('depart',box(23,32,8,8,coral),530,180)+
+   rise(box(23,32,8,8,aqua),470,19,9)+
+   n(3,i=>m('broadcast',p('M19 29l-4 5v5l4 4M35 29l4 5v5l-4 4',navy,2.5),840+i*420,990))+
+   rise(box(58,17,41,18,navy),940,-13,5)+
+   m('trace',p('M60 27h7l4-5 5 9 6-11 4 7h10',aqua,2),1390,1140)+flash(95,27,2390)
+ }else if(kind==='enter'){
+  art=n(3,i=>rise(lamp(41+i*53,81,22,aqua),410+i*510,-15,0))+
+   m('travel',arrow(34,65,amber),180,1770,146,0)+
+   rise(box(169,10,41,17,navy)+r(173,14,7,7,'#ffc481')+r(172,13,9,3,'#794734')+r(172,21,9,4,'#4981c1'),1810,0,13)+
+   n(3,i=>rise(r(185+7*i,16,5,7,light),2040+180*i,0,4,220))+flash(211,10,2450)
+ }else if(kind==='fake'){
+  const bin=box(94,60,21,16,'#7e352b')+r(94,60,21,4,coral)+p('M101 66l7 7m-7 0 7-7',white,2)
+  art=doc(122,17)+beam(104,16,34,19,180)+
+   m('depart',doc(104,17,'#ffab8c')+p('M106 20l10 11m-10 0 10-11','#a3372c',2),960,820,-7,45)+bin+
+   rise(box(93,57,23,4,coral),1720,0,-8,330)+
+   rise(box(131,28,9,9,'#1c6674')+r(133,30,5,5,aqua),1950,15,-10)+flash(142,30,2350)
+ }else if(kind==='logs'){
+  const screen=x=>box(x,16,25,34,navy)+r(x+2,18,21,4,'#9bc8d5')
+  const line=(x,i)=>r(x+2,25+6*i,3,3,amber)+r(x+7,25+6*i,15-i*2,3,i%2?white:aqua)
+  art=screen(365)+rise(screen(330)+n(4,i=>line(330,i)),100,-19,3)+
+   n(4,i=>i%2?rise(line(365,i),400+i*480,-35,0,720):line(365,i))+
+   beam(330,23,60,24,820)+flash(380,43,2410)
+ }else if(kind==='audit'){
+  art=box(173,10,55,22,navy)+rise(doc(148,12),110,-35,3)+rise(doc(239,12,'#b3eaf4'),320,36,3)+
+   n(3,i=>rise(box(179+i*18,18,7,7,light),470+i*480,i===0?-27:i===1?0:27,i===1?25:0))+
+   m('trace',p('M177 21h47',aqua,2),1500,970)+n(3,i=>rise(r(181+i*18,20,3,3,white),1930+i*210,0,-4,270))
+ }
+ return '<g data-defense="'+(blocked?'blocked':kind)+'" data-role="'+acts[role][0]+'">'+art+worker(role,px,facing)+'</g>'
+}
+
 const $=id=>document.getElementById(id)
-let chosen=new Set(['gate','app']), mode='free', s=null, timer=null, tip=false, trace=false
-let lastMatch=null,lastWave=-1,viewKey='',beforeFX=new Set(),introTimer=null,previousTurn=-1
-function mapScene(view,preview=false){
+let chosen=new Set(['gate','app','world']), mode='free', s=null, timer=null, tip=false, trace=false
+let viewKey='',introTimer=null,phaseTimer=null,closing=false,attackReplay=false,lastPlan=[]
+const displayTime=3450
+function mapScene(view,preview=false,job=''){
  const a=view.active,h=health(view)
- const text=preview?(s?'攻擊重播':'事件預覽'):s?(s.done?(s.won?'任務完成':'調度用完'):s.lock?'維護中':h.blocked?'服務受阻':s.audit?'可以結案':s.check?'重返已確認':'等待驗收'):'模擬待命'
+ const text=closing?'本波結案':preview?(s?(attackReplay?'攻擊重播':'遭受攻擊'):'事件預覽'):s?(s.done?(s.won?'任務完成':'調度用完'):view.lock?'維護中':h.blocked?'服務受阻':view.audit?'可以結案':view.check?'重返已確認':'等待驗收'):'模擬待命'
  $('state').textContent=text
  $('state').className=h.blocked||s?.won===false?'warn':''
- const key=JSON.stringify([[...a],!!view.lock,preview,s?.done])
- const fixed=s&&!preview?[...beforeFX].filter(k=>!a.has(k)):[]
- if(key!==viewKey||fixed.length){
-   $('sky').innerHTML=landscape(view)+mapEffects(view,fixed)
-   $('sky').setAttribute('aria-label','方塊村 · '+text+'。'+[...a].map(k=>events[k][0]).join('、'))
+ const key=JSON.stringify([[...a],!!view.lock,!!view.check,preview,s?.done])
+ $('sky').setAttribute('data-job',job)
+ if(key!==viewKey||job==='enter'||job==='lock'){
+   $('sky').innerHTML=landscape(view)+mapEffects(view)
    viewKey=key
  }
- beforeFX=new Set(a)
+ $('sky').setAttribute('aria-label','方塊村 · '+text+'。'+[...a].map(k=>events[k][0]).join('、'))
  $('replay').hidden=!s
  if(s){
    $('sceneText').textContent=preview?'本波攻擊　'+[...a].map(k=>events[k][0]).join('、'):
     s.done&&s.won?'本波已結案，所有異常都已排除。':
     a.size?'地圖異常　'+[...a].map(k=>events[k][0]).join('、'):
-    s.lock?'還原已驗證，等待解除維護。':'地圖上的異常已排除，仍須完成驗收。'
-   $('againFX').textContent=preview?'回到現況':'↻ 重播本波'
+    view.lock?'還原已驗證，等待解除維護。':'地圖上的異常已排除，仍須完成驗收。'
+   $('againFX').textContent=preview?'回到現況':'↻ 攻擊'
+   $('againFX').hidden=closing
  }
  const entries=[
   ['網路入口',h.net?'異常':'正常',h.net],
@@ -553,38 +778,100 @@ function mapScene(view,preview=false){
  ]
  $('status').innerHTML=entries.map(([title,value,bad])=>'<div class="stat"><span>'+title+'</span><b class="'+(bad?'red':'')+'">'+value+'</b></div>').join('')
 }
-function clearIntro(){
+function stopScene(){
  clearTimeout(introTimer);introTimer=null
+ clearTimeout(phaseTimer);phaseTimer=null
+}
+function clearTeam(){
+ $('crew').innerHTML='';$('steps').innerHTML=''
+ $('steps').hidden=true;$('sceneText').hidden=false;$('againTeam').hidden=true
+}
+function duty({role,kind,auto,blocked}){
+ const title=acts[role][0]+' '+(auto?'自動':team[role][0])
+ return '<div class="duty'+(blocked?' blocked':'')+'" style="--coat:'+team[role][1]+'"><b>'+title+'</b>'+
+  (blocked?'<span class="held">'+blocked+'</span>':stages[kind].map((step,i)=>'<span class="phase" style="--delay:'+(i*930)+'ms">'+step+'</span>').join(''))+'</div>'
+}
+function showPhase(index=0,still=false){
+ stopScene()
+ const {jobs,view}=lastPlan[index]
+ const first=jobs[0]
+ $('panorama').setAttribute('data-still',String(still))
+ $('steps').setAttribute('data-still',String(still))
+ mapScene(view,false,first.blocked?'blocked':first.kind)
+ $('crew').innerHTML=jobs.map(j=>defenseArt(j,view)).join('')
+ $('sceneText').hidden=true;$('steps').hidden=false
+ $('steps').innerHTML=jobs.map(duty).join('')
+ $('againTeam').hidden=closing
+ // R1 must lift the lock before the automatic crew can take over.
+ if(index+1<lastPlan.length)phaseTimer=setTimeout(()=>showPhase(index+1),displayTime)
+ else if(closing)phaseTimer=setTimeout(beginWave,displayTime)
+ else if(timer)watch()
+}
+function automaticJobs(initial,remaining){
+ return ['gate','host'].filter(k=>initial.has(k)&&!remaining.has(k)).map(kind=>({kind,role:kind==='gate'?'net':'host',auto:true}))
+}
+function snapshot(){
+ return {active:new Set(s.active),lock:s.lock,check:s.check,audit:s.audit}
 }
 function playEffects(replay=false){
- clearIntro()
- viewKey=''
+ stopScene();clearTeam()
+ attackReplay=replay;viewKey=''
  mapScene({active:new Set(s.waves[s.wave])},true)
- if(!replay)$('state').textContent='遭受攻擊'
- introTimer=setTimeout(()=>{introTimer=null;mapScene(s)},replay?4300:2250)
+ introTimer=setTimeout(returnToScene,replay?4300:2250)
 }
-function drawState(){
- const waveChanged=s&&(s!==lastMatch||s.wave!==lastWave)
- if(!s||waveChanged||previousTurn!==s.turn)clearIntro()
- lastMatch=s;lastWave=s?.wave;previousTurn=s?.turn
- if(!s){
-   const active=mode==='free'?chosen:new Set()
-   mapScene({active},active.size>0)
- }else if(waveChanged)playEffects()
- else if(!introTimer)mapScene(s)
+function returnToScene(){
+ stopScene()
+ if(lastPlan.length)showPhase(attackReplay?lastPlan.length-1:0,attackReplay)
+ else mapScene(s)
+}
+function beginWave(){
+ closing=false
+ const jobs=automaticJobs(new Set(s.waves[s.wave]),s.active)
+ lastPlan=jobs.length?[{jobs,view:snapshot()}]:[]
+ playEffects()
+ if(timer)watch()
+ paint()
+}
+function dispatch(role){
+ if(!s||s.done||closing||!Object.hasOwn(acts,role))return
+ stopScene()
+ const before=snapshot(),errors=s.errors,wave=s.wave,initial=before.active
+ const kind={
+   lead:before.lock?'unlock':initial.has('world')?'lock':'close',
+   host:initial.has('host')?'host':'app',
+   net:initial.has('gate')?'gate':'flood',
+   save:initial.has('copy')?'copy':'world',
+   test:initial.has('probe')?'probe':'enter',
+   audit:initial.has('fake')?'fake':initial.has('logs')?'logs':'audit'
+ }[role]
+ step(s,role)
+ if(s.done)stop()
+ closing=s.wave!==wave
+ const blocked=s.errors>errors?s.history.find(h=>h.turn===s.turn&&h.nature==='warn').detail:''
+ const more=kind==='unlock'&&!blocked?automaticJobs(initial,s.active):[]
+ const view=closing?before:more.length?{...before,lock:false}:snapshot()
+ lastPlan=[{view,jobs:[{kind,role,blocked}]}]
+ if(more.length)lastPlan.push({view:snapshot(),jobs:more})
+ showPhase()
 }
 $('againFX').onclick=()=>{
- if(!s)return
- if(introTimer){clearIntro();mapScene(s);return}
+ if(!s||closing)return
  if(timer){stop();paint()}
- playEffects(true)
+ if(introTimer)returnToScene()
+ else playEffects(true)
+}
+$('againTeam').onclick=()=>{
+ if(!s||!lastPlan.length||closing)return
+ if(timer){stop();paint()}
+ showPhase()
 }
 function pick(){
  const cpu=mode==='cpu'
+ const allSix=!cpu&&chosen.has('world')&&['host','app'].some(k=>chosen.has(k))&&['gate','flood'].some(k=>chosen.has(k))
  return '<div class="line"><h2>設計一波攻擊</h2><div class="tabs"><button data-go="free" aria-pressed="'+!cpu+'">自由組合</button><button data-go="cpu" aria-pressed="'+cpu+'">電腦出題</button></div></div>'+
  (cpu?'<p class="small">電腦連出三波，結案後進到下一波。每次重開都會換題。</p><div class="half"><div><b>01　試探</b>一個隨機事件</div><div><b>02　夾擊</b>兩個關聯事件</div><div><b>03　混戰</b>四個同時發生</div></div><p class="small">下一波可能同時影響服務、存檔與證據。每波的調度次數會重置。</p>':
  '<p class="small">點選事件，地圖會即時預覽。可以組合多種攻擊，再點一次即可取消。</p><div class="grid">'+Object.entries(events).map(([k,[label,role,ic,detail]])=>'<button class="event" data-go="e-'+k+'" aria-pressed="'+chosen.has(k)+'" title="'+detail+'">'+icon(ic)+label+'<i aria-hidden="true">'+(chosen.has(k)?'✓':'')+'</i></button>').join('')+'</div><div class="line sub"><strong>已選 '+chosen.size+' / 9</strong><div><button class="flat" data-go="random">隨機組合</button><button class="flat" data-go="clear">清空</button></div></div>')+
- '<div class="links action"><button class="primary" data-go="play" '+(!cpu&&!chosen.size?'disabled':'')+'>開始防守　→</button><button data-go="demo" '+(!cpu&&!chosen.size?'disabled':'')+'>自動示範</button></div><div class="sub" id="note">自己調度 R1～R6，或看電腦示範。所有事件只在這一頁模擬。</div>'
+ '<div class="links action"><button class="primary" data-go="play" '+(!cpu&&!chosen.size?'disabled':'')+'>開始防守　→</button><button data-go="demo" '+(!cpu&&!chosen.size?'disabled':'')+'>自動示範</button></div><div class="sub" id="note">'+(allSix?'這組事件會動員全隊。按「自動示範」看 R1～R6 接力修復。':'自己調度 R1～R6，或看電腦示範。')+'所有事件只在這一頁模擬。</div>'
 }
 function timeline(){
  return '<details id="log" '+(trace?'open':'')+'><summary>本局紀錄 · '+s.history.length+' 筆</summary><ol class="feed">'+s.history.map(x=>'<li class="'+x.nature+'"><time>W'+x.w+' · '+String(x.turn).padStart(2,'0')+'</time><span class="chip">'+x.tag+'</span><div>'+x.detail+'</div></li>').join('')+'</ol></details>'
@@ -602,7 +889,7 @@ function playing(){
  flags.push('<span class="chip '+(s.check?'':'warn')+'">玩家'+(s.check?'已重返':'待確認')+'</span>','<span class="chip '+(s.audit?'':'warn')+'">證據'+(s.audit?'已核對':'待核對')+'</span>')
  const b=best(s)
  return '<div class="line"><h2>第 '+(s.wave+1)+' / '+s.waves.length+' 波</h2><div id="mission">調度剩餘 <strong class="score">'+left+' / '+s.budget+'</strong></div></div><div id="progress"><div class="'+(left<=3?'low':'')+'" style="width:'+left/s.budget*100+'%"></div></div><div id="flags">'+flags.join('')+'</div>'+
- '<div class="grid">'+Object.keys(acts).map(k=>'<button class="'+((tip||timer)&&k===b?'pick':'')+'" data-go="a-'+k+'"><span class="chip">'+acts[k][0]+'</span>'+actionName(s,k)+'</button>').join('')+'</div>'+
+ '<div class="grid">'+Object.keys(acts).map(k=>'<button class="'+((tip||timer)&&k===b?'pick':'')+'" data-go="a-'+k+'"><span class="chip role" style="--coat:'+team[k][1]+'">'+acts[k][0]+' '+team[k][0]+'</span>'+actionName(s,k)+'</button>').join('')+'</div>'+
  recent()+
  ((tip||timer)?'<div id="hint"><b>建議 '+acts[b][0]+'</b>　'+hint(s)+'</div>':'')+
  '<div class="links action"><button class="primary" data-go="help">'+(tip?'收起提示':'下一步提示')+'</button><button data-go="watch">'+(timer?'暫停示範':'自動示範')+'</button><button data-go="retry">重試本局</button></div>'+timeline()
@@ -621,8 +908,13 @@ function finish(){
  notes.map(t=>'<p>'+t+'</p>').join('')+'</div><div class="links action"><button class="primary" data-go="retry">同一組再玩</button><button data-go="again">電腦新題</button><button data-go="choose">自選事件</button></div>'+timeline()
 }
 function paint(focus=''){
- drawState()
- $('board').innerHTML=!s?pick():s.done?finish():playing()
+ if(!s){
+   const active=mode==='free'?chosen:new Set()
+   mapScene({active},active.size>0)
+ }
+ $('board').innerHTML=!s?pick():closing?
+  '<div class="line"><h2>第 '+s.wave+' 波結案</h2><button data-go="forward">進入下一波 →</button></div><p class="small">R1 正在核對玩家進度和稽核紀錄，稍後自動進入下一波。</p>'+timeline():
+  s.done?finish():playing()
  const log=$('log')
  if(log)log.ontoggle=()=>{if(log.isConnected)trace=log.open}
  const node=[...document.querySelectorAll('[data-go]')].find(el=>el.dataset.go===focus)
@@ -632,19 +924,19 @@ function stop(){clearInterval(timer);timer=null}
 function watch(){
  stop()
  timer=setInterval(()=>{
-  if(document.hidden)return
-  step(s,best(s))
-  if(s.done)stop()
+  if(document.hidden||introTimer||phaseTimer||closing)return
+  dispatch(best(s))
   paint('watch')
- },3000)
+ },displayTime)
 }
 function play(waves,auto=false){
  stop();trace=false;tip=false;s=create(waves)
  if(auto)watch()
- paint()
+ beginWave()
 }
 function reset(){
- stop();s=null;tip=false;trace=false;paint()
+ stop();stopScene();clearTeam()
+ lastPlan=[];closing=false;s=null;tip=false;trace=false;paint()
 }
 if(document.fullscreenEnabled){
  const bar=document.createElement('div')
@@ -667,6 +959,7 @@ $('board').addEventListener('click',ev=>{
  const btn=ev.target.closest('button[data-go]')
  if(!btn||btn.disabled)return
  const v=btn.dataset.go
+ if(v==='forward'&&closing){beginWave();return}
  if(v==='free'||v==='cpu'){mode=v;paint(v);return}
  if(v==='choose'){mode='free';reset();return}
  if(v==='random')chosen=new Set(shuffle(Object.keys(events)).slice(0,2+Math.floor(Math.random()*3)))
@@ -685,7 +978,7 @@ $('board').addEventListener('click',ev=>{
  if(v==='retry'){play(s.waves);return}
  if(v==='help'){stop();tip=!tip}
  if(v==='watch'){if(timer)stop();else watch()}
- if(v.startsWith('a-')){stop();tip=false;step(s,v.slice(2))}
+ if(v.startsWith('a-')){stop();tip=false;dispatch(v.slice(2))}
  paint(v)
 })
 window.addEventListener('pagehide',stop)

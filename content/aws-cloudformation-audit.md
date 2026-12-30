@@ -11,6 +11,8 @@ tags: [AWS, CloudFormation, DevOps, SRE]
 
 這次 Luanti 遊戲伺服器攻防演練，我負責 R6 監控與稽核。12 月 29 日，我用 AWS CloudFormation 部署事件稽核系統。隔天和負責外部連線測試的 R5 跑了 10 分鐘聯測。20 筆收據全都驗簽通過，卻有 12 筆標成 P2。要解讀這個結果，得先知道每一份紀錄從哪裡來。
 
+想先看整組怎麼防守，可以從 [[luanti-defense-architecture|Luanti 防守架構｜防火牆 2 秒補回，玩家就能繼續玩嗎？]] 的架構圖開始。這篇聚焦在我負責的事件稽核和雙機聯測。
+
 ## 兩條路徑，各自看得到什麼？
 
 ![上方是 AWS 事件經 EventBridge 送到 Lambda 分級，下方是 R5 查詢 AWS 並測試遊戲連線，再由 R6 獨立驗簽。](./aws-cloudformation-paths.svg)
@@ -35,6 +37,8 @@ tags: [AWS, CloudFormation, DevOps, SRE]
 | CloudWatch 告警 | 1 | 監看分類函式本身的執行錯誤 |
 
 這 16 項資源都屬於稽核堆疊。既有遊戲主機由參數指定，分類函式也沒有重啟主機或修改防火牆的權限。
+
+**[在 GitHub 閱讀完整的 r6-audit.json](https://github.com/eethanwuu11-byte/study-blog/blob/main/examples/luanti-audit/r6-audit.json)**。公開版保留全部 16 項資源與內嵌的 Lambda 程式，把環境名稱、備份路徑和告警清單改成參數，並用摘要代替機器工作階段的原始識別碼。[參數說明和離線測試](https://github.com/eethanwuu11-byte/study-blog/tree/main/examples/luanti-audit)也放在同一個資料夾，下載後就能用合成事件試跑。
 
 ### 一條規則，為什麼要寫兩個資源？
 

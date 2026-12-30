@@ -47,6 +47,7 @@ date: 2026-12-17
 
 ## 05｜實作專案
 
+- [[luanti-defense-architecture|Luanti 防守架構｜防火牆 2 秒補回，玩家就能繼續玩嗎？]]
 - [[aws-cloudformation-audit|用 CloudFormation 做攻防稽核，12 筆 P2 代表斷線 12 次嗎？]]
 - [[我的學習部落格會怎麼運作]]
 - [[三站筆記]]

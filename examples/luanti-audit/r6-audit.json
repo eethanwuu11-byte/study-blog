@@ -1,0 +1,983 @@
+{
+  "AWSTemplateFormatVersion": "2010-09-09",
+  "Description": "Luanti R6 audit-only event classifier for an existing game environment. No host control, firewall changes or external notifications.",
+  "Metadata": {
+    "AWSToolsMetrics": {
+      "AWSAgentToolkit": "aws-cloudformation@3"
+    }
+  },
+  "Parameters": {
+    "Game": {
+      "Type": "String",
+      "AllowedPattern": "i-[a-f0-9]{17}",
+      "Description": "Existing game instance ID."
+    },
+    "Nic": {
+      "Type": "String",
+      "AllowedPattern": "eni-[a-f0-9]{17}",
+      "Description": "Existing network interface ID."
+    },
+    "Group": {
+      "Type": "String",
+      "AllowedPattern": "sg-[a-f0-9]{17}",
+      "Description": "Existing game security group ID."
+    },
+    "Backup": {
+      "Type": "String",
+      "Description": "Existing S3 bucket name for world backups, without the s3 URI scheme.",
+      "AllowedPattern": "[a-z0-9][a-z0-9.-]{1,61}[a-z0-9]",
+      "MaxLength": 63
+    },
+    "Trail": {
+      "Type": "String",
+      "Description": "Existing CloudTrail trail name, without the ARN.",
+      "AllowedPattern": "[a-zA-Z0-9][a-zA-Z0-9._-]{1,126}[a-zA-Z0-9]",
+      "MaxLength": 128
+    },
+    "WorldKey": {
+      "Type": "String",
+      "Description": "Exact object key of the world archive in Backup.",
+      "AllowedPattern": "[^\\r\\n]+",
+      "MaxLength": 256
+    },
+    "TestKey": {
+      "Type": "String",
+      "Description": "Distinct key of a disposable test object in Backup.",
+      "AllowedPattern": "[^\\r\\n]+",
+      "MaxLength": 256
+    },
+    "RulePrefix": {
+      "Type": "String",
+      "Description": "Narrow prefix of monitored EventBridge rules, including the trailing hyphen.",
+      "AllowedPattern": "[a-zA-Z0-9_.-]{2,62}-",
+      "MaxLength": 63
+    },
+    "P1Alarms": {
+      "Type": "String",
+      "Description": "Comma-separated external alarm names for P1. Do not include the classifier error alarm.",
+      "AllowedPattern": "[a-zA-Z0-9_./-]{1,255}(,[a-zA-Z0-9_./-]{1,255})*",
+      "MaxLength": 512
+    },
+    "P2Alarms": {
+      "Type": "String",
+      "Description": "Comma-separated external alarm names for P2. Keep disjoint from P1Alarms.",
+      "AllowedPattern": "[a-zA-Z0-9_./-]{1,255}(,[a-zA-Z0-9_./-]{1,255})*",
+      "MaxLength": 512
+    }
+  },
+  "Resources": {
+    "Audit": {
+      "Type": "AWS::DynamoDB::Table",
+      "Properties": {
+        "BillingMode": "PAY_PER_REQUEST",
+        "AttributeDefinitions": [
+          {
+            "AttributeName": "event_id",
+            "AttributeType": "S"
+          }
+        ],
+        "KeySchema": [
+          {
+            "AttributeName": "event_id",
+            "KeyType": "HASH"
+          }
+        ],
+        "SSESpecification": {
+          "SSEEnabled": true,
+          "SSEType": "KMS"
+        },
+        "TimeToLiveSpecification": {
+          "AttributeName": "expires",
+          "Enabled": true
+        }
+      },
+      "Metadata": {
+        "com.aws.cloudformation.Context": {
+          "why": "Deduplicate evidence by event identifier, with a two week expiry target.",
+          "must": [
+            "No command content, credentials, network addresses or user names.",
+            "Keep independent CloudTrail originals."
+          ]
+        }
+      },
+      "DeletionPolicy": "Retain",
+      "UpdateReplacePolicy": "Retain"
+    },
+    "PrivateLog": {
+      "Type": "AWS::Logs::LogGroup",
+      "Properties": {
+        "LogGroupName": {
+          "Fn::Sub": "/aws/lambda/${AWS::StackName}-classify"
+        },
+        "RetentionInDays": 14
+      },
+      "Metadata": {
+        "com.aws.cloudformation.Context": {
+          "why": "Private classifier diagnostics with limited retention.",
+          "must": [
+            "No request payloads or command content."
+          ]
+        }
+      },
+      "DeletionPolicy": "Retain",
+      "UpdateReplacePolicy": "Retain"
+    },
+    "Writer": {
+      "Type": "AWS::IAM::Role",
+      "Properties": {
+        "AssumeRolePolicyDocument": {
+          "Version": "2012-10-17",
+          "Statement": [
+            {
+              "Effect": "Allow",
+              "Principal": {
+                "Service": "lambda.amazonaws.com"
+              },
+              "Action": "sts:AssumeRole"
+            }
+          ]
+        },
+        "Policies": [
+          {
+            "PolicyName": "OnlyPrivateReceipts",
+            "PolicyDocument": {
+              "Version": "2012-10-17",
+              "Statement": [
+                {
+                  "Effect": "Allow",
+                  "Action": [
+                    "logs:CreateLogStream",
+                    "logs:PutLogEvents"
+                  ],
+                  "Resource": {
+                    "Fn::GetAtt": [
+                      "PrivateLog",
+                      "Arn"
+                    ]
+                  }
+                },
+                {
+                  "Effect": "Allow",
+                  "Action": [
+                    "dynamodb:PutItem"
+                  ],
+                  "Resource": {
+                    "Fn::GetAtt": [
+                      "Audit",
+                      "Arn"
+                    ]
+                  }
+                }
+              ]
+            }
+          }
+        ]
+      },
+      "Metadata": {
+        "com.aws.cloudformation.Context": {
+          "why": "Allow the classifier to append summaries and write conditionally to its own table.",
+          "must": [
+            "Keep permissions scoped to these two resources.",
+            "No remediation, secrets access or publishing."
+          ]
+        }
+      }
+    },
+    "Classify": {
+      "Type": "AWS::Lambda::Function",
+      "Properties": {
+        "FunctionName": {
+          "Fn::Sub": "${AWS::StackName}-classify"
+        },
+        "Runtime": "python3.13",
+        "Handler": "index.handler",
+        "Timeout": 15,
+        "MemorySize": 128,
+        "Role": {
+          "Fn::GetAtt": [
+            "Writer",
+            "Arn"
+          ]
+        },
+        "Environment": {
+          "Variables": {
+            "GAME": {
+              "Ref": "Game"
+            },
+            "GROUP": {
+              "Ref": "Group"
+            },
+            "NIC": {
+              "Ref": "Nic"
+            },
+            "BUCKET": {
+              "Ref": "Backup"
+            },
+            "ACCOUNT": {
+              "Ref": "AWS::AccountId"
+            },
+            "TRAIL": {
+              "Ref": "Trail"
+            },
+            "STACK": {
+              "Ref": "AWS::StackId"
+            },
+            "TABLE": {
+              "Ref": "Audit"
+            },
+            "P1_ALARMS": {
+              "Fn::Sub": "${P1Alarms},${AWS::StackName}-errors"
+            },
+            "P2_ALARMS": {
+              "Ref": "P2Alarms"
+            },
+            "WORLD_KEY": {
+              "Ref": "WorldKey"
+            },
+            "TEST_KEY": {
+              "Ref": "TestKey"
+            },
+            "RULE_PREFIX": {
+              "Ref": "RulePrefix"
+            }
+          }
+        },
+        "Code": {
+          "ZipFile": {
+            "Fn::Join": [
+              "\n",
+              [
+                "\"\"\"Audit-only event classification. No remediation, command payloads, network probes or publishing.\"\"\"",
+                "import os, json, re, hashlib, time",
+                "from datetime import datetime, timezone",
+                "E = os.environ",
+                "API = 'AWS API Call via CloudTrail'",
+                "EC = 'EC2 Instance State-change Notification'",
+                "CW = 'CloudWatch Alarm State Change'",
+                "CF = 'CloudFormation Stack Status Change'",
+                "SW = 'EC2 Command Invocation Status-change Notification'",
+                "apis = {'ec2': {'StopInstances': 'P1', 'TerminateInstances': 'P0', 'RebootInstances': 'P1', 'StartInstances': 'INFO', 'RevokeSecurityGroupIngress': 'P1', 'AuthorizeSecurityGroupIngress': 'P2', 'ModifySecurityGroupRules': 'P1', 'DeleteSecurityGroup': 'P1', 'ModifyNetworkInterfaceAttribute': 'P1', 'ModifyInstanceAttribute': 'P2', 'CreateTags': 'P2', 'DeleteTags': 'P2'}, 'ssm': {'SendCommand': 'P2', 'StartSession': 'P3'}, 's3': {'DeleteObject': 'P1', 'DeleteObjects': 'P1', 'DeleteBucket': 'P0', 'PutBucketVersioning': 'P1', 'PutBucketLifecycle': 'P1', 'PutBucketLifecycleConfiguration': 'P1'}, 'cloudtrail': {'StopLogging': 'P0', 'DeleteTrail': 'P0', 'PutEventSelectors': 'P1', 'UpdateTrail': 'P1'}, 'events': {'DisableRule': 'P2', 'DeleteRule': 'P1', 'RemoveTargets': 'P1', 'PutTargets': 'P2', 'PutRule': 'P2'}, 'monitoring': {'DisableAlarmActions': 'P2', 'DeleteAlarms': 'P1'}}",
+                "alarms = {name: 'P2' for name in E['P2_ALARMS'].split(',')}",
+                "alarms.update({name: 'P1' for name in E['P1_ALARMS'].split(',')})",
+                "",
+                "def fingerprint(s):",
+                "    return hashlib.sha256(s.encode()).hexdigest()[:16]",
+                "",
+                "def identity(u):",
+                "    if not isinstance(u, dict):",
+                "        return 'UNRESOLVED'",
+                "    ctx = u.get('sessionContext') or {}",
+                "    who = u.get('onBehalfOf') or {}",
+                "    arn = u.get('arn') or ''",
+                "    session = arn.rsplit('/', 1)[-1]",
+                "    if who.get('userId') and who.get('identityStoreArn'):",
+                "        return 'SSO-' + fingerprint(who['identityStoreArn'] + '/' + who['userId'])",
+                "    if ctx.get('ec2RoleDelivery') and u.get('type') == 'AssumedRole' and re.fullmatch('i-[0-9a-f]{17}', session):",
+                "        return 'MACHINE-' + fingerprint(E['ACCOUNT'] + '/' + session)",
+                "    if ctx.get('sourceIdentity'):",
+                "        return 'SOURCE-' + fingerprint(str(u.get('accountId')) + '/' + ctx['sourceIdentity'])",
+                "    if arn:",
+                "        return 'SESSION-' + fingerprint(arn)",
+                "    return 'UNRESOLVED'",
+                "",
+                "def uuid_ok(x):",
+                "    return isinstance(x, str) and re.fullmatch('[a-f0-9]{8}(-[a-f0-9]{4}){3}-[a-f0-9]{12}', x)",
+                "",
+                "def scoped(s, n, p, d):",
+                "    host = E['GAME']",
+                "    if s == 'ec2':",
+                "        if n in ('CreateTags', 'DeleteTags'):",
+                "            return any((x.get('resourceId') in (host, E['GROUP'], E['NIC']) for x in (p.get('resourcesSet') or {}).get('items', [])))",
+                "        if 'SecurityGroup' in n:",
+                "            return p.get('groupId') == E['GROUP']",
+                "        if n == 'ModifyNetworkInterfaceAttribute':",
+                "            return p.get('networkInterfaceId') == E['NIC']",
+                "        if n == 'ModifyInstanceAttribute':",
+                "            return p.get('instanceId') == host",
+                "        return any((x.get('instanceId') == host for x in (p.get('instancesSet') or {}).get('items', [])))",
+                "    if s == 'ssm':",
+                "        if n == 'StartSession':",
+                "            return p.get('target') == host",
+                "        if host in (p.get('instanceIds') or []):",
+                "            return True",
+                "        return any((x.get('key') in ('InstanceIds', 'instanceIds') and host in (x.get('values') or []) for x in p.get('targets') or []))",
+                "    if s == 's3':",
+                "        if p.get('bucketName') == E['BUCKET']:",
+                "            return True",
+                "        bucket = 'arn:aws:s3:::' + E['BUCKET']",
+                "        return any((x.get('ARN') == bucket or (x.get('ARN') or '').startswith(bucket + '/') for x in d.get('resources') or [] if isinstance(x, dict)))",
+                "    if s == 'cloudtrail':",
+                "        return p.get('name', p.get('trailName')) in (E['TRAIL'], 'arn:aws:cloudtrail:' + E['AWS_REGION'] + ':' + E['ACCOUNT'] + ':trail/' + E['TRAIL'])",
+                "    if s == 'events':",
+                "        return (p.get('name') or p.get('rule') or '').startswith(E['RULE_PREFIX'])",
+                "    if s == 'monitoring':",
+                "        return any((x in alarms for x in p.get('alarmNames', [])))",
+                "    return False",
+                "",
+                "def classify(e):",
+                "    if not isinstance(e, dict) or e.get('account') != E['ACCOUNT'] or e.get('region') != E['AWS_REGION']:",
+                "        return",
+                "    src = e.get('source')",
+                "    kind = e.get('detail-type')",
+                "    d = e.get('detail')",
+                "    if not isinstance(d, dict) or not uuid_ok(e.get('id')) or 'replay-name' in e:",
+                "        return",
+                "    who = 'UNRESOLVED'",
+                "    t = e.get('time')",
+                "    key = e['id']",
+                "    state = 'SIGNAL'",
+                "    link = None",
+                "    if kind == API:",
+                "        s = {'aws.' + ('cloudwatch' if k == 'monitoring' else k): k for k in apis}.get(src)",
+                "        n = d.get('eventName')",
+                "        if not s or n not in apis[s] or d.get('eventSource') != s + '.amazonaws.com':",
+                "            return",
+                "        if d.get('recipientAccountId') != E['ACCOUNT'] or d.get('awsRegion') != E['AWS_REGION']:",
+                "            return",
+                "        key = d.get('eventID')",
+                "        t = d.get('eventTime')",
+                "        p = d.get('requestParameters') or {}",
+                "        if not uuid_ok(key) or not isinstance(p, dict) or (not scoped(s, n, p, d)):",
+                "            return",
+                "        if d.get('errorCode') in ('Client.DryRunOperation', 'DryRunOperation') or p.get('dryRun') is True:",
+                "            return",
+                "        level = apis[s][n]",
+                "        who = identity(d.get('userIdentity'))",
+                "        state = 'API_RECORDED'",
+                "        r = d.get('responseElements')",
+                "        if not isinstance(r, dict):",
+                "            r = {}",
+                "        if d.get('errorCode') or d.get('errorMessage') or r.get('_return') is False:",
+                "            level = 'P3'",
+                "            state = 'API_ERROR'",
+                "        elif n == 'DeleteObject' and p.get('versionId'):",
+                "            state = 'VERSION_REVIEW'",
+                "        elif n == 'DeleteObject' and p.get('key') == E['WORLD_KEY']:",
+                "            state = 'WORLD_MARKER' if str(r.get('x-amz-delete-marker')).lower() == 'true' else 'WORLD_DELETE_REVIEW'",
+                "        elif n == 'DeleteObject' and p.get('key') == E['TEST_KEY']:",
+                "            state = 'TEST_KEY_REVIEW'",
+                "            level = 'P2'",
+                "        elif n == 'SendCommand':",
+                "            c = (r.get('command') or {}).get('commandId')",
+                "            if uuid_ok(c):",
+                "                link = c",
+                "        elif n == 'StartSession' and r.get('sessionId'):",
+                "            link = fingerprint(r['sessionId'])",
+                "    elif kind == EC and src == 'aws.ec2' and (d.get('instance-id') == E['GAME']):",
+                "        n = 'EC2State'",
+                "        state = d.get('state')",
+                "        level = {'pending': 'INFO', 'running': 'INFO', 'stopping': 'P1', 'stopped': 'P1', 'shutting-down': 'P0', 'terminated': 'P0'}.get(state)",
+                "        if not level:",
+                "            return",
+                "    elif kind == CW and src == 'aws.cloudwatch':",
+                "        n = d.get('alarmName')",
+                "        state = (d.get('state') or {}).get('value')",
+                "        if n not in alarms or state not in ('OK', 'ALARM', 'INSUFFICIENT_DATA'):",
+                "            return",
+                "        if 'arn:aws:cloudwatch:' + E['AWS_REGION'] + ':' + E['ACCOUNT'] + ':alarm:' + n not in e.get('resources', []):",
+                "            return",
+                "        level = alarms[n] if state == 'ALARM' else 'P2' if state == 'INSUFFICIENT_DATA' else 'INFO'",
+                "    elif kind == SW and src == 'aws.ssm' and (d.get('instance-id') == E['GAME']):",
+                "        n = 'CommandStatus'",
+                "        state = d.get('status')",
+                "        link = d.get('command-id')",
+                "        if not uuid_ok(link) or state not in ('Success', 'Failed', 'TimedOut', 'Cancelled', 'InProgress', 'Pending', 'Delayed', 'Cancelling'):",
+                "            return",
+                "        level = 'P2' if state in ('Failed', 'TimedOut') else 'INFO'",
+                "    elif kind == CF and src == 'aws.cloudformation' and (d.get('stack-id') == E['STACK']):",
+                "        state = (d.get('status-details') or {}).get('status')",
+                "        n = 'AuditStack'",
+                "        if state not in ('CREATE_COMPLETE', 'UPDATE_COMPLETE', 'DELETE_IN_PROGRESS', 'UPDATE_ROLLBACK_IN_PROGRESS', 'ROLLBACK_IN_PROGRESS'):",
+                "            return",
+                "        level = 'INFO' if state.endswith('_COMPLETE') else 'P1'",
+                "    else:",
+                "        return",
+                "    if not isinstance(t, str) or not re.fullmatch('\\\\d{4}-\\\\d\\\\d-\\\\d\\\\dT\\\\d\\\\d:\\\\d\\\\d:\\\\d\\\\d(?:\\\\.\\\\d{1,6})?Z', t):",
+                "        return",
+                "    when = int(datetime.fromisoformat(t).timestamp())",
+                "    rec = dict(event_id=key, occurred=when, level=level, signal=n, outcome=state, actor=who)",
+                "    if kind == API:",
+                "        request = d.get('requestID')",
+                "        if isinstance(request, str) and (uuid_ok(request) or re.fullmatch('[A-Z0-9]{12,32}', request)):",
+                "            rec['request_id'] = request",
+                "        u = d.get('userIdentity') or {}",
+                "        if isinstance(u, dict) and u.get('arn'):",
+                "            rec['session_ref'] = fingerprint(u['arn'])",
+                "        if isinstance(u, dict) and (u.get('sessionContext') or {}).get('sourceIdentity'):",
+                "            rec['source_ref'] = fingerprint(str(u.get('accountId')) + '/' + u['sessionContext']['sourceIdentity'])",
+                "    if link:",
+                "        rec['correlation'] = link",
+                "    return rec",
+                "",
+                "def example():",
+                "    return {'version': '0', 'id': '00000000-0000-4000-8000-' + '0' * 12, 'account': E['ACCOUNT'], 'region': E['AWS_REGION'], 'source': 'aws.ec2', 'detail-type': EC, 'time': '2000-01-01T00:00:00Z', 'detail': {'instance-id': E['GAME'], 'state': 'stopped'}}",
+                "",
+                "def handler(event, context):",
+                "    if event == {'check': 'classification'}:",
+                "        x = example()",
+                "        a = classify(x)",
+                "        x['detail']['instance-id'] = 'other'",
+                "        return dict(level=a['level'], excluded=classify(x) is None, mode='AUDIT_ONLY', published=False)",
+                "    try:",
+                "        row = classify(event)",
+                "    except (TypeError, KeyError, ValueError, AttributeError, OverflowError):",
+                "        print('{\"audit\":\"SCHEMA_REVIEW\"}')",
+                "        raise ValueError('Unexpected event structure') from None",
+                "    if not row:",
+                "        return {'status': 'IGNORED'}",
+                "    now = int(time.time())",
+                "    if not now - 86400 <= row['occurred'] <= now + 120:",
+                "        return {'status': 'OUT_OF_RANGE'}",
+                "    row.update(received=now, expires=now + 14 * 86400)",
+                "    import boto3",
+                "    from botocore.exceptions import ClientError",
+                "    db = boto3.client('dynamodb')",
+                "    try:",
+                "        db.put_item(TableName=E['TABLE'], Item={k: {'N': str(v)} if type(v) == int else {'S': v} for k, v in row.items()}, ConditionExpression='attribute_not_exists(event_id)')",
+                "    except ClientError as exc:",
+                "        if exc.response['Error']['Code'] == 'ConditionalCheckFailedException':",
+                "            return {'status': 'DUPLICATE'}",
+                "        raise",
+                "    print(json.dumps({k: row[k] for k in ('event_id', 'level', 'signal', 'outcome', 'occurred', 'received')}))",
+                "    return {'status': 'RECORDED', 'published': False}",
+                ""
+              ]
+            ]
+          }
+        }
+      },
+      "Metadata": {
+        "com.aws.cloudformation.Context": {
+          "why": "Classify scoped events with configurable object keys, rule prefix and alarm lists. Store pseudonyms for role sessions. No remediation or external messages.",
+          "must": [
+            "Filter source, account, region and exact resource before accepting a record.",
+            "Treat identity as a lead, never as proof of a person."
+          ]
+        }
+      }
+    },
+    "BoundedRetries": {
+      "Type": "AWS::Lambda::EventInvokeConfig",
+      "Properties": {
+        "FunctionName": {
+          "Ref": "Classify"
+        },
+        "Qualifier": "$LATEST",
+        "MaximumRetryAttempts": 2,
+        "MaximumEventAgeInSeconds": 900
+      },
+      "Metadata": {
+        "com.aws.cloudformation.Context": {
+          "why": "Bound async retries without forwarding sensitive raw input to another destination.",
+          "must": [
+            "Inspect errors and cross-check original audit trail for missing receipts."
+          ]
+        }
+      }
+    },
+    "AuditAPI": {
+      "Type": "AWS::Events::Rule",
+      "Properties": {
+        "Name": {
+          "Fn::Sub": "${AWS::StackName}-api"
+        },
+        "State": "ENABLED",
+        "EventPattern": {
+          "account": [
+            {
+              "Ref": "AWS::AccountId"
+            }
+          ],
+          "region": [
+            {
+              "Ref": "AWS::Region"
+            }
+          ],
+          "source": [
+            "aws.ec2",
+            "aws.ssm",
+            "aws.s3",
+            "aws.cloudtrail",
+            "aws.events",
+            "aws.cloudwatch"
+          ],
+          "detail-type": [
+            "AWS API Call via CloudTrail"
+          ],
+          "detail": {
+            "eventName": [
+              "StopInstances",
+              "TerminateInstances",
+              "RebootInstances",
+              "StartInstances",
+              "RevokeSecurityGroupIngress",
+              "AuthorizeSecurityGroupIngress",
+              "ModifySecurityGroupRules",
+              "DeleteSecurityGroup",
+              "ModifyNetworkInterfaceAttribute",
+              "ModifyInstanceAttribute",
+              "CreateTags",
+              "DeleteTags",
+              "SendCommand",
+              "StartSession",
+              "DeleteObject",
+              "DeleteObjects",
+              "DeleteBucket",
+              "PutBucketVersioning",
+              "PutBucketLifecycle",
+              "PutBucketLifecycleConfiguration",
+              "StopLogging",
+              "DeleteTrail",
+              "PutEventSelectors",
+              "UpdateTrail",
+              "DisableRule",
+              "DeleteRule",
+              "RemoveTargets",
+              "PutTargets",
+              "PutRule",
+              "DisableAlarmActions",
+              "DeleteAlarms"
+            ]
+          }
+        },
+        "Targets": [
+          {
+            "Arn": {
+              "Fn::GetAtt": [
+                "Classify",
+                "Arn"
+              ]
+            },
+            "Id": "PrivateAudit",
+            "RetryPolicy": {
+              "MaximumEventAgeInSeconds": 900,
+              "MaximumRetryAttempts": 6
+            }
+          }
+        ]
+      },
+      "Metadata": {
+        "com.aws.cloudformation.Context": {
+          "why": "Route api signals for local classification only.",
+          "must": [
+            "Only this account and region. No external target."
+          ]
+        }
+      }
+    },
+    "AuditAPIAllow": {
+      "Type": "AWS::Lambda::Permission",
+      "Properties": {
+        "Action": "lambda:InvokeFunction",
+        "Principal": "events.amazonaws.com",
+        "SourceArn": {
+          "Fn::GetAtt": [
+            "AuditAPI",
+            "Arn"
+          ]
+        },
+        "SourceAccount": {
+          "Ref": "AWS::AccountId"
+        },
+        "FunctionName": {
+          "Ref": "Classify"
+        }
+      },
+      "Metadata": {
+        "com.aws.cloudformation.Context": {
+          "why": "Permit this service rule only.",
+          "must": [
+            "Retain both source rule and account checks."
+          ]
+        }
+      }
+    },
+    "Host": {
+      "Type": "AWS::Events::Rule",
+      "Properties": {
+        "Name": {
+          "Fn::Sub": "${AWS::StackName}-host"
+        },
+        "State": "ENABLED",
+        "EventPattern": {
+          "account": [
+            {
+              "Ref": "AWS::AccountId"
+            }
+          ],
+          "region": [
+            {
+              "Ref": "AWS::Region"
+            }
+          ],
+          "source": [
+            "aws.ec2"
+          ],
+          "detail-type": [
+            "EC2 Instance State-change Notification"
+          ],
+          "detail": {
+            "instance-id": [
+              {
+                "Ref": "Game"
+              }
+            ]
+          }
+        },
+        "Targets": [
+          {
+            "Arn": {
+              "Fn::GetAtt": [
+                "Classify",
+                "Arn"
+              ]
+            },
+            "Id": "PrivateAudit",
+            "RetryPolicy": {
+              "MaximumEventAgeInSeconds": 900,
+              "MaximumRetryAttempts": 6
+            }
+          }
+        ]
+      },
+      "Metadata": {
+        "com.aws.cloudformation.Context": {
+          "why": "Route host signals for local classification only.",
+          "must": [
+            "Only this account and region. No external target."
+          ]
+        }
+      }
+    },
+    "HostAllow": {
+      "Type": "AWS::Lambda::Permission",
+      "Properties": {
+        "Action": "lambda:InvokeFunction",
+        "Principal": "events.amazonaws.com",
+        "SourceArn": {
+          "Fn::GetAtt": [
+            "Host",
+            "Arn"
+          ]
+        },
+        "SourceAccount": {
+          "Ref": "AWS::AccountId"
+        },
+        "FunctionName": {
+          "Ref": "Classify"
+        }
+      },
+      "Metadata": {
+        "com.aws.cloudformation.Context": {
+          "why": "Permit this service rule only.",
+          "must": [
+            "Retain both source rule and account checks."
+          ]
+        }
+      }
+    },
+    "Alarms": {
+      "Type": "AWS::Events::Rule",
+      "Properties": {
+        "Name": {
+          "Fn::Sub": "${AWS::StackName}-alarms"
+        },
+        "State": "ENABLED",
+        "EventPattern": {
+          "account": [
+            {
+              "Ref": "AWS::AccountId"
+            }
+          ],
+          "region": [
+            {
+              "Ref": "AWS::Region"
+            }
+          ],
+          "source": [
+            "aws.cloudwatch"
+          ],
+          "detail-type": [
+            "CloudWatch Alarm State Change"
+          ],
+          "detail": {
+            "alarmName": {
+              "Fn::Split": [
+                ",",
+                {
+                  "Fn::Sub": "${P1Alarms},${P2Alarms},${AWS::StackName}-errors"
+                }
+              ]
+            }
+          }
+        },
+        "Targets": [
+          {
+            "Arn": {
+              "Fn::GetAtt": [
+                "Classify",
+                "Arn"
+              ]
+            },
+            "Id": "PrivateAudit",
+            "RetryPolicy": {
+              "MaximumEventAgeInSeconds": 900,
+              "MaximumRetryAttempts": 6
+            }
+          }
+        ]
+      },
+      "Metadata": {
+        "com.aws.cloudformation.Context": {
+          "why": "Match the configured alarm lists and the classifier error alarm. Keep both lists consistent with the classifier environment.",
+          "must": [
+            "Only this account and region. No external target."
+          ]
+        }
+      }
+    },
+    "AlarmsAllow": {
+      "Type": "AWS::Lambda::Permission",
+      "Properties": {
+        "Action": "lambda:InvokeFunction",
+        "Principal": "events.amazonaws.com",
+        "SourceArn": {
+          "Fn::GetAtt": [
+            "Alarms",
+            "Arn"
+          ]
+        },
+        "SourceAccount": {
+          "Ref": "AWS::AccountId"
+        },
+        "FunctionName": {
+          "Ref": "Classify"
+        }
+      },
+      "Metadata": {
+        "com.aws.cloudformation.Context": {
+          "why": "Permit this service rule only.",
+          "must": [
+            "Retain both source rule and account checks."
+          ]
+        }
+      }
+    },
+    "Commands": {
+      "Type": "AWS::Events::Rule",
+      "Properties": {
+        "Name": {
+          "Fn::Sub": "${AWS::StackName}-commands"
+        },
+        "State": "ENABLED",
+        "EventPattern": {
+          "account": [
+            {
+              "Ref": "AWS::AccountId"
+            }
+          ],
+          "region": [
+            {
+              "Ref": "AWS::Region"
+            }
+          ],
+          "source": [
+            "aws.ssm"
+          ],
+          "detail-type": [
+            "EC2 Command Invocation Status-change Notification"
+          ],
+          "detail": {
+            "instance-id": [
+              {
+                "Ref": "Game"
+              }
+            ]
+          }
+        },
+        "Targets": [
+          {
+            "Arn": {
+              "Fn::GetAtt": [
+                "Classify",
+                "Arn"
+              ]
+            },
+            "Id": "PrivateAudit",
+            "RetryPolicy": {
+              "MaximumEventAgeInSeconds": 900,
+              "MaximumRetryAttempts": 6
+            }
+          }
+        ]
+      },
+      "Metadata": {
+        "com.aws.cloudformation.Context": {
+          "why": "Route commands signals for local classification only.",
+          "must": [
+            "Only this account and region. No external target."
+          ]
+        }
+      }
+    },
+    "CommandsAllow": {
+      "Type": "AWS::Lambda::Permission",
+      "Properties": {
+        "Action": "lambda:InvokeFunction",
+        "Principal": "events.amazonaws.com",
+        "SourceArn": {
+          "Fn::GetAtt": [
+            "Commands",
+            "Arn"
+          ]
+        },
+        "SourceAccount": {
+          "Ref": "AWS::AccountId"
+        },
+        "FunctionName": {
+          "Ref": "Classify"
+        }
+      },
+      "Metadata": {
+        "com.aws.cloudformation.Context": {
+          "why": "Permit this service rule only.",
+          "must": [
+            "Retain both source rule and account checks."
+          ]
+        }
+      }
+    },
+    "Deployment": {
+      "Type": "AWS::Events::Rule",
+      "Properties": {
+        "Name": {
+          "Fn::Sub": "${AWS::StackName}-stack"
+        },
+        "State": "ENABLED",
+        "EventPattern": {
+          "account": [
+            {
+              "Ref": "AWS::AccountId"
+            }
+          ],
+          "region": [
+            {
+              "Ref": "AWS::Region"
+            }
+          ],
+          "source": [
+            "aws.cloudformation"
+          ],
+          "detail-type": [
+            "CloudFormation Stack Status Change"
+          ],
+          "detail": {
+            "stack-id": [
+              {
+                "Ref": "AWS::StackId"
+              }
+            ]
+          }
+        },
+        "Targets": [
+          {
+            "Arn": {
+              "Fn::GetAtt": [
+                "Classify",
+                "Arn"
+              ]
+            },
+            "Id": "PrivateAudit",
+            "RetryPolicy": {
+              "MaximumEventAgeInSeconds": 900,
+              "MaximumRetryAttempts": 6
+            }
+          }
+        ]
+      },
+      "Metadata": {
+        "com.aws.cloudformation.Context": {
+          "why": "Route stack signals for local classification only.",
+          "must": [
+            "Only this account and region. No external target."
+          ]
+        }
+      }
+    },
+    "DeploymentAllow": {
+      "Type": "AWS::Lambda::Permission",
+      "Properties": {
+        "Action": "lambda:InvokeFunction",
+        "Principal": "events.amazonaws.com",
+        "SourceArn": {
+          "Fn::GetAtt": [
+            "Deployment",
+            "Arn"
+          ]
+        },
+        "SourceAccount": {
+          "Ref": "AWS::AccountId"
+        },
+        "FunctionName": {
+          "Ref": "Classify"
+        }
+      },
+      "Metadata": {
+        "com.aws.cloudformation.Context": {
+          "why": "Permit this service rule only.",
+          "must": [
+            "Retain both source rule and account checks."
+          ]
+        }
+      }
+    },
+    "Errors": {
+      "Type": "AWS::CloudWatch::Alarm",
+      "Properties": {
+        "AlarmName": {
+          "Fn::Sub": "${AWS::StackName}-errors"
+        },
+        "ActionsEnabled": false,
+        "MetricName": "Errors",
+        "Namespace": "AWS/Lambda",
+        "Statistic": "Sum",
+        "Period": 60,
+        "Dimensions": [
+          {
+            "Name": "FunctionName",
+            "Value": {
+              "Ref": "Classify"
+            }
+          }
+        ],
+        "EvaluationPeriods": 1,
+        "Threshold": 1,
+        "ComparisonOperator": "GreaterThanOrEqualToThreshold",
+        "TreatMissingData": "notBreaching"
+      },
+      "Metadata": {
+        "com.aws.cloudformation.Context": {
+          "why": "Private console alarm for classifier errors.",
+          "must": [
+            "No notification actions while in local audit mode."
+          ]
+        }
+      }
+    }
+  },
+  "Outputs": {
+    "IndexTable": {
+      "Value": {
+        "Ref": "Audit"
+      }
+    },
+    "Handler": {
+      "Value": {
+        "Ref": "Classify"
+      }
+    },
+    "Mode": {
+      "Value": "AUDIT_ONLY"
+    }
+  }
+}

@@ -1,0 +1,66 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="680" height="792" viewBox="0 0 680 792" font-family="Arial, PingFang TC, Microsoft JhengHei, sans-serif" role="img" aria-labelledby="title desc">
+<title id="title">第四組的 Luanti 防守架構</title><desc id="desc">公開服由一台 EC2 提供服務。世界備份另存私有副本，在隔離環境演練還原。外部收據和 AWS 事件交由 R6 交叉核對。</desc>
+<rect x="0" y="0" width="680" height="792" rx="22" fill="#f2f6fa"/>
+<text x="340" y="47" text-anchor="middle" fill="#142f45" font-size="28" font-weight="700">第四組的 Luanti 防守架構</text>
+<rect x="18" y="71" width="644" height="183" rx="16" fill="#ffffff"/>
+<rect x="40" y="91" width="45" height="32" rx="6" fill="#174d85"/>
+<text x="62.5" y="114" text-anchor="middle" fill="#ffffff" font-size="19" font-weight="700">01</text>
+<text x="100" y="115" text-anchor="start" fill="#142f45" font-size="22" font-weight="700">玩家連線到公開服</text>
+<rect x="40" y="144" width="178" height="84" rx="12" fill="#dfedfc"/>
+<text x="129" y="178" text-anchor="middle" fill="#174d85" font-size="21" font-weight="700">玩家</text>
+<text x="129" y="208" text-anchor="middle" fill="#174d85" font-size="18" font-weight="400">Luanti 用戶端</text>
+<rect x="251" y="144" width="178" height="84" rx="12" fill="#dfedfc"/>
+<text x="340" y="178" text-anchor="middle" fill="#174d85" font-size="21" font-weight="700">R3 網路</text>
+<text x="340" y="208" text-anchor="middle" fill="#174d85" font-size="18" font-weight="400">NACL、安全群組</text>
+<rect x="462" y="144" width="178" height="84" rx="12" fill="#dfedfc"/>
+<text x="551" y="178" text-anchor="middle" fill="#174d85" font-size="21" font-weight="700">R2 單台 EC2</text>
+<text x="551" y="208" text-anchor="middle" fill="#174d85" font-size="18" font-weight="400">Docker、EBS</text>
+<path d="M222,186 L241,186" fill="none" stroke="#425d72" stroke-width="2.4" stroke-linecap="round"/>
+<path fill="#425d72" d="M246,186 l-10,-6 v12 Z"/>
+<path d="M433,186 L452,186" fill="none" stroke="#425d72" stroke-width="2.4" stroke-linecap="round"/>
+<path fill="#425d72" d="M457,186 l-10,-6 v12 Z"/>
+<rect x="18" y="269" width="644" height="181" rx="16" fill="#ffffff"/>
+<rect x="40" y="289" width="45" height="32" rx="6" fill="#006853"/>
+<text x="62.5" y="312" text-anchor="middle" fill="#ffffff" font-size="19" font-weight="700">02</text>
+<text x="100" y="313" text-anchor="start" fill="#142f45" font-size="22" font-weight="700">R4 保存世界，另開環境驗證還原</text>
+<rect x="40" y="340" width="178" height="84" rx="12" fill="#d9f5eb"/>
+<text x="129" y="374" text-anchor="middle" fill="#006853" font-size="21" font-weight="700">S3 世界備份</text>
+<text x="129" y="404" text-anchor="middle" fill="#006853" font-size="18" font-weight="400">保留物件版本</text>
+<rect x="251" y="340" width="178" height="84" rx="12" fill="#d9f5eb"/>
+<text x="340" y="374" text-anchor="middle" fill="#006853" font-size="21" font-weight="700">私有 S3 副本</text>
+<text x="340" y="404" text-anchor="middle" fill="#006853" font-size="18" font-weight="400">Object Lock</text>
+<rect x="462" y="340" width="178" height="84" rx="12" fill="#d9f5eb"/>
+<text x="551" y="374" text-anchor="middle" fill="#006853" font-size="21" font-weight="700">隔離還原</text>
+<text x="551" y="404" text-anchor="middle" fill="#006853" font-size="18" font-weight="400">載入世界、握手</text>
+<path d="M222,382 L241,382" fill="none" stroke="#425d72" stroke-width="2.4" stroke-linecap="round"/>
+<path fill="#425d72" d="M246,382 l-10,-6 v12 Z"/>
+<path d="M433,382 L452,382" fill="none" stroke="#425d72" stroke-width="2.4" stroke-linecap="round"/>
+<path fill="#425d72" d="M457,382 l-10,-6 v12 Z"/>
+<rect x="18" y="466" width="644" height="251" rx="16" fill="#ffffff"/>
+<rect x="40" y="483" width="45" height="32" rx="6" fill="#934905"/>
+<text x="62.5" y="506" text-anchor="middle" fill="#ffffff" font-size="19" font-weight="700">03</text>
+<text x="100" y="507" text-anchor="start" fill="#142f45" font-size="22" font-weight="700">R6 比對外部測試與雲端事件</text>
+<rect x="40" y="535" width="166" height="58" rx="10" fill="#ffebce"/>
+<text x="123.0" y="571" text-anchor="middle" fill="#934905" font-size="19" font-weight="700">R5 外部測試</text>
+<rect x="245" y="535" width="152" height="58" rx="10" fill="#ffebce"/>
+<text x="321.0" y="571" text-anchor="middle" fill="#934905" font-size="19" font-weight="700">簽章收據</text>
+<rect x="435" y="535" width="205" height="58" rx="10" fill="#ffebce"/>
+<text x="537.5" y="571" text-anchor="middle" fill="#934905" font-size="19" font-weight="700">R6 核對序號、驗簽</text>
+<path d="M211,564 L235,564" fill="none" stroke="#425d72" stroke-width="2.4" stroke-linecap="round"/>
+<path fill="#425d72" d="M240,564 l-10,-6 v12 Z"/>
+<path d="M401,564 L425,564" fill="none" stroke="#425d72" stroke-width="2.4" stroke-linecap="round"/>
+<path fill="#425d72" d="M430,564 l-10,-6 v12 Z"/>
+<rect x="40" y="609" width="166" height="58" rx="10" fill="#ffebce"/>
+<text x="123.0" y="645" text-anchor="middle" fill="#934905" font-size="19" font-weight="700">AWS 事件</text>
+<rect x="245" y="609" width="152" height="58" rx="10" fill="#ffebce"/>
+<text x="321.0" y="645" text-anchor="middle" fill="#934905" font-size="19" font-weight="700">EventBridge</text>
+<rect x="435" y="609" width="205" height="58" rx="10" fill="#ffebce"/>
+<text x="537.5" y="645" text-anchor="middle" fill="#934905" font-size="19" font-weight="700">R6 分級、建索引</text>
+<path d="M211,638 L235,638" fill="none" stroke="#425d72" stroke-width="2.4" stroke-linecap="round"/>
+<path fill="#425d72" d="M240,638 l-10,-6 v12 Z"/>
+<path d="M401,638 L425,638" fill="none" stroke="#425d72" stroke-width="2.4" stroke-linecap="round"/>
+<path fill="#425d72" d="M430,638 l-10,-6 v12 Z"/>
+<text x="340" y="699" text-anchor="middle" fill="#425d72" font-size="18" font-weight="400">R6 的稽核函式只寫入 DynamoDB 和 CloudWatch Logs。</text>
+<rect x="18" y="733" width="644" height="45" rx="11" fill="#142f45"/>
+<text x="340" y="763" text-anchor="middle" fill="#ffffff" font-size="20" font-weight="700">R1 協調維護，彙整玩家重返與存檔確認結果</text>
+</svg>

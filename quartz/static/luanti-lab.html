@@ -944,6 +944,14 @@ function opsNew(type,initial,level=0,random=Math.random){
 }
 function opsRaise(g,k){
  if(g.active.has(k))return
+ // A new incident invalidates a pending sign-off immediately, including its map animation.
+ for(const j of Object.values(g.busy)){
+  const verification=['enter','audit','close'].includes(j.kind)
+  const protectedWorld=k==='world'&&['net','host'].includes(j.role)&&j.kind!=='scan'
+  if(!verification&&!protectedWorld)continue
+  delete g.busy[j.role];g.rest[j.role]=g.t+2;g.spent-=j.cost
+  opsLog(g,acts[j.role][0]+' '+j.name+'已中止，退回 $'+j.cost+'。'+(verification?'新增事件，需要重新驗收。':'先保護世界資料。'))
+ }
  g.active.add(k);g.seen.add(k);g.started[k]=g.t;g.hits++
  if(g.type!=='strike')g.unknown.add(k)
  else g.revealed.add(k)
@@ -1117,7 +1125,7 @@ function opsTick(g){
  for(const risk of opsRisk(g)){
   if(risk.left>0||g.seen.has(risk.child))continue
   g.chains++;opsRaise(g,risk.child)
-  opsLog(g,'連鎖事件 · '+events[risk.k][0]+'波及'+team[owner[risk.child]][0]+'。')
+  opsLog(g,'連鎖事件 · '+(g.unknown.has(risk.k)?team[owner[risk.k]][0]+'異常':events[risk.k][0])+'，'+(g.type==='strike'?events[risk.child][0]:team[owner[risk.child]][0]+'需要診斷')+'。')
  }
  if(g.hp<=0){opsEnd(g,g.type==='strike','世界完整度降至零。');return}
  if(g.t>=g.limit){
@@ -1125,8 +1133,11 @@ function opsTick(g){
   else opsEnd(g,g.type==='strike','時間到，守軍未能結案。')
   return
  }
- if(g.spent>=g.fund&&!Object.keys(g.busy).length&&!g.stable&&!g.next){
-  opsEnd(g,g.type==='strike','本局預算已用完。');return
+ if(!Object.keys(g.busy).length&&!g.stable&&!g.next&&g.fund-g.spent<4){
+  const regular={...g,fast:false,slotUntil:0}
+  if(!unitKeys.some(k=>opsTask(regular,k).cost<=g.fund-g.spent)){
+   opsEnd(g,g.type==='strike','剩餘預算不足以執行下一項任務。');return
+  }
  }
  if(g.auto)opsCPU(g)
 }
@@ -1328,7 +1339,7 @@ function drawMenu(focus=''){
   stillMap([],'巡防準備',[],8)
   infoBand([['守備時間','10 分鐘'],['首波','2 起事件'],['起始預算','$42']])
   html='<h2>守到最後一波</h2><p class="brief">撐過 600 秒，守住世界完整度，並在倒數歸零前完成最後驗收。可以暫停，或切換成 2 倍、5 倍速。</p>'+
-   '<div class="stints">'+[['00:00','雙點告警','每 65 秒來襲'],['03:15','連鎖升溫','縮短至 55 秒'],['06:55','密集攻勢','每波最多 5 起']].map(([at,name,desc])=>'<div><time>'+at+'</time><b>'+name+'</b><span>'+desc+'</span></div>').join('')+'</div>'+
+   '<div class="stints">'+[['00:00','雙點告警','每 65 秒來襲'],['04:20','連鎖升溫','縮短至 55 秒'],['07:05','密集攻勢','每波最多 5 起']].map(([at,name,desc])=>'<div><time>'+at+'</time><b>'+name+'</b><span>'+desc+'</span></div>').join('')+'</div>'+
    startBar('開始十分鐘生存　→',false,action('auto','自動示範'))+
    '<p class="caption">每波補給 $14，完成覆核再得 $7。完整還原的備份槽會占用 95 秒。</p>'
  }else if(type==='joint'){
@@ -1390,7 +1401,7 @@ function hold(paused,quit=false){
  arenaPaused=paused;stamp=performance.now()
  $('panorama').className=paused?'operation freeze':'operation'
  $('orders').hidden=paused;$('halt').hidden=!paused
- if(paused)$('halt').innerHTML='<h2>'+(quit?'離開這一局？':'調度已暫停')+'</h2><p>'+(quit?'離開後會清除本局進度。':'倒數、工作和冷卻都會等你回來。')+'</p>'+actionBar(action('resume','繼續遊戲','primary')+action('quit','離開本局'))
+ if(paused)$('halt').innerHTML='<h2>'+(quit?'離開這一局？':'調度已暫停')+'</h2><p>'+(quit?'離開後會清除本局進度。':'倒數、工作和冷卻都會等你回來。')+'</p>'+actionBar(action('resume','繼續遊戲','primary')+action('quit',quit?'確定離開':'離開並回選單'))
  redrawOps()
 }
 function instructions(g){
@@ -1443,7 +1454,7 @@ function redrawOps(){
  $('remaining').className=g.limit-g.t<=15?'red':''
  $('timeBar').setAttribute('style','width:'+100*(1-g.t/g.limit)+'%')
  const risk=opsRisk(g)[0]
- const message=risk?(g.unknown.has(risk.k)?team[owner[risk.k]][0]:events[risk.k][0])+' · '+risk.left+' 秒後波及'+team[owner[risk.child]][0]:''
+ const message=risk?(g.unknown.has(risk.k)?team[owner[risk.k]][0]+' · '+risk.left+' 秒後觸發連鎖':events[risk.k][0]+' · '+risk.left+' 秒後引發'+events[risk.child][0]):''
  const labels=opsLabels(g)
  writer('briefing','<div class="problems">'+(g.lock?'<span>維護鎖</span>':'')+
   (labels.length?labels.map(t=>'<span>'+t+'</span>').join(''):'<strong>'+(g.stable?'本波已結案':g.audit?'證據已核對':g.check?'玩家已回村':'異常已排除，等待驗收')+'</strong>')+

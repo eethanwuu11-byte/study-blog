@@ -62,10 +62,10 @@ tags: [AWS, Luanti, SRE, CloudFormation]
 
 試試看同時選「世界遭破壞」和「備份遭刪除」。當前的世界壞了，主要備份也找不到，接下來你會先派誰？
 
-第一次玩可以選「即時防守」的自動示範，觀察六個人怎麼同時診斷、還原和驗收。想換個角度，可以扮演攻擊者、和朋友在同一台裝置輪流出題，或挑戰十分鐘生存。「經典練習」保留九種事件的自由組合和電腦三波出題。
+第一次玩可以先看「即時防守」的自動示範，觀察六個人怎麼同時診斷、還原和驗收。「雙人對戰」可以用兩台電腦即時攻防。房主選角色、建立房間，再把邀請連結私訊給朋友。兩人準備好後，攻方出題並追加模擬事件，守方要在 90 秒內完成驗收。也可以在同一台裝置輪流出題。
 
-「聯測判讀」沿用 12 月 30 日的 20 輪公開結果，額外的異常收據是模擬題。遊戲中的費用、冷卻、連鎖事件和進度損失都是教學假設，所有操作只在瀏覽器內進行。
+想自己練習，可以挑戰「十分鐘生存」，或在「經典練習」裡自由組合九種事件。「聯測判讀」沿用 12 月 30 日的 20 輪公開結果，額外的異常收據是模擬題。線上配對使用 PeerJS 與 WebRTC，只跟信任的朋友分享邀請及配對碼。遊戲不連到 AWS 或真實遊戲主機。
 
 <iframe src="https://eethanwuu11-byte.github.io/study-blog/static/luanti-lab.html" title="方塊村守備隊，Luanti 互動防守模擬" sandbox="allow-scripts" allow="fullscreen" allowfullscreen loading="lazy" style="display:block;width:100%;height:820px;border:0;border-radius:14px;background:#e7eeea"></iframe>
 
-<a href="https://eethanwuu11-byte.github.io/study-blog/static/luanti-lab.html" target="_blank" rel="noopener">在新分頁開啟完整遊戲 ↗</a>
+<a href="https://eethanwuu11-byte.github.io/study-blog/static/luanti-lab.html#online" target="_blank" rel="noopener">另開線上雙人對戰 ↗</a>　<a href="https://eethanwuu11-byte.github.io/study-blog/static/luanti-lab.html" target="_blank" rel="noopener">在新分頁開啟完整遊戲 ↗</a>

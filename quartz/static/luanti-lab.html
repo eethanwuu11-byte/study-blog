@@ -100,11 +100,59 @@ summary{font-weight:bold;cursor:pointer;color:#335962}
 @media(max-width:860px){main{margin:0;border-radius:0;box-shadow:none}}
 @media(max-width:580px){header{padding:10px 12px}h1{font-size:18px}h1 small{display:none}#board{padding:12px}h2{font-size:17px}.tabs button{font-size:13px;padding:4px 9px}.stat{font-size:12px}.stat b{display:block;margin:2px 0 0;font-size:13px}.grid{gap:6px}.grid button{padding:8px 3px;flex-direction:column;justify-content:center;gap:4px;text-align:center;font-size:13px}.event i{position:absolute;right:5px;top:5px;width:12px;height:12px}.half div{padding:10px 6px;font-size:12px}.half b{font-size:15px}.links{gap:6px}.links button{padding:7px 9px;font-size:14px}.links .primary{min-width:105px}#how{padding:11px 12px}#state{font-size:11px;padding:2px 5px;left:7px;top:5px}#flags{margin-bottom:9px}.feed li{gap:5px;flex-wrap:wrap}.feed li div{width:100%}.small{font-size:13px}.score{font-size:14px}#mission{font-size:12px}}
 @media(max-width:375px){.line{gap:5px}.tabs button{padding:4px 6px}.grid button{font-size:12px}.grid .chip{font-size:13px}}
+/* Keep event positions independent. Only small SVG groups move. */
+#sky [class^="fx-"]{transform-box:fill-box;transform-origin:center}
+#sky .fx-pulse{animation:signalPulse 1.48s ease-in-out infinite}
+#sky .fx-stream{animation:packet 1.4s linear infinite}
+#sky .fx-drop{animation:grille 2.9s cubic-bezier(.33,0,.78,.22) infinite}
+#sky .fx-shudder{animation:shudder .72s steps(3) infinite}
+#sky .fx-bolt{animation:bolt 2.4s steps(1) infinite}
+#sky .fx-spark{animation:flick 1.65s steps(9) infinite}
+#sky .fx-split{animation:split 2s steps(7) infinite}
+#sky .fx-haze{animation:plume 2.4s linear infinite}
+#sky .fx-lava{animation:lava 1.5s ease-in-out infinite}
+#sky .fx-jump{animation:jump 1.7s steps(8) infinite}
+#sky .fx-lid{transform-origin:left bottom;animation:lid 2.6s ease-in-out infinite}
+#sky .fx-vanish{animation:vanish 2.6s linear infinite}
+#sky .fx-fragment{animation:vanish 1.8s linear infinite}
+#sky .fx-signal{animation:signal 2.35s steps(4) infinite}
+#sky .fx-note{animation:receipt 2.5s ease-out infinite}
+#sky .fx-stamp{animation:stamp 2.5s ease-out infinite}
+#sky .fx-erase{transform-origin:left;animation:wipe 2.7s steps(6) infinite}
+#sky .fx-scan{animation:scan 2.7s linear infinite}
+#sky .fx-gap{animation:gap 2s steps(6) infinite}
+#sky .fx-repair{animation:restore 1.8s ease-out both;opacity:0}
+@keyframes signalPulse{0%,100%{transform:scale(.91)}50%{transform:scale(1.12)}}
+@keyframes packet{0%{transform:translateX(-14px)}85%{transform:translateX(var(--travel));opacity:1}100%{transform:translateX(var(--travel));opacity:0}}
+@keyframes grille{0%,85%,100%{transform:translateY(-13px)}13%,72%{transform:translateY(0)}}
+@keyframes shudder{0%,100%{transform:translateX(-1px)}50%{transform:translateX(1px)}}
+@keyframes bolt{0%,72%{opacity:1}12%,91%{opacity:.25}44%{opacity:.72;transform:translateX(3px)}}
+@keyframes flick{0%{opacity:0}18%{opacity:1}100%{transform:translate(var(--x),var(--y));opacity:0}}
+@keyframes split{0%,100%{transform:none}45%,78%{transform:translate(var(--x),var(--y)) rotate(-15deg)}}
+@keyframes plume{0%{opacity:0}35%{opacity:.9}100%{opacity:0;transform:translate(-2px,-14px) scale(1.5)}}
+@keyframes lava{0%,100%{opacity:.7}55%{opacity:1;transform:translateY(-1.75px)}}
+@keyframes jump{0%,100%{transform:translateY(4px) rotate(4deg)}50%{transform:translateY(-5px) rotate(-7deg)}}
+@keyframes lid{0%,100%{transform:rotate(0)}25%,88%{transform:rotate(-44deg)}}
+@keyframes vanish{0%{transform:translateY(10px) scale(.7);opacity:0}25%,50%{opacity:1}100%{opacity:0;transform:translate(9px,-24px) rotate(20deg) scale(.3)}}
+@keyframes signal{0%{opacity:.9;transform:scale(.48)}60%{opacity:1}85%,100%{opacity:.08;transform:scale(1.15)}}
+@keyframes receipt{0%{opacity:0;transform:translate(-9px,-7px)}30%,86%{opacity:1;transform:none}100%{opacity:0;transform:translateY(7px)}}
+@keyframes stamp{0%,29%{opacity:0;transform:scale(1.65) rotate(19deg)}40%,82%{opacity:1;transform:rotate(-9deg)}94%,100%{opacity:0;transform:translateY(5px)}}
+@keyframes wipe{0%,20%,100%{transform:scaleX(1)}65%,81%{transform:scaleX(.18)}}
+@keyframes scan{0%{transform:translateY(0)}49%{transform:translateY(18px)}100%{transform:translateY(0)}}
+@keyframes gap{0%,40%{opacity:0}41%{opacity:1}96%,100%{transform:translateX(17px);opacity:0}}
+@keyframes restore{0%{opacity:0;transform:scale(.5) translateY(5px)}18%,75%{opacity:1;transform:translateY(-4px)}100%{opacity:0;transform:translateY(-13px)}}
+#replay{display:flex;gap:8px;align-items:center;justify-content:space-between;background:#e8f0ed;padding:6px 16px;border-bottom:1px solid #cfddd7}
+#replay span{font-size:13px;color:#2d5153;line-height:1.4}
+#replay button{background:white;color:#12594e;flex:none;min-height:34px;font-size:13px;padding:5px 9px}
+@media(max-width:520px){#replay{padding:5px 10px}#replay span{font-size:12px}}
+@media(prefers-reduced-motion:reduce){#sky .fx-repair{opacity:1}}
+
 </style></head>
 <body><main>
 <header><h1><svg width="29" height="29" viewBox="0 0 30 30" aria-hidden="true"><path d="M15 2 28 9 15 16 2 9Z" fill="#b2e68e"/><path d="M2 9 15 16 15 29 2 22Z" fill="#4ab59e"/><path d="M28 9 15 16 15 29 28 22Z" fill="#288574"/><path d="M7 13v4l5 3v-4M23 13v6l-4 2v-6" fill="#ddffe8"/></svg>方塊村守備隊 <small>LUANTI / 04</small></h1><button class="flat" id="reset">重新選題</button></header>
 <div id="panorama"><svg viewBox="0 0 400 103" id="sky" role="img" aria-label="方塊村的網路閘門、遊戲主機和備份倉庫" shape-rendering="crispEdges"></svg><span id="state" aria-live="polite"></span></div>
 <div id="status"></div>
+<div id="replay" hidden><span id="sceneText" aria-live="polite"></span><button id="againFX">↻ 重播本波</button></div>
 <section id="board" aria-label="遊戲操作"></section>
 <details id="how"><summary>怎麼玩？哪些是演練假設？</summary>
 <p>選一個或多個事件，按「開始防守」。每次派遣一個角色會用掉一次調度，次數是本波事件數加七。你也可以按「自動示範」觀察處理順序，隨時暫停接手。</p>
@@ -380,38 +428,162 @@ function landscape(s){
     r(x-4,86,3,17,'#b2eae1');r(x-8,84,17,3,'#8ae2d4')
  }
  for(let j=0;j<32;j++)r(rand(400),84+rand(3),2,2,j%3===0?'#f4ab4c':'#719e37')
- function pin(x,y,letter){
-   r(x-7,y-7,15,14,'#81321f');r(x-6,y-8,13,15,'#c94726');r(x-2,y+7,5,3,'#81321f')
-   start('flash');r(x-1,y-5,3,6,'#fff3cd');r(x-1,y+3,3,2,'#fff3cd');end()
- }
- if(h.net)pin(80,29)
- if(h.compute||h.data||s?.lock)pin(200,23)
- if(h.risky)pin(322,19)
- if(h.blind)pin(30,46)
- if(a.has('logs'))pin(352,48)
  return z
+}
+
+// Overlay each effect at an independent location so combinations remain legible.
+const focusPoint={gate:[80,44],flood:[42,63],host:[199,28],app:[157,32],world:[238,55],copy:[322,34],probe:[28,43],fake:[122,28],logs:[370,39]}
+function mapEffects(view,repaired=[]){
+ const a=view?.active||new Set()
+ let svg=''
+ const add=t=>svg+=t
+ const g=(name,body,style='')=>'<g class="'+name+'" style="'+style+'">'+body+'</g>'
+ const at=(x,y,body)=>'<g transform="translate('+x+' '+y+')">'+body+'</g>'
+ const r=(x,y,w,h,c)=>'<rect x="'+x+'" y="'+y+'" width="'+w+'" height="'+h+'" fill="'+c+'"/>'
+ const d=(p,c)=>'<path d="'+p+'" fill="'+c+'"/>'
+ const line=(p,c,w=2)=>'<path d="'+p+'" stroke-width="'+w+'" stroke="'+c+'" fill="none"/>'
+ const red='#c53626', gold='#ffc453', cream='#ffefbb', ink='#293847',violet='#733b9b'
+ const repeat=(count,cb)=>Array.from({length:count},(_,i)=>cb(i)).join('')
+ const delay=t=>'animation-delay:-'+t+'s'
+ const cross=(x,y,sz=5)=>at(x,y,line('M-'+sz+' -'+sz+'L'+sz+' '+sz+'M-'+sz+' '+sz+'L'+sz+' -'+sz,cream,5)+line('M-'+sz+' -'+sz+'L'+sz+' '+sz+'M-'+sz+' '+sz+'L'+sz+' -'+sz,red,3))
+ const spark=(x,y,i,c)=>g('fx-spark',r(x,y,2.6,2.6,c),'--x:'+((i%2?1:-1)*(4+(i*5)%11))+'px;--y:-'+(6+i%4*4)+'px;'+delay(i*.22))
+ const effect=(k,body)=>add('<g class="incident" data-effect="'+k+'"><title>'+events[k][0]+'</title>'+body+'</g>')
+ if(a.has('flood')){
+   // Three independent streams pile up at the entry.
+   const track=(i)=>at(0,58+i*8,repeat(4,j=>g('fx-stream',
+     d('M0 0h7v-3l7 5-7 5V4H0Z',i===1?'#f46125':'#ce4224')+r(2,1,5,2,cream),
+     '--travel:'+(i===1?46:41)+'px;animation-duration:'+(1.08+.16*i)+'s;'+delay((j+.26*i)*(.27+.04*i)))))
+   effect('flood',r(0,55,56,27,'#903a253b')+repeat(3,track)+
+     repeat(6,i=>spark(54,64+2*i,i,i%2?cream:gold))+
+     g('fx-shudder',r(53,53,4,25,'#872f28')+r(54,54,2,23,gold)))
+ }
+ if(a.has('gate')){
+   const bars=repeat(4,i=>r(73+4*i,50,2,25,'#263943')+r(74+4*i,51,1,21,'#adbbbc'))
+   effect('gate',r(72,53,16,22,'#243342')+
+     g('fx-drop',bars+r(72,61,17,3,'#482e2f')+r(70,72,20,4,red)+
+       repeat(4,i=>r(71+i*5,72,2,4,cream)))+
+     g('fx-pulse',r(69,39,22,9,red)+r(72,42,16,3,cream))+
+     g('fx-shudder',cross(80,61,6))+repeat(5,i=>spark(78+i,77,i,gold)))
+ }
+ if(a.has('host')){
+   const cloud=d('M177 11h6V6h8V2h17V6h7v4h8v7h-46Z','#374554')+r(186,6,16,3,'#677587')
+   const bolt=d('M200 12h10l-10 11h8l-17 19 5-14h-7Z',gold)+d('M201 13h5l-11 12h7l-7 9 3-8h-5Z','#fffbd0')
+   effect('host',r(176,49,48,26,'#10213998')+cloud+g('fx-bolt',bolt)+
+     g('fx-pulse',r(190,42,20,21,ink)+line('M197 47l-3 3v6l3 3h6l3-3v-6l-3-3','#ff8a56',2)+r(199,44,2,9,cream))+
+     repeat(6,i=>spark(198+i,43,i,cream)))
+ }
+ if(a.has('app')){
+   const part=(x,y,k,c)=>at(x,y,g('fx-split',
+     d('M0 0l7-4 7 4-7 4Z',cream)+d('M0 0l7 4v7l-7-4Z',c)+d('M7 4l7-4v7l-7 4Z','#9c3b2a'),
+     '--x:'+[-6,5,1][k]+'px;--y:'+[-3,-5,6][k]+'px;'+delay(k*.09)))
+   effect('app',line('M173 40h-14v9h16','#724727',2)+
+     part(145,25,0,'#f07a31')+part(160,25,1,'#f07a31')+part(153,13,2,'#cc481d')+
+     g('fx-pulse',cross(160,34,4))+g('fx-haze',r(173,50,6,5,'#51565a')+r(169,43,7,7,'#444a50')))
+ }
+ if(a.has('world')){
+   // A displaced patch of grass, a fissure and rising embers.
+   let fiss='M155 102l19-11-3-6 21-4 10 7 14-4 9-8 11 6 14-3 9 15 11 3'
+   let block=d('M230 49h21v13h-21z','#753723')+r(231,50,19,6,'#b47341')+r(229,45,23,6,'#8fb843')+
+     r(229,45,23,2,'#d2e979')+d('M241 44h5l-6 9 5 1-6 10h-5l5-8-5-1Z','#ff6633')
+   effect('world',line(fiss,'#713226',10)+g('fx-lava',line(fiss,'#fa5929',6)+line(fiss,'#ffdf69',2))+
+     g('fx-jump',block)+repeat(12,i=>spark(169+7*i,85-(i%3)*2,i,i%2?'#ff501d':'#ffe676')))
+ }
+ if(a.has('copy')){
+   let chest=r(310,60,24,15,'#4c2d29')+r(312,62,20,11,'#b56c35')+r(310,62,24,3,'#efbf62')+
+     r(320,63,4,5,'#533826')+r(311,57,22,4,'#402d32')
+   let lid=r(309,52,26,8,'#472f2f')+r(311,53,22,5,'#df8c38')+r(320,53,4,5,cream)
+   let page=r(315,42,13,14,violet)+r(316,43,11,12,'#f4deff')+r(318,45,7,2,violet)+r(318,49,5,2,violet)
+   effect('copy',chest+g('fx-lid',lid)+repeat(2,i=>g('fx-vanish',page,delay(i*1.3)))+
+     repeat(7,i=>g('fx-fragment',r(310+(i%4)*6,32+i,3,3,i%2?violet:'#fef1ff'),delay(i*.19)))+
+     g('fx-pulse',cross(322,21,5)))
+ }
+ if(a.has('probe')){
+   let mast=r(25,36,4,17,ink)+r(20,51,14,3,ink)+r(23,32,8,8,red)+r(25,34,4,4,cream)
+   let arcs=line('M19 29l-4 5v5l4 4M35 29l4 5v5l-4 4M13 26l-5 6v8l5 6M41 26l5 6v8l-5 6',ink,2.3)
+   effect('probe',mast+g('fx-signal',arcs)+g('fx-pulse',cross(39,43,4)))
+ }
+ if(a.has('fake')){
+   let page=r(108,16,20,24,'#543a55')+r(110,18,16,19,'#fff6e3')+repeat(3,i=>r(112,21+5*i,12,2,'#88859b'))
+   let stamp=r(119,27,16,12,red)+r(120,28,14,10,'#ffecca')+cross(127,33,3)
+   effect('fake',at(6,-5,page)+g('fx-note',page)+g('fx-stamp',stamp))
+ }
+ if(a.has('logs')){
+   let casing=r(358,20,30,31,'#122e42')+r(360,22,26,27,'#304359')+r(361,23,24,4,'#83bdc6')
+   let rows=repeat(4,i=>g('fx-erase',r(362,29+i*5,3,2,gold)+r(367,29+i*5,17-i%3*3,2,'#bee3d7'),delay(.44*i)))
+   effect('logs',casing+rows+g('fx-scan',r(356,29,34,2,'#ff7f50'))+
+     repeat(4,i=>g('fx-gap',r(371,30+i*5,10,3,'#e84a39'),delay(i*.53))))
+ }
+ if(view?.lock)add(at(201,59,r(-8,-7,16,14,'#214151')+r(-5,-12,10,8,'#214151')+r(-3,-10,6,4,cream)+r(-2,-4,4,8,gold)))
+ for(const k of repaired){
+   const [x,y]=focusPoint[k]
+   add(at(x,y,g('fx-repair',r(-9,-10,18,20,'#e2ffbb')+r(-11,-8,22,16,'#e2ffbb')+r(-9,-8,18,16,'#087058')+
+    line('M-6 0l4 4 8-9','#efffda',3)+repeat(5,i=>spark(-4+i*2,0,i,'#e5ffa0')))))
+ }
+ return svg
 }
 
 const $=id=>document.getElementById(id)
 let chosen=new Set(['gate','app']), mode='free', s=null, timer=null, tip=false, trace=false
-function drawState(){
- const h=s?health(s):{},a=s?.active||new Set()
- const text=s?(s.done?(s.won?'任務完成':'調度用完'):s.lock?'維護中':h.blocked?'服務受阻':s.audit?'可以結案':s.check?'重返已確認':'等待驗收'):'模擬待命'
+let lastMatch=null,lastWave=-1,viewKey='',beforeFX=new Set(),introTimer=null,previousTurn=-1
+function mapScene(view,preview=false){
+ const a=view.active,h=health(view)
+ const text=preview?(s?'攻擊重播':'事件預覽'):s?(s.done?(s.won?'任務完成':'調度用完'):s.lock?'維護中':h.blocked?'服務受阻':s.audit?'可以結案':s.check?'重返已確認':'等待驗收'):'模擬待命'
  $('state').textContent=text
  $('state').className=h.blocked||s?.won===false?'warn':''
- $('sky').innerHTML=landscape(s)
+ const key=JSON.stringify([[...a],!!view.lock,preview,s?.done])
+ const fixed=s&&!preview?[...beforeFX].filter(k=>!a.has(k)):[]
+ if(key!==viewKey||fixed.length){
+   $('sky').innerHTML=landscape(view)+mapEffects(view,fixed)
+   $('sky').setAttribute('aria-label','方塊村 · '+text+'。'+[...a].map(k=>events[k][0]).join('、'))
+   viewKey=key
+ }
+ beforeFX=new Set(a)
+ $('replay').hidden=!s
+ if(s){
+   $('sceneText').textContent=preview?'本波攻擊　'+[...a].map(k=>events[k][0]).join('、'):
+    s.done&&s.won?'本波已結案，所有異常都已排除。':
+    a.size?'地圖異常　'+[...a].map(k=>events[k][0]).join('、'):
+    s.lock?'還原已驗證，等待解除維護。':'地圖上的異常已排除，仍須完成驗收。'
+   $('againFX').textContent=preview?'回到現況':'↻ 重播本波'
+ }
  const entries=[
   ['網路入口',h.net?'異常':'正常',h.net],
-  ['遊戲主機',s?.lock?'維護':h.compute?'中斷':h.data?'世界受損':'運作中',s?.lock||h.compute||h.data],
+  ['遊戲主機',view.lock?'維護':h.compute?'中斷':h.data?'世界受損':'運作中',view.lock||h.compute||h.data],
   ['備份倉庫',h.risky?'待找回':'可用',h.risky]
  ]
  $('status').innerHTML=entries.map(([title,value,bad])=>'<div class="stat"><span>'+title+'</span><b class="'+(bad?'red':'')+'">'+value+'</b></div>').join('')
+}
+function clearIntro(){
+ clearTimeout(introTimer);introTimer=null
+}
+function playEffects(replay=false){
+ clearIntro()
+ viewKey=''
+ mapScene({active:new Set(s.waves[s.wave])},true)
+ if(!replay)$('state').textContent='遭受攻擊'
+ introTimer=setTimeout(()=>{introTimer=null;mapScene(s)},replay?4300:2250)
+}
+function drawState(){
+ const waveChanged=s&&(s!==lastMatch||s.wave!==lastWave)
+ if(!s||waveChanged||previousTurn!==s.turn)clearIntro()
+ lastMatch=s;lastWave=s?.wave;previousTurn=s?.turn
+ if(!s){
+   const active=mode==='free'?chosen:new Set()
+   mapScene({active},active.size>0)
+ }else if(waveChanged)playEffects()
+ else if(!introTimer)mapScene(s)
+}
+$('againFX').onclick=()=>{
+ if(!s)return
+ if(introTimer){clearIntro();mapScene(s);return}
+ if(timer){stop();paint()}
+ playEffects(true)
 }
 function pick(){
  const cpu=mode==='cpu'
  return '<div class="line"><h2>設計一波攻擊</h2><div class="tabs"><button data-go="free" aria-pressed="'+!cpu+'">自由組合</button><button data-go="cpu" aria-pressed="'+cpu+'">電腦出題</button></div></div>'+
  (cpu?'<p class="small">電腦連出三波，結案後進到下一波。每次重開都會換題。</p><div class="half"><div><b>01　試探</b>一個隨機事件</div><div><b>02　夾擊</b>兩個關聯事件</div><div><b>03　混戰</b>四個同時發生</div></div><p class="small">下一波可能同時影響服務、存檔與證據。每波的調度次數會重置。</p>':
- '<p class="small">點選一種或多種事件，觀察村莊如何應對。再次點選可取消。</p><div class="grid">'+Object.entries(events).map(([k,[label,role,ic,detail]])=>'<button class="event" data-go="e-'+k+'" aria-pressed="'+chosen.has(k)+'" title="'+detail+'">'+icon(ic)+label+'<i aria-hidden="true">'+(chosen.has(k)?'✓':'')+'</i></button>').join('')+'</div><div class="line sub"><strong>已選 '+chosen.size+' / 9</strong><div><button class="flat" data-go="random">隨機組合</button><button class="flat" data-go="clear">清空</button></div></div>')+
+ '<p class="small">點選事件，地圖會即時預覽。可以組合多種攻擊，再點一次即可取消。</p><div class="grid">'+Object.entries(events).map(([k,[label,role,ic,detail]])=>'<button class="event" data-go="e-'+k+'" aria-pressed="'+chosen.has(k)+'" title="'+detail+'">'+icon(ic)+label+'<i aria-hidden="true">'+(chosen.has(k)?'✓':'')+'</i></button>').join('')+'</div><div class="line sub"><strong>已選 '+chosen.size+' / 9</strong><div><button class="flat" data-go="random">隨機組合</button><button class="flat" data-go="clear">清空</button></div></div>')+
  '<div class="links action"><button class="primary" data-go="play" '+(!cpu&&!chosen.size?'disabled':'')+'>開始防守　→</button><button data-go="demo" '+(!cpu&&!chosen.size?'disabled':'')+'>自動示範</button></div><div class="sub" id="note">自己調度 R1～R6，或看電腦示範。所有事件只在這一頁模擬。</div>'
 }
 function timeline(){

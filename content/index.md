@@ -7,6 +7,8 @@ date: 2026-12-17
 
 歡迎來到我的技術學習筆記。
 
+<a class="village-banner" href="https://eethanwuu11-byte.github.io/study-blog/static/luanti-lab.html" target="_blank" rel="noopener" aria-label="直接玩方塊村守備隊，另開分頁"><span class="village-view" aria-hidden="true"></span><span class="village-bar"><span class="village-copy"><strong>方塊村守備隊</strong><span>自由組合 9 種事件，或挑戰電腦三波攻勢。</span></span><span class="village-go">直接開玩　→</span></span></a>
+
 這裡記錄我從網路基礎、Linux 系統管理，
 一路學習到雲端架構、DevOps 與 SRE 的過程。
 
@@ -34,26 +36,26 @@ date: 2026-12-17
 
 - AWS
 - Google Cloud
-- [[SAA和ACE差在哪|SAA 和 ACE 差在哪]]
+- [[SAA和ACE差在哪|SAA 和 ACE 差在哪]] <a class="minute-badge" href="https://eethanwuu11-byte.github.io/study-blog/static/minute/cert.mp4" target="_blank" rel="noopener" aria-label="播放一分鐘影片，SAA 和 ACE，先學哪一個？">1 分鐘影片</a>
 
 ## 04｜DevOps
 
-- [[git-merge-conflict|Git 合併衝突｜存檔後，為什麼還要 git add？]]
-- [[ci-cd-build-test|GitHub Actions 兩次紅燈：少一個引號，和少一行 title，差在哪裡？]]
-- [[docker-localhost|Docker 兩個容器都在運作，為什麼網站卻連不上？]]
-- [[docker-lifecycle|Docker 容器停掉再啟動，還是同一個嗎？]]
+- [[git-merge-conflict|Git 合併衝突｜存檔後，為什麼還要 git add？]] <a class="minute-badge" href="https://eethanwuu11-byte.github.io/study-blog/static/minute/git.mp4" target="_blank" rel="noopener" aria-label="播放一分鐘影片，解完衝突，為什麼還要 git add？">1 分鐘影片</a>
+- [[ci-cd-build-test|GitHub Actions 兩次紅燈：少一個引號，和少一行 title，差在哪裡？]] <a class="minute-badge" href="https://eethanwuu11-byte.github.io/study-blog/static/minute/ci.mp4" target="_blank" rel="noopener" aria-label="播放一分鐘影片，兩次紅燈，先查哪裡？">1 分鐘影片</a>
+- [[docker-localhost|Docker 兩個容器都在運作，為什麼網站卻連不上？]] <a class="minute-badge" href="https://eethanwuu11-byte.github.io/study-blog/static/minute/network.mp4" target="_blank" rel="noopener" aria-label="播放一分鐘影片，兩個容器都啟動，怎麼連不上？">1 分鐘影片</a>
+- [[docker-lifecycle|Docker 容器停掉再啟動，還是同一個嗎？]] <a class="minute-badge" href="https://eethanwuu11-byte.github.io/study-blog/static/minute/life.mp4" target="_blank" rel="noopener" aria-label="播放一分鐘影片，重啟後，還是原來的容器嗎？">1 分鐘影片</a>
 - Kubernetes
 - Terraform
 
 ## 05｜實作專案
 
-- [[luanti-defense-architecture|Luanti 防守架構｜防火牆 2 秒補回，玩家就能繼續玩嗎？]]
-- [[aws-cloudformation-audit|用 CloudFormation 做攻防稽核，12 筆 P2 代表斷線 12 次嗎？]]
-- [[我的學習部落格會怎麼運作]]
-- [[三站筆記]]
+- [[luanti-defense-architecture|Luanti 防守架構｜防火牆 2 秒補回，玩家就能繼續玩嗎？]] <a class="minute-badge village-link" href="https://eethanwuu11-byte.github.io/study-blog/static/luanti-lab.html" target="_blank" rel="noopener">互動遊戲</a>
+- [[aws-cloudformation-audit|用 CloudFormation 做攻防稽核，12 筆 P2 代表斷線 12 次嗎？]] <a class="minute-badge" href="https://eethanwuu11-byte.github.io/study-blog/static/minute/audit.mp4" target="_blank" rel="noopener" aria-label="播放一分鐘影片，12 筆 P2，斷線 12 次？">1 分鐘影片</a>
+- [[我的學習部落格會怎麼運作]] <a class="minute-badge" href="https://eethanwuu11-byte.github.io/study-blog/static/minute/notes.mp4" target="_blank" rel="noopener" aria-label="播放一分鐘影片，一篇私人筆記，怎麼變成公開文章？">1 分鐘影片</a>
+- [[三站筆記]] <a class="minute-badge" href="https://eethanwuu11-byte.github.io/study-blog/static/minute/pipeline.mp4" target="_blank" rel="noopener" aria-label="播放一分鐘影片，按下推送之後，網站怎麼更新？">1 分鐘影片</a>
 
 ---
 
 ## About Me
 
-[[關於我]]
+[[關於我]] <a class="minute-badge" href="https://eethanwuu11-byte.github.io/study-blog/static/minute/about.mp4" target="_blank" rel="noopener" aria-label="播放一分鐘影片，我怎麼學雲端工程？">1 分鐘影片</a>

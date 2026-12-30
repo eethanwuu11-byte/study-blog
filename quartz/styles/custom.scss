@@ -1,3 +1,75 @@
 @use "./variables.scss" as *;
 
 // put your custom CSS here!
+
+/* The notebook's interactive exercise and video links. */
+a.village-banner {
+  display:block;
+  margin:1.15rem 0 1.25rem;
+  border-radius:14px;
+  overflow:hidden;
+  background:#133a3d;
+  color:white;
+  text-decoration:none;
+  box-shadow:0 2px 7px #0c282b1a;
+  padding:0;
+  line-height:1.35;
+  transition:box-shadow .2s;
+  & > span { pointer-events:none; }
+  .village-view {
+    display:block;
+    aspect-ratio:400/103;
+    background:#a8dcdc url("/study-blog/static/village-cover.svg") center / cover no-repeat;
+  }
+  .village-bar { display:flex; align-items:center; justify-content:space-between; padding:15px 19px; gap:10px; }
+  .village-copy {display:flex;flex-direction:column;gap:4px}
+  .village-copy strong {font-size:1.24rem;color:#fff;letter-spacing:.04em}
+  .village-copy span {font-size:.89rem;font-weight:400;color:#cce4de}
+  .village-go {
+    flex:none;
+    padding:10px 14px;
+    border-radius:8px;
+    font-size:.96rem;
+    font-weight:700;
+    background:#a6ebc8;
+    color:#0b403a;
+  }
+  &:hover,&:focus-visible {box-shadow:0 0 0 3px #66ae9a;background:#13474a;color:white}
+  &:hover .village-go {background:#d4f9dc}
+}
+a.minute-badge {
+  display:inline-flex;
+  align-items:center;
+  gap:.32rem;
+  margin-inline-start:.22rem;
+  vertical-align:.08rem;
+  padding:.12rem .49rem;
+  font-size:.775rem;
+  font-weight:600;
+  border-radius:.45rem;
+  color:var(--secondary);
+  background:var(--highlight);
+  line-height:1.55;
+  text-decoration:none;
+  white-space:nowrap;
+  &::before {
+    content:"";width:0;height:0;
+    border-left:.45rem solid currentColor;
+    border-block:.29rem solid transparent;
+  }
+  &.village-link{background:#d6f1e6;color:#0d5d4d}
+  &.village-link::before{border:0;width:.65rem;height:.65rem;background:currentColor;clip-path:polygon(35% 0,65% 0,65% 35%,100% 35%,100% 65%,65% 65%,65% 100%,35% 100%,35% 65%,0 65%,0 35%,35% 35%)}
+  &:hover,&:focus-visible{background:#116459;color:white}
+}
+a.village-banner, a.minute-badge {
+  > svg, > .external-icon {display:none}
+  &::after {display:none}
+}
+@media(max-width:520px){
+  a.village-banner {
+    .village-bar {padding:12px}
+    .village-copy strong{font-size:1.07rem}
+    .village-copy span{font-size:.8rem}
+    .village-go{font-size:.85rem;padding:9px}
+  }
+}

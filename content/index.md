@@ -7,7 +7,7 @@ date: 2026-12-17
 
 歡迎來到我的技術學習筆記。
 
-<a class="village-banner" href="https://eethanwuu11-byte.github.io/study-blog/static/luanti-lab.html" target="_blank" rel="noopener" aria-label="直接玩方塊村守備隊，另開分頁"><span class="village-view" aria-hidden="true"></span><span class="village-bar"><span class="village-copy"><strong>方塊村守備隊</strong><span>自由組合 9 種事件，或挑戰電腦三波攻勢。</span></span><span class="village-go">直接開玩　→</span></span></a>
+<a class="village-banner" href="https://eethanwuu11-byte.github.io/study-blog/static/luanti-lab.html" target="_blank" rel="noopener" aria-label="直接玩方塊村守備隊，另開分頁"><span class="village-view" aria-hidden="true"></span><span class="village-bar"><span class="village-copy"><strong>方塊村守備隊</strong><span>同時調度 R1～R6，挑戰十分鐘生存或雙人對戰。</span></span><span class="village-go">直接開玩　→</span></span></a>
 
 這裡記錄我從網路基礎、Linux 系統管理，
 一路學習到雲端架構、DevOps 與 SRE 的過程。

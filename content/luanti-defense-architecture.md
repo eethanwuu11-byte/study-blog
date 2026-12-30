@@ -62,7 +62,9 @@ tags: [AWS, Luanti, SRE, CloudFormation]
 
 試試看同時選「世界遭破壞」和「備份遭刪除」。當前的世界壞了，主要備份也找不到，接下來你會先派誰？
 
-你可以自由組合九種事件，或挑戰電腦安排的三波情境。第一次玩可以先看「自動示範」，再重試同一局。所有事件都在瀏覽器內模擬，遊戲回合和成績只用於教學。
+第一次玩可以選「即時防守」的自動示範，觀察六個人怎麼同時診斷、還原和驗收。想換個角度，可以扮演攻擊者、和朋友在同一台裝置輪流出題，或挑戰十分鐘生存。「經典練習」保留九種事件的自由組合和電腦三波出題。
+
+「聯測判讀」沿用 12 月 30 日的 20 輪公開結果，額外的異常收據是模擬題。遊戲中的費用、冷卻、連鎖事件和進度損失都是教學假設，所有操作只在瀏覽器內進行。
 
 <iframe src="https://eethanwuu11-byte.github.io/study-blog/static/luanti-lab.html" title="方塊村守備隊，Luanti 互動防守模擬" sandbox="allow-scripts" allow="fullscreen" allowfullscreen loading="lazy" style="display:block;width:100%;height:820px;border:0;border-radius:14px;background:#e7eeea"></iframe>
 

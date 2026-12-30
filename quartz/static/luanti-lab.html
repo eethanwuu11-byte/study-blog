@@ -218,10 +218,174 @@ summary{font-weight:bold;cursor:pointer;color:#335962}
 #panorama[data-still="true"] #crew *,#panorama[data-still="true"] .barricade *,#panorama[data-still="true"] .traveller,#steps[data-still="true"] .phase,#steps[data-still="true"] .phase:after{animation:none!important}
 @media(prefers-reduced-motion:reduce){.phase:after{animation:none!important}}
 
+/* Shared village, lobby and command deck */
+#modes{display:grid;grid-template-columns:repeat(6,1fr);background:#14383e;padding:0 12px 10px;gap:4px}
+#modes button{border:none;border-radius:6px;min-height:38px;font-size:14px;display:flex;align-items:center;justify-content:center;gap:6px;background:#21494d;color:#e0f2eb;padding:6px 3px}
+#modes button[aria-pressed=true]{background:#ebf7d4;color:#174c42}
+#modes button:hover{background:#38605e;color:white}
+#modes button svg{width:17px;height:17px}
+#village{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+#sky[data-away=true] .traveller{display:none}
+#village .cottage g,#village .clue,#village .citizen{transform-box:fill-box;transform-origin:center bottom}
+.rubble{opacity:0}
+.fallen .houseWall,.fallen .roof,.citizen.gone{opacity:0}
+.fallen .houseWall{animation:crumble .8s ease-in both}
+.fallen .roof{animation:crumble 1s .12s ease-in both}
+.fallen .rubble{opacity:1;animation:buildUp .55s .65s both}
+.rebuilt .roof,.rebuilt .houseWall{animation:buildUp .85s calc(.5s + var(--i)*.37s) both}
+.rebuilt .roof{animation-delay:calc(1.28s + var(--i)*.37s)}
+.citizen .walk{animation:stroll 3.8s steps(11) calc(-.6s*var(--i)) infinite alternate}
+.citizen.back{animation:buildUp .5s calc(.09s*var(--i)) both}
+.citizen.gone{animation:vanishHome .7s both}
+.clue{animation:questionMark 1.45s ease-in-out infinite alternate}
+#panorama.operation #crew .move{animation-duration:calc(var(--dur) * var(--stretch,1) / var(--pace,1));animation-delay:calc(var(--start) * var(--stretch,1) / var(--pace,1))}
+.operation .scanDown{animation-iteration-count:2}
+#panorama.freeze *{animation-play-state:paused!important}
+@keyframes questionMark{to{transform:translateY(-4px)}}
+@keyframes crumble{0%{opacity:1;transform:none}30%{transform:rotate(-9deg)}70%{opacity:1}100%{opacity:0;transform:translateY(9px) rotate(14deg) scaleY(.18)}}
+@keyframes buildUp{0%{opacity:0;transform:translateY(4px) scaleY(.1)}75%{opacity:1;transform:scaleY(1.1)}100%{transform:none;opacity:1}}
+@keyframes vanishHome{from{opacity:1}to{opacity:0;transform:translateY(4px) scale(.45)}}
+@keyframes stroll{0%{transform:none}48%{transform:translate(calc(var(--walk)*.5),-2px)}100%{transform:translateX(var(--walk))}}
+.arena .brief,.caption,.quiet{color:#496368;font-size:14px}
+.brief{margin:8px 0 13px}
+.caption{margin-top:10px;min-height:22px}
+.arena .options,.stints,.answers{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px}
+.options button,.stints>div{border:1px solid var(--line);border-radius:10px;padding:14px 15px;background:white;text-align:left;position:relative}
+.options button[aria-pressed=true],.switch button[aria-pressed=true],.burst button[aria-pressed=true]{background:#e4f4e9;border-color:#167560;color:#095c50;box-shadow:inset 0 0 0 1px #167560}
+.options b,.stints b{display:block;font-size:16px;margin-bottom:6px}
+.options svg{float:right;color:#29685b}
+.options span,.stints span,.stints time{color:var(--mute);font-size:13px;font-weight:500}
+.stints time{font:700 15px/1.8 Consolas,monospace;color:var(--teal)}
+.caseFlow,.handoff,.versus{background:#eef5f0;padding:18px;border-radius:10px}
+.caseFlow,.caseFlow b{display:flex;align-items:center;justify-content:center;gap:16px}
+.caseFlow b{gap:6px}
+.caseFlow svg,.handoff svg{width:24px;height:24px;color:var(--teal)}
+.handoff{text-align:center}.handoff svg{width:42px;height:42px}.handoff p{margin:9px 0 15px}
+#status.meters{grid-template-columns:repeat(6,1fr);padding:8px 0}
+.meters .stat span,.meters .stat b{display:block;margin:0;font-size:12px}
+.meters .stat b{font-size:15px;font-variant-numeric:tabular-nums}
+#board.live{padding:12px 18px}
+.timeRow,.timeRow>div,.choice,#choice,.ctl,.switch,.problems,.medals,.burst{display:flex;align-items:center;gap:8px}
+.timeRow,#choice{justify-content:space-between}
+.timeRow b{font-size:16px}
+#remaining{font:700 23px/1 Consolas,monospace;color:var(--teal)}
+.red,#remaining.red{color:var(--brick)}
+.ctl button,#choice button,.burst button{padding:5px 10px;font-size:13px;min-height:33px;border-radius:7px}
+.ctl button{min-width:54px}
+.timeRail{height:5px;border-radius:3px;background:#e2eeea;overflow:hidden;margin-top:8px}
+#timeBar{height:100%;background:#34987d;transition:width .2s linear}
+#briefing{margin:10px 0;background:#f0f5ee;border-left:3px solid #71a599;padding:8px 11px;border-radius:0 7px 7px 0;font-size:14px;color:#244948}
+#briefing p{margin-top:5px}
+.problems,.burst,.medals{flex-wrap:wrap;gap:5px}
+.problems span,.problems em{border-radius:5px;padding:2px 6px;background:#f9e0d5;color:#8c3b22;font-size:13px;font-weight:700}
+.problems em{background:#ffdf9c;color:#723c0d;font-style:normal}
+#choice{margin-bottom:8px;font-size:13px;color:#3c5d5b}
+.switch{gap:4px}
+#units{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px}
+#units button{display:grid;position:relative;align-items:center;grid-template-columns:auto 1fr;gap:3px 9px;min-height:65px;overflow:hidden;text-align:left;padding:8px 10px}
+#units button b{background:var(--coat);border-radius:5px;color:white;font-weight:700;font-size:13px;line-height:1.7;padding:1px 6px;grid-row:span 2}
+#units span{font-size:15px;line-height:1.3}
+#units small{font-size:12px;color:#456166;font-weight:500;line-height:1.4;font-variant-numeric:tabular-nums}
+#units button:disabled{opacity:1;background:#f2f5f3;color:#5b706f}
+#units button:disabled:not(.working) b{background:#627679}
+#units button.suggest,#units button.working{border-color:var(--coat);background:#fff;color:var(--coat)}
+#units button.suggest{box-shadow:inset 0 0 0 1px var(--coat)}
+#units i{position:absolute;bottom:0;left:0;background:var(--coat);height:4px;transition:width .25s}
+#units button:not(:disabled):hover{border-color:var(--coat);background:#edf7f2}
+#lastOps,#opsFeed li{display:flex;gap:10px;font-size:14px;align-items:baseline;line-height:1.55}
+#lastOps{padding:9px 10px;margin-top:9px;background:#e7f4ee;color:#214941;border-radius:7px}
+#lastOps time,#opsFeed time{font:700 13px/1.4 Consolas,monospace;color:var(--teal)}
+#fieldBook{margin-top:11px;font-size:14px}
+#opsFeed{list-style:none;max-height:195px;overflow:auto;padding:0;margin-top:6px}
+#opsFeed li{padding:6px 0;border-bottom:1px solid #dfebe5}
+#halt{padding:18px 10px;text-align:center;background:#f3f6f1}
+.burst{margin-top:8px;padding-top:9px;border-top:1px solid var(--line)}
+.burst .primary{flex:1}
+.grade{background:#14383e;color:#e4f4bd;border-radius:8px;padding:6px 12px;font-size:16px}
+.results{display:grid;grid-template-columns:repeat(4,1fr);border:1px solid var(--line);border-radius:9px}
+.results div{text-align:center;padding:12px 0;color:#46615e;font-size:14px}
+.results b{display:block;font-size:19px;color:var(--teal)}
+.medals:not(:empty){margin:12px 0}
+.medals span{padding:4px 8px;display:flex;align-items:center;gap:4px;background:#fff0cd;border:1px solid #e1c693;color:#795321;border-radius:6px;font-size:13px;font-weight:bold}
+.medals svg{width:15px;height:15px}
+.roundTape{display:grid;grid-template-columns:repeat(10,1fr);gap:6px;margin:13px 0 6px}
+.roundTape span{font:700 15px/2.1 Consolas,monospace;text-align:center;border-radius:5px}
+.roundS{background:#d9f5eb;color:#006853}.roundU{background:#ffebce;color:#934905}.roundP{background:#dfedfc;color:#174d85}
+.roundS:before{content:'● '}.roundU:before{content:'▲ '}.roundP:before{content:'◆ '}
+.currentRound{outline:2px solid #202f3a;outline-offset:1px}
+.roundKey{display:flex;justify-content:center;gap:12px;font-size:13px;color:#465c60}
+.question{font-weight:bold;margin:15px 0 9px}
+.answers button{font-size:14px;padding:9px 5px}
+.answers button.correct,.answers button.mistake{opacity:1}
+.answers button.correct{background:#d9f5eb;border-color:#006853;color:#065743}
+.answers button.mistake{background:#fae6d4;border-color:#c88442;color:#863820}
+.feedback{margin-top:11px;padding:10px 12px;background:#eef4ed;color:#1f5146;border-radius:8px;font-size:14px}
+@media(max-width:760px){
+ #modes button{font-size:13px}
+ #modes{gap:3px;padding:0 9px 8px}
+ .options button,.stints>div{padding:12px 9px}
+ .options b,.stints b{font-size:15px}
+ .options svg{width:17px;height:17px}
+ #units button{padding:7px;gap:2px 5px}
+ #units button b{font-size:12px;padding:2px 4px}
+ #units span{font-size:14px}
+ #board.live{padding:11px}
+}
+@media(max-width:650px){
+ #modes{grid-template-columns:repeat(3,1fr)}
+ #modes button{min-height:34px}
+ #status.meters{grid-template-columns:repeat(3,1fr);row-gap:6px}
+ .meters .stat:nth-child(3){border-right:0}
+ .meters .stat span,.meters .stat b{display:inline;font-size:12px}
+ .meters .stat b{margin-left:4px}
+ #units button{display:flex;flex-direction:column;justify-content:center;text-align:center;min-height:81px;gap:4px}
+ .caseFlow,.caseFlow b{gap:6px;font-size:13px}
+ .caseFlow{padding:14px 4px}.caseFlow svg{width:18px}
+ .timeRow b{font-size:14px}#remaining{font-size:19px}.timeRow>div{gap:6px}
+ .ctl button,#choice button,.burst button{min-height:33px;font-size:12px;padding:5px 7px}
+ .ctl button{min-width:42px}
+ .arena .options,.stints{gap:5px}
+ .options button,.stints>div{padding:9px 5px;text-align:center}
+ .options svg{float:none;margin-bottom:5px;width:20px;height:20px}
+ .options b,.stints b{font-size:14px;margin-bottom:3px}
+ .options span,.stints span{font-size:12px}
+ .answers{grid-template-columns:1fr;gap:6px}
+ .roundTape{gap:4px}
+ .roundTape span{font-size:12px;line-height:1.4;padding:4px 0}
+ .roundTape span:before{display:block}
+ .roundKey{font-size:12px;gap:9px}
+ #briefing{font-size:13px;padding:6px 8px;margin:7px 0}
+ #choice{font-size:12px;gap:4px}
+ .caption,.quiet,#lastOps,#opsFeed li,.results div{font-size:13px}
+ .results b{font-size:16px}
+ .arena h2{font-size:16px}
+ .grade{font-size:14px;padding:5px 7px;white-space:nowrap}
+}
+@media(max-width:490px){
+ .meters .stat span,.meters .stat b{display:block;margin:0}
+ .meters .stat b{font-size:13px}
+ #units{gap:5px}
+ #units button{padding:6px 1px 9px}
+ #units span{font-size:13px}
+ #units small{font-size:11px}
+ #choice .switch,.mini{flex-shrink:0}
+ .options span{display:block;line-height:1.4;font-size:11px}
+ .stints span{font-size:11px}
+ .caseFlow b{flex-direction:column}
+ .problems span,.problems em{font-size:12px}
+}
+@media(max-width:365px){
+ #choice{flex-wrap:wrap}
+ #modes button,.timeRow b,.results div{font-size:12px}
+ .options b,.stints b{font-size:13px}
+ #units span{font-size:12px}
+}
+
 </style></head>
 <body><main>
 <header><h1><svg width="29" height="29" viewBox="0 0 30 30" aria-hidden="true"><path d="M15 2 28 9 15 16 2 9Z" fill="#b2e68e"/><path d="M2 9 15 16 15 29 2 22Z" fill="#4ab59e"/><path d="M28 9 15 16 15 29 28 22Z" fill="#288574"/><path d="M7 13v4l5 3v-4M23 13v6l-4 2v-6" fill="#ddffe8"/></svg>方塊村守備隊 <small>LUANTI / 04</small></h1><button class="flat" id="reset">重新選題</button></header>
-<div id="panorama"><svg viewBox="0 0 400 103" id="sky" role="img" aria-label="方塊村的網路閘門、遊戲主機和備份倉庫" shape-rendering="crispEdges"></svg><svg viewBox="0 0 400 103" id="crew" aria-hidden="true" shape-rendering="crispEdges"></svg><span id="state" aria-live="polite"></span></div>
+<nav id="modes" aria-label="選擇玩法"></nav>
+<div id="panorama"><svg viewBox="0 0 400 103" id="sky" role="img" aria-label="方塊村的網路閘門、遊戲主機和備份倉庫" shape-rendering="crispEdges"></svg><svg viewBox="0 0 400 103" id="village" aria-hidden="true" shape-rendering="crispEdges"></svg><svg viewBox="0 0 400 103" id="crew" aria-hidden="true" shape-rendering="crispEdges"></svg><span id="state" aria-live="polite"></span></div>
 <div id="status"></div>
 <div id="replay" hidden>
  <div id="dispatch" aria-live="polite" aria-atomic="true"><span id="sceneText"></span><div id="steps" hidden></div></div>
@@ -229,6 +393,10 @@ summary{font-weight:bold;cursor:pointer;color:#335962}
 </div>
 <section id="board" aria-label="遊戲操作"></section>
 <details id="how"><summary>怎麼玩？哪些是演練假設？</summary>
+<p><b>即時模式</b>　先派隊員調查帶問號的區域。六人可同時工作，完成後各冷卻 2 秒。快修多花 $2，冷卻 3 秒。R4 快速回退會永久損失本局 5% 的玩家進度。完整還原會占用唯一的還原槽 95 秒。鎖定維護期間仍可診斷。</p>
+<p>世界異常時由 R1 鎖定，R4 還原，再由 R1 解鎖。主機、入口和存檔恢復後，派 R5 驗證、R6 彙整、R1 結案。延誤可能造成連鎖事件。服務中斷每 3 秒會扣 1 點完整度，恢復服務後會回升。世界歸零就會失守。</p>
+<p>防守評級會扣除中斷時間、進度損失、連鎖事件和超額花費。生存模式每波補 $14，結案再補 $7。若使用自動調度，成績會標記為示範。切換分頁會暫停，所有成績僅保留在目前頁面。</p>
+<p><b>經典練習</b></p>
 <p>選一個或多個事件，按「開始防守」。每次派遣一個角色會用掉一次調度，次數是本波事件數加七。你也可以按「自動示範」觀察處理順序，隨時暫停接手。</p>
 <p>隊員頭上的代號和下方按鈕相同。跟著三格進度看處理過程。按「↻ 防守」可以重看最近一次調度，包含接手的自動修復。重播會暫停示範，不扣分也不消耗調度。</p>
 <p>維護時由 R1 控制鎖定。R2 管理主機與容器，R3 保護網路，R4 核對世界與備份，R5 驗證玩家重返，R6 比對證據。異常排除後，依序由 R5、R6、R1 驗收。分數從 100 起算，每次無效調度扣 8 分，超出必要修復步驟的服務中斷每回合扣 2 分。</p>
@@ -747,6 +915,690 @@ function defenseArt(job,view){
  return '<g data-defense="'+(blocked?'blocked':kind)+'" data-role="'+acts[role][0]+'">'+art+worker(role,px,facing)+'</g>'
 }
 
+// All clocks and budgets below belong to the local game.
+const unitKeys=Object.keys(acts)
+const incidentKeys=Object.keys(events)
+const owner={gate:'net',flood:'net',host:'host',app:'host',world:'save',copy:'save',probe:'test',fake:'audit',logs:'audit'}
+const symptom={net:'入口壅塞',host:'主機無回應',save:'存檔異常',test:'樣本中斷',audit:'紀錄異常'}
+const cascades={flood:[21,'probe'],host:[24,'app'],world:[34,'logs'],copy:[29,'logs'],probe:[26,'fake']}
+const opsActions={
+ scan:['診斷',3,1],lock:['啟用維護',3,1],unlock:['解除維護',3,1],close:['覆核結案',3,1],
+ gate:['回補入口',5,2],flood:['疏導流量',7,3],host:['啟動主機',7,3],app:['重啟容器',5,2],
+ copy:['取回副本',6,2],world:['完整還原',12,4],probe:['恢復探測',5,2],enter:['驗證重返',4,1],
+ fake:['隔離假收據',5,2],logs:['補齊索引',6,2],audit:['彙整證據',4,1],boost:['調派支援',3,3]
+}
+const opsClock=t=>String(Math.floor(t/60)).padStart(2,'0')+':'+String(t%60).padStart(2,'0')
+function opsLog(g,msg){
+ g.log.unshift([g.t,msg]);if(g.log.length>150)g.log.pop()
+}
+function opsNew(type,initial,level=0,random=Math.random){
+ const survival=type==='survive',attack=type==='strike'
+ const g={type,initial:[...initial],level,random,t:0,limit:survival?600:type==='defend'?[120,105,90][level]:90,
+  active:new Set(),unknown:new Set(),started:{},seen:new Set(),revealed:new Set(),lock:false,check:false,audit:false,
+  wave:0,next:survival?65:0,cleared:0,stable:false,serial:0,hits:0,done:false,won:false,reason:'',
+  busy:{},rest:{},log:[],fund:survival?42:type==='defend'?[36,35,34][level]:36,spent:0,slotUntil:0,fast:false,
+  down:0,loss:0,online:30,hp:100,used:new Set(),peak:0,chains:0,auto:attack,eventsUsed:new Set(initial),
+  reserve:attack?3:0,burstAt:attack?7:0,autoAt:2,autoGap:attack?3:1,completed:[],outages:0,weather:0}
+ opsWave(g,initial)
+ return g
+}
+function opsRaise(g,k){
+ if(g.active.has(k))return
+ g.active.add(k);g.seen.add(k);g.started[k]=g.t;g.hits++
+ if(g.type!=='strike')g.unknown.add(k)
+ else g.revealed.add(k)
+ g.stable=false;g.serial++;g.check=false;g.audit=false
+ if(k==='world')g.hp=Math.max(20,g.hp-34)
+ if(k==='copy')g.hp=Math.max(20,g.hp-8)
+ if(health(g).blocked)g.online=0
+}
+function opsWave(g,list){
+ g.wave++
+ for(const k of list)opsRaise(g,k)
+ opsLog(g,'第 '+g.wave+' 波 · '+opsLabels(g).join('、'))
+}
+function opsLabels(g){
+ return [...new Set([...g.active].map(k=>g.unknown.has(k)?symptom[owner[k]]+' ？':events[k][0]))]
+}
+function opsBurst(g,list){
+ if(g.type!=='strike'||g.done||g.t<g.burstAt||!list.length||list.length>g.reserve||
+    new Set(list).size!==list.length||list.some(k=>!owner[k]||g.eventsUsed.has(k)||g.active.has(k)))return false
+ list.forEach(k=>g.eventsUsed.add(k));g.reserve-=list.length;g.burstAt=g.t+7
+ opsWave(g,list);return true
+}
+function opsTask(g,role){
+ const a=g.active,has=k=>a.has(k),known=k=>has(k)&&!g.unknown.has(k)
+ const hidden=[...g.unknown].filter(k=>owner[k]===role)
+ const wait=why=>({why})
+ let kind
+ if(role==='lead'){
+  if(g.lock&&!has('world'))kind='unlock'
+  else if(!g.lock&&known('world'))kind='lock'
+  else if(g.audit&&!a.size&&!g.stable)kind='close'
+  else if(Object.values(g.busy).some(j=>j.end-g.t>=6))kind='boost'
+  else return wait(g.lock?'等待還原':g.stable?'巡防中':'等待覆核')
+ }else if(hidden.length)kind='scan'
+ else if(role==='save'){
+  if(has('copy'))kind='copy'
+  else if(has('world')){
+   if(!g.lock)return wait('等待 R1 鎖定')
+   if(!g.fast&&g.slotUntil>g.t)return wait('槽滿 · 可快修')
+   kind='world'
+  }else return wait('存檔正常')
+ }else if(role==='host'||role==='net'){
+  const found=(role==='host'?['host','app']:['gate','flood']).find(has)
+  if(!found)return wait('無待辦')
+  if(g.lock||has('world'))return wait(g.lock?'維護中':g.unknown.has('world')?'待核對存檔':'等待還原')
+  kind=found
+ }else if(role==='test'){
+  if(has('probe'))kind='probe'
+  else if(g.check)return wait('重返已驗證')
+  else if(health(g).blocked)return wait('等待服務')
+  else if(has('fake')||[...g.unknown].some(k=>owner[k]==='audit'))return wait('等待 R6')
+  else kind='enter'
+ }else if(role==='audit'){
+  if(has('fake'))kind='fake'
+  else if(has('logs'))kind='logs'
+  else if(g.audit)return wait('已核對')
+  else if(!g.check)return wait('等待 R5')
+  else if(a.size)return wait('等待修復')
+  else kind='audit'
+ }else return wait('無待辦')
+ const [label,base,price]=opsActions[kind],fast=g.fast&&!!owner[kind]
+ const cost=price+(fast?2:0),len=fast?Math.max(3,Math.ceil(base/2)):base
+ return {role,kind,fast,cost,len,hidden,serial:g.serial,
+  name:kind==='scan'?'診斷'+team[role][0]:kind==='world'&&fast?'回退舊檔':label,
+  warning:fast&&kind==='world'?'進度 −5%':''}
+}
+function opsStart(g,role){
+ if(g.done||g.busy[role]||g.rest[role]>g.t)return false
+ const j=opsTask(g,role)
+ if(j.why||j.cost>g.fund-g.spent)return false
+ g.spent+=j.cost;j.start=g.t;j.end=g.t+j.len
+ g.busy[role]=j;g.used.add(role);g.peak=Math.max(g.peak,Object.keys(g.busy).length)
+ opsLog(g,acts[role][0]+' '+j.name+' · '+j.len+' 秒 · $'+j.cost+(j.warning?' · '+j.warning:''))
+ return true
+}
+function opsEnd(g,won,reason){
+ g.done=true;g.won=won;g.reason=reason;opsLog(g,reason)
+}
+function opsComplete(g,j){
+ const {kind,role,serial}=j,a=g.active
+ delete g.busy[role]
+ g.rest[role]=g.t+(j.fast?3:2)
+ const say=msg=>opsLog(g,acts[role][0]+' '+msg)
+ if(['audit','enter','close'].includes(kind)&&g.serial!==serial){
+   say('新增事件，這次驗收失效，請重新驗證。');return
+ }
+ if((role==='host'||role==='net')&&kind!=='scan'&&(a.has('world')||g.lock)){
+   say('世界異常，暫停修復。解除維護後重新調度。');g.spent-=j.cost;return
+ }
+ if(kind==='scan'){
+  j.hidden.forEach(k=>{g.unknown.delete(k);g.revealed.add(k)})
+  say('查出'+j.hidden.map(k=>events[k][0]).join('、'))
+ }else if(kind==='boost'){
+  let count=0
+  for(const task of Object.values(g.busy)){
+   const next=Math.max(g.t+1,task.end-3)
+   if(task.end>next){task.end=next;count++}
+  }
+  say('支援 '+count+' 項工作，各縮短最多 3 秒。')
+ }else if(kind==='lock'){g.lock=true;say('鎖定維護，R4 可以還原。')}
+ else if(kind==='unlock'){g.lock=false;say('解除維護，可恢復入口與主機。')}
+ else if(kind==='enter'){g.check=true;g.online=30;say('玩家已登入，進度與選用的版本相符。')}
+ else if(kind==='audit'){g.audit=true;say('收據與事件時間線吻合。')}
+ else if(kind==='close'){
+  g.stable=true;g.cleared++;g.online=30
+  if(g.type==='survive'){
+    g.fund+=7;say('完成覆核，取得 $7 補給。')
+  }else if(g.type==='strike')opsEnd(g,g.down>=35,'電腦守軍完成驗收。')
+  else opsEnd(g,true,'全隊完成復原與驗收。')
+ }else{
+  a.delete(kind);g.unknown.delete(kind)
+  if(kind==='world'){
+   if(j.fast)g.loss+=5
+   else g.slotUntil=g.t+95
+   g.hp=100-g.loss
+   say(j.fast?'回退至較早版本，損失 5% 進度。':'隔離驗證通過，保留還原點 95 秒。')
+  }else{
+   if(kind==='copy')g.hp=Math.min(100-g.loss,g.hp+8)
+   say(j.name+'完成。')
+  }
+ }
+ g.completed.push(j)
+}
+function opsEvidence(g){
+ if(g.audit)return 100
+ return (g.active.has('logs')?0:20)+(g.active.has('fake')?0:20)+(g.active.has('probe')?0:15)+(g.check?35:0)
+}
+function opsRisk(g){
+ return [...g.active].filter(k=>cascades[k]&&!g.seen.has(cascades[k][1])).map(k=>({
+  k,left:cascades[k][0]+g.started[k]-g.t,child:cascades[k][1]})).sort((a,b)=>a.left-b.left)
+}
+function opsRecommend(g){
+ for(const role of ['save','lead','host','net','test','audit']){
+  if(g.busy[role]||g.rest[role]>g.t)continue
+  const j=opsTask(g,role)
+  if(!j.why&&j.kind!=='boost'&&j.cost<=g.fund-g.spent)return role
+ }
+ return ''
+}
+function opsCPU(g){
+ if(g.t<g.autoAt)return
+ g.fast=g.slotUntil>g.t&&g.active.has('world')&&g.lock
+ const next=opsRecommend(g)
+ if(next&&opsStart(g,next))g.autoAt=g.t+g.autoGap
+}
+function opsTick(g){
+ if(g.done)return
+ g.completed=[];g.t++
+ const blocked=health(g).blocked
+ if(blocked){
+  if(g.online>0)g.outages++
+  g.online=0;g.down++
+  if(g.down%3===0)g.hp--
+ }else{
+  if(g.online<30)g.online=Math.min(g.check?30:24,g.online+3)
+  if(!g.active.has('world'))g.hp=Math.min(100-g.loss,g.hp+1)
+ }
+ for(const j of Object.values(g.busy)){
+  if(j.end<=g.t)opsComplete(g,j)
+  if(g.done)return
+ }
+ if(g.next&&g.t===g.next){
+  const pool=shuffle(incidentKeys.filter(k=>!g.active.has(k)),g.random)
+  const count=g.t<190?2:g.t<360?3:g.t<475?4:5
+  g.fund+=14
+  g.seen=new Set(g.active)
+  opsWave(g,pool.slice(0,count))
+  const next=g.t+(g.t<200?65:g.t<380?55:48)
+  g.next=next<=g.limit-48?next:0
+ }
+ for(const risk of opsRisk(g)){
+  if(risk.left>0||g.seen.has(risk.child))continue
+  g.chains++;opsRaise(g,risk.child)
+  opsLog(g,'連鎖事件 · '+events[risk.k][0]+'波及'+team[owner[risk.child]][0]+'。')
+ }
+ if(g.hp<=0){opsEnd(g,g.type==='strike','世界完整度降至零。');return}
+ if(g.t>=g.limit){
+  if(g.type==='survive')opsEnd(g,g.stable,g.stable?'守滿十分鐘，完成最後驗收。':'守到最後，但還有未結案的事件。')
+  else opsEnd(g,g.type==='strike','時間到，守軍未能結案。')
+  return
+ }
+ if(g.spent>=g.fund&&!Object.keys(g.busy).length&&!g.stable&&!g.next){
+  opsEnd(g,g.type==='strike','本局預算已用完。');return
+ }
+ if(g.auto)opsCPU(g)
+}
+function opsScore(g){
+ const f=g.type==='survive'?Math.max(1,g.wave):1
+ const d=Math.round(100-0.32*g.down/f-g.loss-g.chains*3/f-Math.max(0,g.spent/f-16)*.55)
+ if(g.type==='strike')return Math.min(100,Math.round(g.down*2+g.chains*4+(g.won?30:0)))
+ return Math.min(g.won?100:59,Math.max(0,d-(g.won?0:45)-g.active.size*3))
+}
+function opsMedals(g){
+ if(g.type==='strike')return [g.won?'突破守備':'',g.chains?'連鎖反應':'',g.wave>=3?'三波夾擊':''].filter(Boolean)
+ return [
+  g.won&&g.loss===0?'零資料損失':'',
+  g.won&&g.t<=60?'60 秒內復原':'',
+  g.won&&g.audit&&!g.chains?'完美稽核':'',
+  g.used.size===6?'全員協作':'',
+  g.peak>=3?'三線並行':'',
+  g.type==='survive'&&g.won?'十分鐘生存成功':''
+ ].filter(Boolean)
+}
+function opsGrade(score){return score>=95?'S':score>=85?'A':score>=70?'B':score>=60?'C':'D'}
+
+// Small houses, citizens and work stations share the same 400 × 103 village grid.
+function houses(damaged,rebuilding){
+ const r=dRect,at=dAt
+ return [116,249,365].map((x,i)=>{
+  const roof=['#317089','#a34e31','#46668b'][i],light=['#76c7cf','#e88549','#a2badd'][i]
+  const wall=r(-9,-15,18,15,'#503b33')+r(-8,-14,16,13,'#cc824c')+r(-7,-10,6,6,'#553930')+
+   r(-6,-9,4,4,'#ffdf82')+r(2,-10,5,9,'#643a28')+r(3,-6,1,2,amber)+r(-10,-2,20,2,'#455b50')
+  const top=multiple(4,n=>r(-11+n*2,-17-3*n,22-n*4,4,roof)+r(-10+n*2,-17-3*n,18-n*4,2,light))
+  const pile=r(-12,-4,7,4,'#643e34')+r(-9,-7,6,3,roof)+r(-2,-5,9,5,'#9e5736')+r(2,-8,5,3,light)+r(9,-4,4,4,'#754538')
+  return at(x,74,'<g class="cottage '+(damaged?'fallen':rebuilding?'rebuilt':'')+'" style="--i:'+i+'"><g class="houseWall">'+wall+'</g><g class="roof">'+top+'</g><g class="rubble">'+pile+'</g></g>')
+ }).join('')
+}
+function townsfolk(n){
+ const r=dRect
+ return [40,95,136,166,222,274,304,371].map((x,i)=>{
+  const c=['#197667','#b34b32','#374a8d','#944b67'][i%4]
+  const face=r(-3,-11,6,6,'#ffce8b')+r(-3,-12,6,2,'#533833')+r(1,-9,1,1,navy)
+  const body=r(-3,-6,6,5,c)+r(-3,-2,2,2,navy)+r(1,-2,2,2,navy)+r(-4,-5,2,3,'#f1b378')
+  return dAt(x,85-i%2*3,'<g class="citizen '+(n>i?'back':'gone')+'" style="--i:'+i+'"><g class="walk" style="--walk:'+(i%2?-10:12)+'px">'+face+body+'</g></g>')
+ }).join('')
+}
+const post={net:[80,107,-1],host:[199,230,-1],save:[320,291,1],test:[30,54,-1],audit:[371,345,1],lead:[156,136,1]}
+function mystery(role){
+ const [x]=post[role]
+ return dAt(x,role==='audit'||role==='host'?15:31,
+  '<g class="clue">'+dPath('M-10 -10H10V8H3L0 12-3 8H-10Z',navy)+dRect(-9,-9,18,16,amber)+
+  dPath('M-4 -3v-3h8v5H0v3M0 3v2',navy,2.4)+'</g>')
+}
+function inspectArt(job){
+ const [x,px,dir]=post[job.role],r=dRect
+ const scanner=r(-15,-9,30,22,'#133b4de6')+dPath('M-11 4h3l4-6 6 11 4-7h6',aqua,1.8)+r(-15,-9,30,2,white)+
+  motion('scanDown',r(-16,-7,32,2,amber),120,1120,0,18)
+ return worker(job.role,px,dir)+dAt(x,47,scanner)
+}
+function boostArt(){
+ return worker('lead',152,1)+multiple(3,i=>motion('land',dPath('M172 '+(51-i*9)+'l8-5 8 5',amber,4),360+i*480,620,0,10))
+}
+let mapCache='',hutState='',population=-1,artKeys={}
+function emptyField(){
+ mapCache='';hutState='';population=-1;artKeys={};viewKey=''
+ $('panorama').setAttribute('data-still','false')
+ $('sky').setAttribute('data-job','')
+ $('sky').setAttribute('data-away','false')
+ $('village').innerHTML='';$('crew').innerHTML=''
+}
+function prepareField(){
+ emptyField()
+ $('village').innerHTML='<g id="homes"></g><g id="citizens"></g><g id="signals"></g>'
+ $('crew').innerHTML=unitKeys.map(k=>'<g id="actor-'+k+'"></g>').join('')
+}
+function field(g){
+ const jobs=Object.values(g.busy)
+ const has=kind=>jobs.some(j=>j.kind===kind)
+ const a=new Set([...g.active].filter(k=>!g.unknown.has(k)&&!has(k)))
+ const view={active:a,lock:has('lock')||g.lock&&!has('unlock'),check:g.check||has('enter')}
+ const key=JSON.stringify([[...a],view.lock,view.check,has('enter'),has('lock')])
+ if(mapCache!==key){
+  mapCache=key
+  $('sky').setAttribute('data-job',has('enter')?'enter':has('lock')?'lock':'')
+  $('sky').innerHTML=landscape(view)+mapEffects(view)
+ }
+ $('sky').setAttribute('data-away',String(!g.online&&!has('enter')))
+ const uncertain=[...new Set([...g.unknown].map(k=>owner[k]))].filter(k=>!g.busy[k])
+ const sig=uncertain.join('-')
+ if(artKeys.clues!==sig){$('signals').innerHTML=uncertain.map(mystery).join('');artKeys.clues=sig}
+ const isBroken=a.has('world')||g.hp<45&&!has('world')
+ const next=isBroken?'damaged':'whole'
+ if(next!==hutState){
+  $('homes').innerHTML=houses(isBroken,hutState==='damaged')
+  hutState=next
+ }
+ const count=Math.ceil(g.online/30*8)
+ if(count!==population){
+  const old=population;population=count
+  if(old<0)$('citizens').innerHTML=townsfolk(count)
+  else document.querySelectorAll('#citizens .citizen').forEach((node,i)=>node.setAttribute('class','citizen '+(count>i?'back':'gone')))
+ }
+ for(const k of unitKeys){
+  const j=g.busy[k]
+  const key=j?j.kind+'-'+j.start:''
+  if(artKeys[k]===key)continue
+  artKeys[k]=key
+  const node=$('actor-'+k)
+  let svg=''
+  if(j){
+   svg=j.kind==='scan'?inspectArt(j):j.kind==='boost'?boostArt():defenseArt(j,view)
+   node.setAttribute('style','--stretch:'+j.len/3.12)
+  }
+  node.innerHTML=svg
+ }
+ const title=g.done?(g.won?'挑戰完成':'本局結束'):arenaPaused?'已暫停':g.lock?'維護中':g.stable?'巡防中':g.unknown.size?'等待診斷':health(g).blocked?'服務受阻':g.audit?'可以結案':'等待驗收'
+ $('state').textContent=title
+ $('state').className=health(g).blocked?'warn':''
+ $('sky').setAttribute('aria-label','方塊村 · '+title+'。'+opsLabels(g).join('、'))
+}
+
+const modesList={
+ defend:['即時防守','shield'],strike:['攻擊者','wave'],survive:['十分鐘生存','pulse'],
+ duo:['雙人對戰','flag'],joint:['聯測判讀','paper'],classic:['經典練習','cube']
+}
+const missions=[
+ ['接力救援','3 起異常','120 秒','shield'],['隨機值班','4 起異常','105 秒','box'],['連環危機','5 起異常','90 秒','wave']
+]
+const defaultWave=['gate','app','world']
+let arenaMode='defend',screen='menu',mission=0,loadout=new Set(),extra=new Set(),duel=[],gRun=null
+let arenaPaused=false,pace=1,pulse=null,stamp=0,elapsed=0,guide=true
+const labelFor=key=>modesList[key][0]
+const writer=(id,html)=>{const node=$(id);if(node.innerHTML!==html)node.innerHTML=html}
+const action=(key,label,cls='',disabled=false)=>'<button data-act="'+key+'" class="'+cls+'"'+(disabled?' disabled':'')+'>'+label+'</button>'
+const actionBar=(commands)=>'<div class="links action">'+commands+'</div>'
+const startBar=(text,disabled=false,more='')=>actionBar(action('start',text,'primary',disabled)+more)
+function modeNav(){
+ $('modes').hidden=false
+ $('modes').innerHTML=Object.entries(modesList).map(([key,[name,sym]])=>'<button data-act="mode-'+key+'" aria-pressed="'+(key===arenaMode)+'">'+icon(sym)+name+'</button>').join('')
+}
+function setScreen(kind){
+ screen=kind;$('modes').hidden=kind!=='menu'
+ $('reset').textContent=kind==='menu'?'重新選題':kind==='live'?'離開本局':'回到選單'
+ $('status').className=kind==='live'||kind==='result'?'meters':''
+ $('board').className='arena '+kind
+ $('replay').hidden=true
+ $('panorama').className=kind==='live'?'operation':''
+}
+function arenaStop(){
+ clearInterval(pulse);pulse=null;arenaPaused=false
+ $('panorama').className=''
+}
+function menu(next=arenaMode,keep=false){
+ arenaStop();stopScene();stop();clearTeam();emptyField()
+ s=null;tip=false;trace=false;closing=false;lastPlan=[];gRun=null
+ if(next!==arenaMode||!keep){
+   loadout=new Set(next==='strike'?['host','gate']:[])
+   duel=[]
+ }
+ arenaMode=next;setScreen('menu');modeNav()
+ if(next==='classic'){$('board').className='';paint();return}
+ drawMenu()
+}
+function infoBand(items){
+ $('status').innerHTML=items.map(([label,value])=>'<div class="stat"><span>'+label+'</span><b>'+value+'</b></div>').join('')
+}
+function stillMap(keys,title,signals=[],people=6){
+ const view={active:new Set(keys)}
+ const id=JSON.stringify([keys,title,signals,people])
+ if(mapCache!==id){
+  $('sky').innerHTML=landscape(view)+mapEffects(view)
+  $('sky').setAttribute('aria-label','方塊村 · '+title+'。'+keys.map(k=>events[k][0]).join('、'))
+  $('village').innerHTML=houses(view.active.has('world'),false)+townsfolk(people)+signals.map(mystery).join('')
+  $('crew').innerHTML='';mapCache=id
+ }
+ $('state').textContent=title;$('state').className=keys.length?'warn':''
+}
+function eventPicker(){
+ return '<div class="grid threatGrid">'+incidentKeys.map(k=>'<button data-act="pick-'+k+'" class="event" aria-pressed="'+loadout.has(k)+'" title="'+events[k][3]+'" '+(!loadout.has(k)&&loadout.size>=3?'disabled':'')+'>'+icon(events[k][2])+events[k][0]+'<i aria-hidden="true">'+(loadout.has(k)?'✓':'')+'</i></button>').join('')+'</div>'
+}
+function drawMenu(focus=''){
+ const type=arenaMode
+ let html=''
+ if(type==='defend'){
+  const m=missions[mission]
+  stillMap([],mission===0?'三區告警':'等待出題',mission===0?['net','host','save']:[])
+  infoBand([['出勤','R1 – R6'],['倒數',m[2]],['模擬預算','$'+[36,35,34][mission]]])
+  html='<div class="line"><h2>選擇防守任務</h2><span class="quiet">可同時調度六人</span></div>'+
+  '<p class="brief">先派人調查問號，再決定怎麼修。拖得太久，其他區域也會受影響。</p>'+
+  '<div class="options">'+missions.map(([name,size,time,sym],i)=>'<button data-act="level-'+i+'" aria-pressed="'+(mission===i)+'">'+icon(sym)+'<b>'+name+'</b><span>'+size+' · '+time+'</span></button>').join('')+'</div>'+
+  startBar('開始值班　→',false,action('auto','自動示範'))+
+  '<p class="caption">想自己搭配九種事件，或重播每一步修復？選「經典練習」。</p>'
+ }else if(type==='strike'||type==='duo'){
+  const duelMode=type==='duo',setter=duel.length?'B':'A',defender=duel.length?'A':'B'
+  stillMap([...loadout],duelMode?'玩家 '+setter+' 出題':'事件預覽',[],loadout.size?3:7)
+  infoBand([['首波',loadout.size+' / 3'],['防守方',duelMode?'玩家 '+defender:'電腦'],['限時','90 秒']])
+  html='<div class="line"><h2>'+(duelMode?'第 '+(duel.length+1)+' 局 · '+setter+' 出題':'設計首波事件')+'</h2><div>'+action('mix','隨機','flat')+action('empty','清空','flat')+'</div></div>'+
+   '<p class="brief">'+(duelMode?'同機輪流玩。選滿三個事件後交機，對方要自己診斷。兩局交換攻守，比防守成績。':'先選 1～3 個事件，開局後再追加三個。讓服務累計中斷 35 秒，或讓電腦來不及結案。')+'</p>'+eventPicker()+
+   startBar(duelMode?'封存題目，交給 '+defender+'　→':'發動模擬　→',duelMode?loadout.size!==3:!loadout.size)+
+   '<p class="caption">'+(loadout.size?events[[...loadout].at(-1)][3]:'所有事件只在這一頁模擬。')+'</p>'
+ }else if(type==='survive'){
+  stillMap([],'巡防準備',[],8)
+  infoBand([['守備時間','10 分鐘'],['首波','2 起事件'],['起始預算','$42']])
+  html='<h2>守到最後一波</h2><p class="brief">撐過 600 秒，守住世界完整度，並在倒數歸零前完成最後驗收。可以暫停，或切換成 2 倍、5 倍速。</p>'+
+   '<div class="stints">'+[['00:00','雙點告警','每 65 秒來襲'],['03:15','連鎖升溫','縮短至 55 秒'],['06:55','密集攻勢','每波最多 5 起']].map(([at,name,desc])=>'<div><time>'+at+'</time><b>'+name+'</b><span>'+desc+'</span></div>').join('')+'</div>'+
+   startBar('開始十分鐘生存　→',false,action('auto','自動示範'))+
+   '<p class="caption">每波補給 $14，完成覆核再得 $7。完整還原的備份槽會占用 95 秒。</p>'
+ }else if(type==='joint'){
+  stillMap([],'12 / 30　聯測',[],5)
+  infoBand([['收據','20 筆'],['測試時間','10 分鐘'],['判讀','5 題']])
+  html='<h2>12 筆 P2，代表斷線 12 次嗎？</h2><p class="brief">扮演 R6，依序讀取 R5 送來的簽章收據。先看查詢有沒有完成，再看玩家連線測到哪一步。</p>'+
+  '<div class="caseFlow">'+[['power','AWS 查詢'],['pulse','遊戲握手'],['paper','收據驗簽']].map(([sym,label])=>'<b>'+icon(sym)+label+'</b>').join('<span>→</span>')+'</div>'+
+  startBar('開始判讀　→')+'<p class="caption">取自公開文章的 20 輪結果。額外的異常收據會標示為模擬，不含真實金鑰或連線資料。</p>'
+ }
+ $('board').innerHTML=html
+ if(focus)document.querySelector('[data-act="'+focus+'"]')?.focus({preventScroll:true})
+}
+function handoff(){
+ const player=duel.length?'A':'B'
+ setScreen('pass');emptyField();stillMap([],'題目已封存',[],8)
+ infoBand([['局數',duel.length+1+' / 2'],['防守方',player],['限時','90 秒']])
+ $('board').innerHTML='<div class="handoff">'+icon('shield')+'<h2>請把裝置交給玩家 '+player+'</h2><p>接手後才開始倒數。先派人診斷，再修復、驗證和結案。</p>'+action('accept','我是 '+player+'，開始防守','primary')+'</div>'
+ revealMap()
+}
+function firstWave(){
+ if(arenaMode==='defend')return mission?shuffle(incidentKeys).slice(0,mission+3):defaultWave
+ if(arenaMode==='survive')return shuffle(incidentKeys).slice(0,2)
+ return [...loadout]
+}
+
+function meters(g){
+ const time=g.slotUntil-g.t
+ const data=[['線上玩家',g.online+' / 30',!g.online],['世界完整度',g.hp+'%',g.hp<70],['累計中斷',g.down+' 秒',g.down>34],
+ ['模擬費用','$'+g.spent+' / '+g.fund,g.fund-g.spent<6],['還原槽',time>0?time+' 秒':'可用',time>0],['證據完整度',opsEvidence(g)+'%',false]]
+ writer('status',data.map(([name,value,bad])=>'<div class="stat"><span>'+name+'</span><b class="'+(bad?'red':'')+'">'+value+'</b></div>').join(''))
+}
+function launchOps(wave,auto=false){
+ arenaStop();setScreen('live');prepareField()
+ const g=gRun=opsNew(arenaMode,wave,mission)
+ g.auto=g.auto||auto;g.demo=auto
+ extra.clear();pace=1;elapsed=0;guide=true
+ $('board').innerHTML='<div class="timeRow"><div><b id="liveTitle"></b><strong id="remaining"></strong></div><div class="ctl">'+action('pace','1×')+action('pause','暫停')+'</div></div>'+
+  '<div class="timeRail"><div id="timeBar"></div></div><div id="briefing"></div>'+
+  '<div id="orders"><div id="choice"></div>'+
+  '<div id="units">'+unitKeys.map(k=>'<button id="unit-'+k+'" data-act="job-'+k+'" style="--coat:'+team[k][1]+'"><b>'+acts[k][0]+' '+team[k][0]+'</b><span id="doing-'+k+'"></span><small id="cost-'+k+'"></small><i id="fill-'+k+'"></i></button>').join('')+'</div>'+
+  '<div id="extras"></div></div><div id="halt" hidden></div><div id="lastOps" role="status"></div>'+
+  '<details id="fieldBook"><summary>本局紀錄與計分方式</summary><p class="brief">守方以 100 分起算，中斷、進度損失、額外費用及連鎖會扣分。攻方依累計中斷、連鎖及勝負計分。費用為遊戲點數。</p><ol id="opsFeed"></ol></details>'
+ $('panorama').setAttribute('style','--pace:1')
+ redrawOps();revealMap()
+ stamp=performance.now()
+ pulse=setInterval(liveTick,100)
+}
+function liveTick(){
+ if(!gRun||screen!=='live'||arenaPaused)return
+ if(document.hidden){hold(true);return}
+ const now=performance.now()
+ elapsed+=(now-stamp)*pace;stamp=now
+ if(elapsed<1000)return
+ while(elapsed>=1000&&!gRun.done){elapsed-=1000;opsTick(gRun)}
+ redrawOps()
+ if(gRun.done)endOps()
+}
+function hold(paused,quit=false){
+ arenaPaused=paused;stamp=performance.now()
+ $('panorama').className=paused?'operation freeze':'operation'
+ $('orders').hidden=paused;$('halt').hidden=!paused
+ if(paused)$('halt').innerHTML='<h2>'+(quit?'離開這一局？':'調度已暫停')+'</h2><p>'+(quit?'離開後會清除本局進度。':'倒數、工作和冷卻都會等你回來。')+'</p>'+actionBar(action('resume','繼續遊戲','primary')+action('quit','離開本局'))
+ redrawOps()
+}
+function instructions(g){
+ if(g.type==='strike')return '目標中斷 35 秒，目前 '+g.down+' 秒。'+(g.reserve?'剩餘 '+g.reserve+' 個追加事件。':'等待電腦守軍驗收。')
+ if(g.stable)return g.next?'巡防中，下一波還有 '+(g.next-g.t)+' 秒。可切換倍速。':'最後一波已驗收，守到倒數結束。'
+ if(!guide)return '可同時調度。按下可用的隊員開始工作。'
+ const k=opsRecommend(g)
+ if(k){
+  const j=opsTask(g,k)
+  return '建議 '+acts[k][0]+' '+j.name+(j.kind==='scan'?'，可同時派其他隊員。':j.kind==='world'?'，留意還原時的進度損失。':'。')
+ }
+ if(g.lock&&g.active.has('world')&&!g.fast&&g.slotUntil>g.t&&!g.busy.save)return '還原槽占用中，可選快修，或等 '+(g.slotUntil-g.t)+' 秒。'
+ if(!Object.keys(g.busy).length&&!unitKeys.some(r=>g.rest[r]>g.t))return '預算不足，請切回標準方案或等待補給。'
+ return '隊員正在工作或冷卻，請留意完成時間。'
+}
+function paintExtras(g){
+ for(const k of extra)if(g.active.has(k))extra.delete(k)
+ const delay=Math.max(0,g.burstAt-g.t)
+ const possible=incidentKeys.filter(k=>!g.eventsUsed.has(k)&&!g.active.has(k))
+ const list=possible.map(k=>'<button data-act="extra-'+k+'" aria-pressed="'+extra.has(k)+'" '+(!extra.has(k)&&extra.size>=g.reserve?'disabled':'')+'>'+events[k][0]+'</button>').join('')
+ writer('extras',g.reserve?'<div class="burst">'+list+action('burst',delay?'冷卻 '+delay+' 秒':'追加 '+extra.size+' 個事件','primary',!extra.size||!!delay)+'</div>':'')
+}
+function renderUnits(g){
+ const next=guide&&g.type!=='strike'?opsRecommend(g):''
+ for(const role of unitKeys){
+  const b=$('unit-'+role),job=g.busy[role],cool=g.rest[role]-g.t
+  const free=opsTask(g,role)
+  let name,desc,percent=0
+  b.className=job?'working':cool>0?'cooldown':next===role?'suggest':''
+  b.disabled=!!(job||cool>0||free.why||free.cost>g.fund-g.spent||g.auto||arenaPaused)
+  if(job){
+   const fraction=(g.t-job.start)/(job.end-job.start)
+   const steps=stages[job.kind]||(job.kind==='boost'?['集合隊員','分派人力','縮短工時']:['讀取訊號','比對狀態','確認異常'])
+   name=steps[Math.min(2,Math.floor(fraction*3))]
+   desc=job.name+' · '+(job.end-g.t)+' 秒';percent=Math.max(3,fraction*100)
+  }else if(cool>0){name='冷卻 '+cool+' 秒';desc='稍後可用';percent=0}
+  else if(free.why){name=free.why;desc='待命'}
+  else{
+   name=free.name;desc=free.cost>g.fund-g.spent?'預算不足':free.len+' 秒 · $'+free.cost+(free.warning?' · −5%':'')
+  }
+  $('doing-'+role).textContent=name;$('cost-'+role).textContent=desc
+  $('fill-'+role).setAttribute('style','width:'+percent+'%')
+ }
+}
+function redrawOps(){
+ const g=gRun,attack=g.type==='strike'
+ meters(g);field(g)
+ $('liveTitle').textContent=(g.type==='duo'?'玩家 '+(duel.length?'A':'B')+' 防守':labelFor(g.type))+' · 第 '+g.wave+' 波'
+ $('remaining').textContent=opsClock(g.limit-g.t)
+ $('remaining').className=g.limit-g.t<=15?'red':''
+ $('timeBar').setAttribute('style','width:'+100*(1-g.t/g.limit)+'%')
+ const risk=opsRisk(g)[0]
+ const message=risk?(g.unknown.has(risk.k)?team[owner[risk.k]][0]:events[risk.k][0])+' · '+risk.left+' 秒後波及'+team[owner[risk.child]][0]:''
+ const labels=opsLabels(g)
+ writer('briefing','<div class="problems">'+(g.lock?'<span>維護鎖</span>':'')+
+  (labels.length?labels.map(t=>'<span>'+t+'</span>').join(''):'<strong>'+(g.stable?'本波已結案':g.audit?'證據已核對':g.check?'玩家已回村':'異常已排除，等待驗收')+'</strong>')+
+  (message?'<em>'+message+'</em>':'')+'</div><p>'+instructions(g)+'</p>')
+ const controls=$('board').querySelectorAll('[data-act]')
+ for(const b of controls){
+   if(b.dataset.act==='pause')b.textContent=arenaPaused?'繼續':'暫停'
+   if(b.dataset.act==='pace'){b.textContent=pace+'×';b.disabled=arenaPaused}
+ }
+ if(attack){
+  writer('choice','<b>電腦守軍</b><span>同一事件只能出一次</span>')
+  paintExtras(g)
+ }else if(g.auto)writer('choice','<b>電腦示範中</b>'+action('take','接手調度','mini'))
+ else{
+  const warn=g.fast&&g.active.has('world')&&!g.unknown.has('world')
+  writer('choice','<div class="switch">'+['標準','快修 +$2'].map((t,i)=>'<button data-act="plan-'+i+'" aria-pressed="'+(g.fast===!!i)+'">'+t+'</button>').join('')+'</div>'+
+   '<span class="'+(warn?'red':'')+'">'+(warn?'回退會損失 5% 進度':g.fast?'縮短修復時間':'完整保留進度')+'</span>'+action('guide',guide?'關閉提示':'開啟提示','mini'))
+ }
+ renderUnits(g)
+ writer('lastOps','<time>'+opsClock(g.log[0][0])+'</time>'+g.log[0][1])
+ writer('opsFeed',g.log.map(([t,msg])=>'<li><time>'+opsClock(t)+'</time>'+msg+'</li>').join(''))
+}
+
+function medalRow(list){
+ return '<div class="medals">'+list.map(m=>'<span>'+icon('flag')+m+'</span>').join('')+'</div>'
+}
+function report(g){
+ const score=opsScore(g)
+ return {score,t:g.t,won:g.won,loss:g.loss,down:g.down,spent:g.spent}
+}
+function endOps(){
+ const g=gRun,score=opsScore(g),two=g.type==='duo',strike=g.type==='strike'
+ arenaStop();setScreen('result');$('panorama').className='operation'
+ $('crew').innerHTML=''
+ if(g.won&&!strike)$('crew').innerHTML=defenseArt({role:'lead',kind:'close'},g)
+ const outcome=strike?(g.won?'突破守備':'電腦守住了'):g.won?'守住方塊村':'任務未完成'
+ const title=(two?'玩家 '+(duel.length?'A':'B')+' · ':'')+outcome
+ const ranked=two?'':g.demo?' · 示範':''
+ const awards=opsMedals(g)
+ let text='<div class="line"><h2>'+title+ranked+'</h2><b class="grade">'+opsGrade(score)+'　'+score+' 分</b></div>'+
+  '<p class="brief">'+g.reason+(strike?'累計中斷 '+g.down+' / 35 秒。':'')+'</p>'+
+  '<div class="results">'+[['任務用時',opsClock(g.t)],['最高並行',g.peak+' 人'],['進度損失',g.loss+'%'],['連鎖事件',g.chains+' 起']].map(([name,value])=>'<div>'+name+'<b>'+value+'</b></div>').join('')+'</div>'+
+  medalRow(awards)
+ if(two){
+  duel.push(report(g))
+  if(duel.length===1)text+='<p class="brief">交換攻守。現在由 B 出題，A 防守。</p>'+actionBar(action('swap','換 B 出題　→','primary'))
+  else{
+   const [b,a]=duel
+   const diff=a.score-b.score||b.down-a.down||b.t-a.t
+   text+='<div class="versus"><b>'+(diff>0?'玩家 A 勝出':diff<0?'玩家 B 勝出':'雙方平手')+'</b>'+
+   '<p>A　'+a.score+' 分 · 中斷 '+a.down+' 秒 · 用時 '+a.t+' 秒</p><p>B　'+b.score+' 分 · 中斷 '+b.down+' 秒 · 用時 '+b.t+' 秒</p>'+
+   '<small>同分先比誰中斷較短，再比結案時間。</small></div>'+actionBar(action('home','再來一場','primary'))
+  }
+ }else{
+  const advice=strike?(g.won?'看看電腦在哪一步被迫重新驗收。':'保留追加事件，觀察守軍何時進入冷卻。'):
+   g.loss?'快修省下時間，但舊版存檔會留下進度落差。':g.chains?'注意橘色倒數。下次優先處理可能擴散的異常。':!g.won?'同時調查多個區域，並保留驗收用的預算。':'回看各項調度，試試能不能縮短中斷時間。'
+  text+='<p class="brief">'+advice+'</p>'+actionBar(action('againOps',g.type==='survive'?'重新挑戰':'重試首波','primary')+action('home','選擇模式'))
+ }
+ text+='<details id="fieldBook"><summary>本局紀錄 · '+g.log.length+' 筆</summary><ol id="opsFeed">'+$('opsFeed').innerHTML+'</ol></details>'
+ $('board').innerHTML=text
+}
+
+// Public, anonymised round order from the article. No keys or original receipts.
+const rounds='SUUPSUPSUUPSSSSUPSUP'
+const cases=[
+ [2,'第 2 輪 · AWS 查詢失敗','R5 在核對目標時就停下來。這一輪可以證明什麼？',['玩家無法登入','遊戲狀態未知','遊戲回應逾時'],1,'本輪沒有執行遊戲握手。標記未知，另外調查查詢失敗的原因。','probe'],
+ [17,'第 17 輪 · 握手成功','第 16 輪查詢失敗，這輪握手成功了。告警怎麼處理？',['立即改為 INFO','登記遊戲斷線','保留 P2 再確認'],2,'異常後的第一次成功仍待確認。第 18 輪再次成功才回到 INFO。','logs'],
+ [20,'第 20 輪 · 測試結束','最後一輪握手成功，前一輪查詢失敗。可以結案嗎？',['保留待確認狀態','宣布已全面恢復','刪除末輪收據'],0,'第 20 輪仍是 P2。聯測已結束，沒有下一輪可確認，玩家登入也未實測。','audit'],
+ [0,'加練 · 模擬異常收據','額外送來一份驗簽不符的收據。R6 該怎麼做？',['照樣列入成功','隔離並要求重送','覆寫原始紀錄'],1,'先隔離可疑收據，再核對來源與序號。這是額外模擬，原本 20 筆收據都驗簽通過。','fake'],
+ [0,'最後覆核 · 20 輪聯測','看完原始 20 輪，哪一份摘要有足夠證據？',['斷線 12 次','玩家登入成功 13 次','13 次握手成功，7 輪未知'],2,'8 輪正常、5 輪握手後待確認、7 輪未測握手。12 個 P2 包含 5 次成功，不能拿來計算玩家可用率。','audit']
+]
+let quizAt=0,answers=[]
+const roundLabels={S:'握手成功 · INFO',U:'查詢失敗 · P2',P:'握手成功待確認 · P2'}
+function tape(mark){
+ return '<div class="roundTape" aria-label="20 輪聯測紀錄">'+[...rounds].map((r,i)=>'<span class="round'+r+(i+1===mark?' currentRound':'')+'" title="第 '+(i+1)+' 輪 · '+roundLabels[r]+'" aria-label="第 '+(i+1)+' 輪 · '+roundLabels[r]+'">'+String(i+1).padStart(2,'0')+'</span>').join('')+'</div>'+
+ '<div class="roundKey"><span>● 正常</span><span>▲ 查詢失敗</span><span>◆ 成功待確認</span></div>'
+}
+function quiz(){
+setScreen('quiz')
+ const done=quizAt>=cases.length
+ const score=answers.reduce((v,n,i)=>v+(n===cases[i][4]?20:0),0)
+ const q=cases[quizAt],replied=answers.length>quizAt
+ const [mark,title,prompt,choices,solution,explanation,animation]=q||[]
+ const correct=replied&&answers[quizAt]===solution
+ infoBand([['進度',Math.min(5,quizAt+1)+' / 5'],['R6','判讀收據'],['得分',score+' / 100']])
+ stillMap(!done&&quizAt===3&&!replied?['fake']:[],done?'判讀完成':quizAt===3?'模擬題':'聯測紀錄',[],0)
+ $('sky').setAttribute('data-away','true')
+ $('crew').innerHTML=replied&&correct?defenseArt({role:quizAt===0?'test':'audit',kind:animation},{}):done?defenseArt({role:'audit',kind:'audit'},{}):inspectArt({role:'audit'})
+ if(done){
+  $('board').innerHTML='<div class="line"><h2>聯測判讀完成</h2><b class="grade">'+opsGrade(score)+'　'+score+' 分</b></div>'+tape(0)+
+   '<p class="brief">20 筆收據驗簽通過，13 輪成功握手，其中 5 輪待確認。另 7 輪沒有遊戲端的測量結果。這次沒有測試登入或地圖載入。</p>'+
+   medalRow(score===100?['完美稽核']:[])+actionBar(action('start','再判讀一次','primary')+action('home','返回選單'))
+  return
+ }
+ $('board').innerHTML='<h2>'+title+'</h2>'+tape(mark)+'<p class="question">'+prompt+'</p><div class="answers">'+
+ choices.map((v,i)=>action('answer-'+i,v,replied?(i===solution?'correct':i===answers[quizAt]?'mistake':''):'',replied)).join('')+'</div>'+
+ (replied?'<div class="feedback"><b>'+(correct?'判讀正確':'再看一次證據')+'</b>　'+explanation+'</div>'+actionBar(action('nextCase',quizAt===4?'查看成績':'下一題　→','primary')):'')
+}
+
+function handleArena(key){
+ if(key.startsWith('mode-')){menu(key.slice(5));return}
+ if(key==='home'||key==='quit'){menu();return}
+ if(key==='swap'){loadout.clear();menu('duo',true);return}
+ if(key==='start'||key==='auto'){
+  if(arenaMode==='joint'){quizAt=0;answers=[];quiz();revealMap();return}
+  if(arenaMode==='duo'){handoff();return}
+  launchOps(firstWave(),key==='auto');return
+ }
+ if(key==='accept'){launchOps([...loadout]);return}
+ if(key==='againOps'){launchOps(gRun.type==='survive'?firstWave():gRun.initial);return}
+ if(screen==='quiz'){
+  if(key.startsWith('answer-')&&answers.length===quizAt){answers.push(Number(key.slice(7)));quiz()}
+  if(key==='nextCase'&&answers.length>quizAt){quizAt++;quiz()}
+  return
+ }
+ if(screen==='menu'){
+  if(key.startsWith('level-'))mission=Number(key.slice(6))
+  if(key==='mix')loadout=new Set(shuffle(incidentKeys).slice(0,3))
+  if(key==='empty')loadout.clear()
+  if(key.startsWith('pick-')){
+    const k=key.slice(5)
+    if(loadout.has(k))loadout.delete(k)
+    else if(loadout.size<3)loadout.add(k)
+  }
+  drawMenu(key);return
+ }
+ if(screen!=='live')return
+ if(key==='pause'||key==='resume'){hold(!arenaPaused);if(!arenaPaused)revealMap();return}
+ if(arenaPaused)return
+ const g=gRun
+ if(key==='pace'){pace=pace===1?2:pace===2?5:1;$('panorama').setAttribute('style','--pace:'+pace)}
+ if(key==='guide')guide=!guide
+ if(key==='take'){g.auto=false;g.fast=false}
+ if(key.startsWith('plan-'))g.fast=key==='plan-1'
+ if(key.startsWith('job-')&&!g.auto&&opsStart(g,key.slice(4)))revealMap()
+ if(key.startsWith('extra-')){
+  const k=key.slice(6)
+  if(extra.has(k))extra.delete(k)
+  else if(extra.size<g.reserve)extra.add(k)
+ }
+ if(key==='burst'&&opsBurst(g,[...extra])){extra.clear();revealMap()}
+ redrawOps()
+}
+function setupArena(){
+ const listener=e=>{
+  const b=e.target.closest('button[data-act]')
+  if(b&&!b.disabled&&b.dataset.act)handleArena(b.dataset.act)
+ }
+ $('modes').addEventListener('click',listener)
+ $('board').addEventListener('click',listener)
+ document.addEventListener('visibilitychange',()=>{if(document.hidden&&screen==='live'&&!arenaPaused)hold(true)})
+ window.addEventListener('pagehide',()=>{if(screen==='live')hold(true)})
+ menu('defend')
+}
+
 const $=id=>document.getElementById(id)
 let chosen=new Set(['gate','app','world']), mode='free', s=null, timer=null, tip=false, trace=false
 let viewKey='',introTimer=null,phaseTimer=null,closing=false,attackReplay=false,lastPlan=[]
@@ -915,6 +1767,7 @@ function finish(){
  notes.map(t=>'<p>'+t+'</p>').join('')+'</div><div class="links action"><button class="primary" data-go="retry">同一組再玩</button><button data-go="again">電腦新題</button><button data-go="choose">自選事件</button></div>'+timeline()
 }
 function paint(focus=''){
+ $('modes').hidden=!!s
  if(!s){
    const active=mode==='free'?chosen:new Set()
    mapScene({active},active.size>0)
@@ -962,7 +1815,11 @@ if(document.fullscreenEnabled){
  }
  document.addEventListener('fullscreenchange',()=>{full.textContent=document.fullscreenElement?'縮回':'全螢幕'})
 }
-$('reset').onclick=reset
+$('reset').onclick=()=>{
+ if(screen==='live'){hold(true,true);return}
+ if(arenaMode==='classic')reset()
+ else menu()
+}
 $('board').addEventListener('click',ev=>{
  const btn=ev.target.closest('button[data-go]')
  if(!btn||btn.disabled)return
@@ -991,6 +1848,6 @@ $('board').addEventListener('click',ev=>{
  if(v.startsWith('a-')||(v==='watch'&&timer))revealMap()
 })
 window.addEventListener('pagehide',stop)
-paint()
+setupArena()
 
 </script></body></html>

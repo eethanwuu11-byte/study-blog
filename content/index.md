@@ -48,6 +48,7 @@ date: 2026-12-17
 - [[ci-cd-build-test|GitHub Actions 兩次紅燈：少一個引號，和少一行 title，差在哪裡？]] <a class="minute-badge" href="https://eethanwuu11-byte.github.io/study-blog/static/minute/ci.mp4" target="_blank" rel="noopener" aria-label="播放一分鐘影片，兩次紅燈，先查哪裡？">1 分鐘影片</a>
 - [[docker-localhost|Docker 兩個容器都在運作，為什麼網站卻連不上？]] <a class="minute-badge" href="https://eethanwuu11-byte.github.io/study-blog/static/minute/network.mp4" target="_blank" rel="noopener" aria-label="播放一分鐘影片，兩個容器都啟動，怎麼連不上？">1 分鐘影片</a>
 - [[docker-lifecycle|Docker 容器停掉再啟動，還是同一個嗎？]] <a class="minute-badge" href="https://eethanwuu11-byte.github.io/study-blog/static/minute/life.mp4" target="_blank" rel="noopener" aria-label="播放一分鐘影片，重啟後，還是原來的容器嗎？">1 分鐘影片</a>
+- [[github-docker-aws|從 GitHub 到 AWS 的 Docker 部署]]
 - Kubernetes
 - Terraform
 

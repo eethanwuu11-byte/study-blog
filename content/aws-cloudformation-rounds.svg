@@ -1,74 +1,76 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="680" height="437" viewBox="0 0 680 437" font-family="Arial, PingFang TC, Microsoft JhengHei, sans-serif" role="img" aria-labelledby="title desc">
-<title id="title">20 輪測試，哪幾筆觸發 P2？</title><desc id="desc">01 到 20 依序排列。三角形是 AWS 查詢失敗，圓圈是握手成功但仍待確認，勾號是正常。</desc>
-<rect x="0" y="0" width="680" height="437" rx="22" fill="#f2f6fa"/>
-<text x="340" y="47" text-anchor="middle" fill="#142f45" font-size="28" font-weight="700">20 輪測試，哪幾筆觸發 P2？</text>
-<rect x="36" y="74" width="23" height="23" rx="5" fill="#d9f5eb"/>
-<text x="69" y="92" text-anchor="start" fill="#006853" font-size="18" font-weight="700">成功 · INFO</text>
-<rect x="218" y="74" width="23" height="23" rx="5" fill="#ffebce"/>
-<text x="251" y="92" text-anchor="start" fill="#934905" font-size="18" font-weight="700">查詢失敗 · P2</text>
-<rect x="431" y="74" width="23" height="23" rx="5" fill="#dfedfc"/>
-<text x="464" y="92" text-anchor="start" fill="#174d85" font-size="18" font-weight="700">成功待確認 · P2</text>
-<rect x="24" y="119" width="56" height="79" rx="10" fill="#d9f5eb"/>
-<text x="52" y="148" text-anchor="middle" fill="#006853" font-size="21" font-weight="700">01</text>
-<path stroke="#006853" d="M41,172 l7,7 15,-16" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-width="4"/>
-<rect x="88" y="119" width="56" height="79" rx="10" fill="#ffebce"/>
-<text x="116" y="148" text-anchor="middle" fill="#934905" font-size="21" font-weight="700">02</text>
-<path d="M116,159 l-13,24 h26 z" fill="#934905"/><path d="M116,167 v7 M116,178 v0.2" stroke="white" stroke-linecap="round" stroke-width="2.7"/>
-<rect x="152" y="119" width="56" height="79" rx="10" fill="#ffebce"/>
-<text x="180" y="148" text-anchor="middle" fill="#934905" font-size="21" font-weight="700">03</text>
-<path d="M180,159 l-13,24 h26 z" fill="#934905"/><path d="M180,167 v7 M180,178 v0.2" stroke="white" stroke-linecap="round" stroke-width="2.7"/>
-<rect x="216" y="119" width="56" height="79" rx="10" fill="#dfedfc"/>
-<text x="244" y="148" text-anchor="middle" fill="#174d85" font-size="21" font-weight="700">04</text>
-<circle cx="244" cy="172" r="10" stroke="#174d85" fill="none" stroke-width="3.5"/>
-<rect x="280" y="119" width="56" height="79" rx="10" fill="#d9f5eb"/>
-<text x="308" y="148" text-anchor="middle" fill="#006853" font-size="21" font-weight="700">05</text>
-<path stroke="#006853" d="M297,172 l7,7 15,-16" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-width="4"/>
-<rect x="344" y="119" width="56" height="79" rx="10" fill="#ffebce"/>
-<text x="372" y="148" text-anchor="middle" fill="#934905" font-size="21" font-weight="700">06</text>
-<path d="M372,159 l-13,24 h26 z" fill="#934905"/><path d="M372,167 v7 M372,178 v0.2" stroke="white" stroke-linecap="round" stroke-width="2.7"/>
-<rect x="408" y="119" width="56" height="79" rx="10" fill="#dfedfc"/>
-<text x="436" y="148" text-anchor="middle" fill="#174d85" font-size="21" font-weight="700">07</text>
-<circle cx="436" cy="172" r="10" stroke="#174d85" fill="none" stroke-width="3.5"/>
-<rect x="472" y="119" width="56" height="79" rx="10" fill="#d9f5eb"/>
-<text x="500" y="148" text-anchor="middle" fill="#006853" font-size="21" font-weight="700">08</text>
-<path stroke="#006853" d="M489,172 l7,7 15,-16" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-width="4"/>
-<rect x="536" y="119" width="56" height="79" rx="10" fill="#ffebce"/>
-<text x="564" y="148" text-anchor="middle" fill="#934905" font-size="21" font-weight="700">09</text>
-<path d="M564,159 l-13,24 h26 z" fill="#934905"/><path d="M564,167 v7 M564,178 v0.2" stroke="white" stroke-linecap="round" stroke-width="2.7"/>
-<rect x="600" y="119" width="56" height="79" rx="10" fill="#ffebce"/>
-<text x="628" y="148" text-anchor="middle" fill="#934905" font-size="21" font-weight="700">10</text>
-<path d="M628,159 l-13,24 h26 z" fill="#934905"/><path d="M628,167 v7 M628,178 v0.2" stroke="white" stroke-linecap="round" stroke-width="2.7"/>
-<rect x="24" y="212" width="56" height="79" rx="10" fill="#dfedfc"/>
-<text x="52" y="241" text-anchor="middle" fill="#174d85" font-size="21" font-weight="700">11</text>
-<circle cx="52" cy="265" r="10" stroke="#174d85" fill="none" stroke-width="3.5"/>
-<rect x="88" y="212" width="56" height="79" rx="10" fill="#d9f5eb"/>
-<text x="116" y="241" text-anchor="middle" fill="#006853" font-size="21" font-weight="700">12</text>
-<path stroke="#006853" d="M105,265 l7,7 15,-16" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-width="4"/>
-<rect x="152" y="212" width="56" height="79" rx="10" fill="#d9f5eb"/>
-<text x="180" y="241" text-anchor="middle" fill="#006853" font-size="21" font-weight="700">13</text>
-<path stroke="#006853" d="M169,265 l7,7 15,-16" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-width="4"/>
-<rect x="216" y="212" width="56" height="79" rx="10" fill="#d9f5eb"/>
-<text x="244" y="241" text-anchor="middle" fill="#006853" font-size="21" font-weight="700">14</text>
-<path stroke="#006853" d="M233,265 l7,7 15,-16" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-width="4"/>
-<rect x="280" y="212" width="56" height="79" rx="10" fill="#d9f5eb"/>
-<text x="308" y="241" text-anchor="middle" fill="#006853" font-size="21" font-weight="700">15</text>
-<path stroke="#006853" d="M297,265 l7,7 15,-16" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-width="4"/>
-<rect x="344" y="212" width="56" height="79" rx="10" fill="#ffebce"/>
-<text x="372" y="241" text-anchor="middle" fill="#934905" font-size="21" font-weight="700">16</text>
-<path d="M372,252 l-13,24 h26 z" fill="#934905"/><path d="M372,260 v7 M372,271 v0.2" stroke="white" stroke-linecap="round" stroke-width="2.7"/>
-<rect x="408" y="212" width="56" height="79" rx="10" fill="#dfedfc"/>
-<text x="436" y="241" text-anchor="middle" fill="#174d85" font-size="21" font-weight="700">17</text>
-<circle cx="436" cy="265" r="10" stroke="#174d85" fill="none" stroke-width="3.5"/>
-<rect x="472" y="212" width="56" height="79" rx="10" fill="#d9f5eb"/>
-<text x="500" y="241" text-anchor="middle" fill="#006853" font-size="21" font-weight="700">18</text>
-<path stroke="#006853" d="M489,265 l7,7 15,-16" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-width="4"/>
-<rect x="536" y="212" width="56" height="79" rx="10" fill="#ffebce"/>
-<text x="564" y="241" text-anchor="middle" fill="#934905" font-size="21" font-weight="700">19</text>
-<path d="M564,252 l-13,24 h26 z" fill="#934905"/><path d="M564,260 v7 M564,271 v0.2" stroke="white" stroke-linecap="round" stroke-width="2.7"/>
-<rect x="600" y="212" width="56" height="79" rx="10" fill="#dfedfc"/>
-<text x="628" y="241" text-anchor="middle" fill="#174d85" font-size="21" font-weight="700">20</text>
-<circle cx="628" cy="265" r="10" stroke="#174d85" fill="none" stroke-width="3.5"/>
-<rect x="24" y="309" width="632" height="107" rx="12" fill="#ffffff"/>
-<text x="340" y="348" text-anchor="middle" fill="#142f45" font-size="24" font-weight="700">7 筆查詢失敗 ＋ 5 筆等待確認 ＝ 12 筆 P2</text>
-<text x="340" y="387" text-anchor="middle" fill="#425d72" font-size="18" font-weight="400">第 19 輪無法判定，第 20 輪握手成功，還需一次成功才能解除。</text>
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 780 430" width="780" height="430" role="img" aria-labelledby="title desc" font-family="Arial, Noto Sans CJK TC, PingFang TC, Microsoft JhengHei, sans-serif">
+<title id="title">20 輪測試，哪幾筆觸發 P2？</title><desc id="desc">8 筆正常、7 筆查詢失敗、5 筆成功但待確認。</desc>
+<defs><marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5 0 10Z" fill="#20242a"/></marker></defs>
+<rect x="0" y="0" width="780" height="430" fill="#fff" stroke="none" stroke-width="1"/>
+<text x="390.0" y="38" font-size="26" text-anchor="middle" fill="#20242a" font-weight="700">20 輪測試，哪幾筆觸發 P2？</text>
+<rect x="20" y="55" width="740" height="355" fill="none" stroke="#354252" stroke-width="1.3"/>
+<path d="M47 91l6 7 14 -15" stroke="#3B8B28" stroke-width="3.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="74" y="97" font-size="17" text-anchor="start" fill="#3B8B28" font-weight="400">成功 · INFO</text>
+<path d="M265 78l-12 23h24Z" fill="#DD344C"/><path d="M265 86v7m0 4v1" stroke="white" stroke-width="2.5"/>
+<text x="284" y="97" font-size="17" text-anchor="start" fill="#DD344C" font-weight="400">查詢失敗 · P2</text>
+<circle cx="493" cy="91" r="10" stroke="#2778B5" stroke-width="3" fill="none"/>
+<text x="512" y="97" font-size="17" text-anchor="start" fill="#2778B5" font-weight="400">成功待確認 · P2</text>
+<rect x="38" y="120" width="62" height="77" fill="#fff" stroke="#3B8B28" stroke-width="1.4"/>
+<text x="69" y="145" font-size="18" text-anchor="middle" fill="#20242a" font-weight="700">01</text>
+<path d="M61 172l6 7 14 -15" stroke="#3B8B28" stroke-width="3.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="109" y="120" width="62" height="77" fill="#fff" stroke="#DD344C" stroke-width="1.4"/>
+<text x="140" y="145" font-size="18" text-anchor="middle" fill="#20242a" font-weight="700">02</text>
+<path d="M140 159l-12 23h24Z" fill="#DD344C"/><path d="M140 167v7m0 4v1" stroke="white" stroke-width="2.5"/>
+<rect x="180" y="120" width="62" height="77" fill="#fff" stroke="#DD344C" stroke-width="1.4"/>
+<text x="211" y="145" font-size="18" text-anchor="middle" fill="#20242a" font-weight="700">03</text>
+<path d="M211 159l-12 23h24Z" fill="#DD344C"/><path d="M211 167v7m0 4v1" stroke="white" stroke-width="2.5"/>
+<rect x="251" y="120" width="62" height="77" fill="#fff" stroke="#2778B5" stroke-width="1.4"/>
+<text x="282" y="145" font-size="18" text-anchor="middle" fill="#20242a" font-weight="700">04</text>
+<circle cx="282" cy="172" r="10" stroke="#2778B5" stroke-width="3" fill="none"/>
+<rect x="322" y="120" width="62" height="77" fill="#fff" stroke="#3B8B28" stroke-width="1.4"/>
+<text x="353" y="145" font-size="18" text-anchor="middle" fill="#20242a" font-weight="700">05</text>
+<path d="M345 172l6 7 14 -15" stroke="#3B8B28" stroke-width="3.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="393" y="120" width="62" height="77" fill="#fff" stroke="#DD344C" stroke-width="1.4"/>
+<text x="424" y="145" font-size="18" text-anchor="middle" fill="#20242a" font-weight="700">06</text>
+<path d="M424 159l-12 23h24Z" fill="#DD344C"/><path d="M424 167v7m0 4v1" stroke="white" stroke-width="2.5"/>
+<rect x="464" y="120" width="62" height="77" fill="#fff" stroke="#2778B5" stroke-width="1.4"/>
+<text x="495" y="145" font-size="18" text-anchor="middle" fill="#20242a" font-weight="700">07</text>
+<circle cx="495" cy="172" r="10" stroke="#2778B5" stroke-width="3" fill="none"/>
+<rect x="535" y="120" width="62" height="77" fill="#fff" stroke="#3B8B28" stroke-width="1.4"/>
+<text x="566" y="145" font-size="18" text-anchor="middle" fill="#20242a" font-weight="700">08</text>
+<path d="M558 172l6 7 14 -15" stroke="#3B8B28" stroke-width="3.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="606" y="120" width="62" height="77" fill="#fff" stroke="#DD344C" stroke-width="1.4"/>
+<text x="637" y="145" font-size="18" text-anchor="middle" fill="#20242a" font-weight="700">09</text>
+<path d="M637 159l-12 23h24Z" fill="#DD344C"/><path d="M637 167v7m0 4v1" stroke="white" stroke-width="2.5"/>
+<rect x="677" y="120" width="62" height="77" fill="#fff" stroke="#DD344C" stroke-width="1.4"/>
+<text x="708" y="145" font-size="18" text-anchor="middle" fill="#20242a" font-weight="700">10</text>
+<path d="M708 159l-12 23h24Z" fill="#DD344C"/><path d="M708 167v7m0 4v1" stroke="white" stroke-width="2.5"/>
+<rect x="38" y="211" width="62" height="77" fill="#fff" stroke="#2778B5" stroke-width="1.4"/>
+<text x="69" y="236" font-size="18" text-anchor="middle" fill="#20242a" font-weight="700">11</text>
+<circle cx="69" cy="263" r="10" stroke="#2778B5" stroke-width="3" fill="none"/>
+<rect x="109" y="211" width="62" height="77" fill="#fff" stroke="#3B8B28" stroke-width="1.4"/>
+<text x="140" y="236" font-size="18" text-anchor="middle" fill="#20242a" font-weight="700">12</text>
+<path d="M132 263l6 7 14 -15" stroke="#3B8B28" stroke-width="3.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="180" y="211" width="62" height="77" fill="#fff" stroke="#3B8B28" stroke-width="1.4"/>
+<text x="211" y="236" font-size="18" text-anchor="middle" fill="#20242a" font-weight="700">13</text>
+<path d="M203 263l6 7 14 -15" stroke="#3B8B28" stroke-width="3.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="251" y="211" width="62" height="77" fill="#fff" stroke="#3B8B28" stroke-width="1.4"/>
+<text x="282" y="236" font-size="18" text-anchor="middle" fill="#20242a" font-weight="700">14</text>
+<path d="M274 263l6 7 14 -15" stroke="#3B8B28" stroke-width="3.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="322" y="211" width="62" height="77" fill="#fff" stroke="#3B8B28" stroke-width="1.4"/>
+<text x="353" y="236" font-size="18" text-anchor="middle" fill="#20242a" font-weight="700">15</text>
+<path d="M345 263l6 7 14 -15" stroke="#3B8B28" stroke-width="3.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="393" y="211" width="62" height="77" fill="#fff" stroke="#DD344C" stroke-width="1.4"/>
+<text x="424" y="236" font-size="18" text-anchor="middle" fill="#20242a" font-weight="700">16</text>
+<path d="M424 250l-12 23h24Z" fill="#DD344C"/><path d="M424 258v7m0 4v1" stroke="white" stroke-width="2.5"/>
+<rect x="464" y="211" width="62" height="77" fill="#fff" stroke="#2778B5" stroke-width="1.4"/>
+<text x="495" y="236" font-size="18" text-anchor="middle" fill="#20242a" font-weight="700">17</text>
+<circle cx="495" cy="263" r="10" stroke="#2778B5" stroke-width="3" fill="none"/>
+<rect x="535" y="211" width="62" height="77" fill="#fff" stroke="#3B8B28" stroke-width="1.4"/>
+<text x="566" y="236" font-size="18" text-anchor="middle" fill="#20242a" font-weight="700">18</text>
+<path d="M558 263l6 7 14 -15" stroke="#3B8B28" stroke-width="3.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="606" y="211" width="62" height="77" fill="#fff" stroke="#DD344C" stroke-width="1.4"/>
+<text x="637" y="236" font-size="18" text-anchor="middle" fill="#20242a" font-weight="700">19</text>
+<path d="M637 250l-12 23h24Z" fill="#DD344C"/><path d="M637 258v7m0 4v1" stroke="white" stroke-width="2.5"/>
+<rect x="677" y="211" width="62" height="77" fill="#fff" stroke="#2778B5" stroke-width="1.4"/>
+<text x="708" y="236" font-size="18" text-anchor="middle" fill="#20242a" font-weight="700">20</text>
+<circle cx="708" cy="263" r="10" stroke="#2778B5" stroke-width="3" fill="none"/>
+<rect x="37" y="311" width="706" height="79" fill="#fff" stroke="#a9b4bf" stroke-width="1"/>
+<text x="390" y="340" font-size="21" text-anchor="middle" fill="#20242a" font-weight="700">7 筆查詢失敗 ＋ 5 筆等待確認 ＝ 12 筆 P2</text>
+<text x="390" y="370" font-size="16" text-anchor="middle" fill="#20242a" font-weight="400">第 19 輪無法判定；第 20 輪握手成功，仍需一次成功才能解除。</text>
 </svg>

@@ -1,17 +1,39 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 660 342" width="660" height="342" role="img" aria-labelledby="title desc">
-<title id="title">兩次合併的方向</title>
-<desc id="desc">組員先將 B 合入 main 成為 D。我將 D 合入自己的 C 得到 E。組員審查後，E 再合入 main 成為 F。</desc>
-<rect width="660" height="342" rx="16" fill="#fafafa"/>
-<g fill="#191919" font-family="Arial, Noto Sans CJK TC, sans-serif">
-<g font-size="23" font-weight="bold"><text x="26" y="60">組員</text><text x="26" y="145">main</text><text x="26" y="234">ethan</text></g>
-<g stroke="#252525" stroke-width="3.6" fill="none">
-<path d="M146 137H595M146 137C192 137 180 52 232 52S278 137 330 137M146 137C192 137 180 226 232 226H462C528 226 532 137 595 137M330 137C394 137 397 226 462 226"/>
-</g>
-<path fill="#252525" d="M404 193l-20-10 17-12Z M535 170l-2 22-17-12Z"/>
-<g stroke="#191919" stroke-width="3" fill="white"><circle cx="146" cy="137" r="21"/><circle cx="232" cy="52" r="21"/><circle cx="232" cy="226" r="21"/><circle cx="330" cy="137" r="21"/></g>
-<circle cx="462" cy="226" r="22"/><circle cx="595" cy="137" r="22"/>
-<g font-size="23" font-weight="bold" text-anchor="middle"><text x="146" y="145">A</text><text x="232" y="60">B</text><text x="232" y="234">C</text><text x="330" y="145">D</text><text x="462" y="234" fill="white">E</text><text x="595" y="145" fill="white">F</text></g>
-<g font-size="21"><text x="304" y="60">組員先合併 PR #1</text><text x="513" y="100">合併 PR #2</text></g>
-<path stroke="#bbb" d="M25 269H635"/>
-<g font-size="22" font-weight="bold"><text x="26" y="313">D → E　我解決衝突</text><text x="336" y="313">E → F　團隊採用整合結果</text></g>
-</g></svg>
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 780 460" width="780" height="460" role="img" aria-labelledby="title desc" font-family="Arial, Noto Sans CJK TC, PingFang TC, Microsoft JhengHei, sans-serif">
+<title id="title">Git：兩次合併的方向</title><desc id="desc">A 分支至 B 和 C；B 合入 main 成為 D；C 合併 D 成為 E；E 再合入 main 成為 F。</desc>
+<defs><marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5 0 10Z" fill="#20242a"/></marker></defs>
+<rect x="0" y="0" width="780" height="460" fill="#fff" stroke="none" stroke-width="1"/>
+<text x="390.0" y="38" font-size="26" text-anchor="middle" fill="#20242a" font-weight="700">Git：兩次合併的方向</text>
+<rect x="20" y="55" width="740" height="385" fill="none" stroke="#354252" stroke-width="1.3"/>
+<rect x="36" y="80" width="708" height="87" fill="#fff" stroke="#8C4FFF" stroke-width="1.4"/>
+<rect x="36" y="80" width="118" height="25" fill="#fff" stroke="none" stroke-width="1"/>
+<text x="45" y="98" font-size="15" text-anchor="start" fill="#8C4FFF" font-weight="700">組員</text>
+<rect x="36" y="172" width="708" height="87" fill="#fff" stroke="#232F3E" stroke-width="1.4"/>
+<rect x="36" y="172" width="118" height="25" fill="#fff" stroke="none" stroke-width="1"/>
+<text x="45" y="190" font-size="15" text-anchor="start" fill="#232F3E" font-weight="700">main</text>
+<rect x="36" y="264" width="708" height="87" fill="#fff" stroke="#2778B5" stroke-width="1.4"/>
+<rect x="36" y="264" width="118" height="25" fill="#fff" stroke="none" stroke-width="1"/>
+<text x="45" y="282" font-size="15" text-anchor="start" fill="#2778B5" font-weight="700">ethan</text>
+<path d="M175 215H359" fill="none" stroke="#20242a" stroke-width="2" stroke-linejoin="round" marker-end="url(#arrow)"/>
+<path d="M401 215H669" fill="none" stroke="#20242a" stroke-width="2" stroke-linejoin="round" marker-end="url(#arrow)"/>
+<path d="M155 194V123H252" fill="none" stroke="#20242a" stroke-width="2" stroke-linejoin="round" marker-end="url(#arrow)"/>
+<path d="M294 123H380V194" fill="none" stroke="#20242a" stroke-width="2" stroke-linejoin="round" marker-end="url(#arrow)"/>
+<path d="M155 236V307H252" fill="none" stroke="#20242a" stroke-width="2" stroke-linejoin="round" marker-end="url(#arrow)"/>
+<path d="M294 307H510" fill="none" stroke="#20242a" stroke-width="2" stroke-linejoin="round" marker-end="url(#arrow)"/>
+<path d="M380 236V273H530V286" fill="none" stroke="#20242a" stroke-width="2" stroke-linejoin="round" marker-end="url(#arrow)"/>
+<path d="M550 307H690V236" fill="none" stroke="#20242a" stroke-width="2" stroke-linejoin="round" marker-end="url(#arrow)"/>
+<circle cx="155" cy="215" r="20" fill="#232F3E" stroke="#fff" stroke-width="2"/>
+<text x="155" y="222" font-size="20" text-anchor="middle" fill="#fff" font-weight="700">A</text>
+<circle cx="273" cy="123" r="20" fill="#8C4FFF" stroke="#fff" stroke-width="2"/>
+<text x="273" y="130" font-size="20" text-anchor="middle" fill="#fff" font-weight="700">B</text>
+<circle cx="273" cy="307" r="20" fill="#2778B5" stroke="#fff" stroke-width="2"/>
+<text x="273" y="314" font-size="20" text-anchor="middle" fill="#fff" font-weight="700">C</text>
+<circle cx="380" cy="215" r="20" fill="#232F3E" stroke="#fff" stroke-width="2"/>
+<text x="380" y="222" font-size="20" text-anchor="middle" fill="#fff" font-weight="700">D</text>
+<circle cx="530" cy="307" r="20" fill="#2778B5" stroke="#fff" stroke-width="2"/>
+<text x="530" y="314" font-size="20" text-anchor="middle" fill="#fff" font-weight="700">E</text>
+<circle cx="690" cy="215" r="20" fill="#232F3E" stroke="#fff" stroke-width="2"/>
+<text x="690" y="222" font-size="20" text-anchor="middle" fill="#fff" font-weight="700">F</text>
+<text x="464" y="118" font-size="17" text-anchor="middle" fill="#20242a" font-weight="400">組員先合併 PR #1</text>
+<text x="574" y="208" font-size="17" text-anchor="middle" fill="#20242a" font-weight="400">PR #2</text>
+<text x="390" y="385" font-size="17" text-anchor="middle" fill="#20242a" font-weight="700">D → E：我解決衝突；E → F：團隊採用整合結果。</text>
+</svg>

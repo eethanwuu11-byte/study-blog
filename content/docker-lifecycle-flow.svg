@@ -1,1 +1,38 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 574" width="680" height="574" font-family="Arial, 'PingFang TC', 'Microsoft JhengHei', sans-serif"><title>Docker Compose 兩次操作與容器 ID</title><rect width="680" height="574" rx="22" fill="#f2f6fa"/><text x="340" y="45" font-size="30" text-anchor="middle" fill="#142f45" font-weight="600">容器有沒有換？看前後 ID</text><rect x="24" y="72" width="632" height="202" rx="14" fill="#ffffff"/><text x="340" y="112" font-size="25" text-anchor="middle" fill="#142f45" font-weight="600">Web  ·  stop 後再 start</text><text x="166" y="154" font-size="21" text-anchor="middle" fill="#425d72" font-weight="400">操作前</text><text x="166" y="191" font-size="26" text-anchor="middle" fill="#142f45" font-weight="600">e74a22818ccd</text><text x="514" y="154" font-size="21" text-anchor="middle" fill="#425d72" font-weight="400">操作後</text><text x="514" y="191" font-size="26" text-anchor="middle" fill="#142f45" font-weight="600">e74a22818ccd</text><text x="340" y="191" font-size="31" text-anchor="middle" fill="#142f45" font-weight="600">→</text><rect x="39" y="212" width="602" height="49" rx="14" fill="#d9f5eb"/><text x="340" y="245" font-size="23" text-anchor="middle" fill="#006853" font-weight="600">ID 相同，重新啟動原容器</text><rect x="24" y="292" width="632" height="202" rx="14" fill="#ffffff"/><text x="340" y="332" font-size="25" text-anchor="middle" fill="#142f45" font-weight="600">Checker  ·  修改 command 後 up -d</text><text x="166" y="374" font-size="21" text-anchor="middle" fill="#425d72" font-weight="400">操作前</text><text x="166" y="411" font-size="26" text-anchor="middle" fill="#142f45" font-weight="600">6167b7844229</text><text x="514" y="374" font-size="21" text-anchor="middle" fill="#425d72" font-weight="400">操作後</text><text x="514" y="411" font-size="26" text-anchor="middle" fill="#142f45" font-weight="600">a4aceab3bb09</text><text x="340" y="411" font-size="31" text-anchor="middle" fill="#142f45" font-weight="600">→</text><rect x="39" y="432" width="602" height="49" rx="14" fill="#dfedfc"/><text x="340" y="465" font-size="23" text-anchor="middle" fill="#142f45" font-weight="600">ID 改變，名稱相同但容器已重建</text><text x="340" y="544" font-size="22" text-anchor="middle" fill="#425d72" font-weight="600">HTTP 200 能確認網站回應，容器身分要比對 ID。</text></svg>
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 780 605" width="780" height="605" role="img" aria-labelledby="title desc" font-family="Arial, Noto Sans CJK TC, PingFang TC, Microsoft JhengHei, sans-serif">
+<title id="title">容器有沒有換？看前後 ID</title><desc id="desc">stop/start 保留原容器；修改 command 後 up -d 重建容器，ID 改變。</desc>
+<defs><marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5 0 10Z" fill="#20242a"/></marker></defs>
+<rect x="0" y="0" width="780" height="605" fill="#fff" stroke="none" stroke-width="1"/>
+<text x="390.0" y="38" font-size="26" text-anchor="middle" fill="#20242a" font-weight="700">容器有沒有換？看前後 ID</text>
+<rect x="20" y="55" width="740" height="530" fill="none" stroke="#354252" stroke-width="1.3"/>
+<rect x="36" y="74" width="708" height="224" fill="none" stroke="#2778B5" stroke-width="1.4" stroke-dasharray="6 4"/>
+<rect x="36" y="74" width="258" height="25" fill="#fff" stroke="none" stroke-width="1"/>
+<text x="45" y="92" font-size="15" text-anchor="start" fill="#2778B5" font-weight="700">01｜Web：stop 後再 start</text>
+<rect x="133.0" y="117" width="54" height="54" fill="#ED7100" stroke="none" stroke-width="1"/>
+<g transform="translate(133.0,117) scale(1.125)" fill="none" stroke="white" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M8 16 24 8 40 16V34L24 42 8 34Z M8 16 24 24 40 16 M24 24V42"/></g>
+<text x="160" y="193" font-size="19" text-anchor="middle" fill="#20242a" font-weight="700">操作前</text>
+<text x="160" y="214" font-size="15" text-anchor="middle" fill="#425264" font-weight="400">e74a22818ccd</text>
+<rect x="593.0" y="117" width="54" height="54" fill="#ED7100" stroke="none" stroke-width="1"/>
+<g transform="translate(593.0,117) scale(1.125)" fill="none" stroke="white" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M8 16 24 8 40 16V34L24 42 8 34Z M8 16 24 24 40 16 M24 24V42"/></g>
+<text x="620" y="193" font-size="19" text-anchor="middle" fill="#20242a" font-weight="700">操作後</text>
+<text x="620" y="214" font-size="15" text-anchor="middle" fill="#425264" font-weight="400">e74a22818ccd</text>
+<path d="M196 144H583" fill="none" stroke="#20242a" stroke-width="2" stroke-linejoin="round" marker-end="url(#arrow)"/>
+<text x="390" y="133" font-size="19" text-anchor="middle" fill="#20242a" font-weight="700">stop / start</text>
+<rect x="53" y="240" width="674" height="42" fill="#f5f9f5" stroke="#3B8B28" stroke-width="1"/>
+<text x="390" y="267" font-size="19" text-anchor="middle" fill="#3B8B28" font-weight="700">ID 相同，重新啟動原容器</text>
+<rect x="36" y="314" width="708" height="224" fill="none" stroke="#2778B5" stroke-width="1.4" stroke-dasharray="6 4"/>
+<rect x="36" y="314" width="366" height="25" fill="#fff" stroke="none" stroke-width="1"/>
+<text x="45" y="332" font-size="15" text-anchor="start" fill="#2778B5" font-weight="700">02｜Checker：修改 command 後 up -d</text>
+<rect x="133.0" y="357" width="54" height="54" fill="#ED7100" stroke="none" stroke-width="1"/>
+<g transform="translate(133.0,357) scale(1.125)" fill="none" stroke="white" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M8 16 24 8 40 16V34L24 42 8 34Z M8 16 24 24 40 16 M24 24V42"/></g>
+<text x="160" y="433" font-size="19" text-anchor="middle" fill="#20242a" font-weight="700">操作前</text>
+<text x="160" y="454" font-size="15" text-anchor="middle" fill="#425264" font-weight="400">6167b7844229</text>
+<rect x="593.0" y="357" width="54" height="54" fill="#ED7100" stroke="none" stroke-width="1"/>
+<g transform="translate(593.0,357) scale(1.125)" fill="none" stroke="white" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M8 16 24 8 40 16V34L24 42 8 34Z M8 16 24 24 40 16 M24 24V42"/></g>
+<text x="620" y="433" font-size="19" text-anchor="middle" fill="#20242a" font-weight="700">操作後</text>
+<text x="620" y="454" font-size="15" text-anchor="middle" fill="#425264" font-weight="400">a4aceab3bb09</text>
+<path d="M196 384H583" fill="none" stroke="#20242a" stroke-width="2" stroke-linejoin="round" marker-end="url(#arrow)"/>
+<text x="390" y="373" font-size="19" text-anchor="middle" fill="#20242a" font-weight="700">up -d</text>
+<rect x="53" y="480" width="674" height="42" fill="#f1f6fc" stroke="#2778B5" stroke-width="1"/>
+<text x="390" y="507" font-size="19" text-anchor="middle" fill="#2778B5" font-weight="700">ID 改變，名稱相同但容器已重建</text>
+<text x="390" y="570" font-size="17" text-anchor="middle" fill="#20242a" font-weight="400">HTTP 200 確認網站回應；容器身分仍須比對 ID。</text>
+</svg>

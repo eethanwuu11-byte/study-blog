@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 820 595" width="820" height="595" role="img" aria-labelledby="title desc" font-family="Arial, Noto Sans CJK TC, PingFang TC, Microsoft JhengHei, sans-serif">
+<title id="title">同一條 SQL：Index 前後查詢路徑</title><desc id="desc">同樣的查詢，索引前掃描及排序，索引後定位課程、反向掃描並篩選公開資料。</desc>
+<defs><marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5 0 10Z" fill="#20242a"/></marker></defs>
+<rect x="0" y="0" width="820" height="595" fill="#fff" stroke="none" stroke-width="1"/>
+<text x="410.0" y="38" font-size="26" text-anchor="middle" fill="#20242a" font-weight="700">同一條 SQL：Index 前後查詢路徑</text>
+<rect x="20" y="55" width="780" height="520" fill="none" stroke="#354252" stroke-width="1.3"/>
+<rect x="383.0" y="73" width="54" height="54" fill="#232F3E" stroke="none" stroke-width="1"/>
+<g transform="translate(383.0,73) scale(1.125)" fill="none" stroke="white" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><rect x="7" y="8" width="34" height="32" rx="2"/><path d="M18 16 11 24 18 32 M30 16 37 24 30 32 M27 15 21 33"/></g>
+<text x="410" y="149" font-size="19" text-anchor="middle" fill="#20242a" font-weight="700">SQL Request</text>
+<text x="410" y="170" font-size="15" text-anchor="middle" fill="#425264" font-weight="400">最新 20 筆公開評論</text>
+<path d="M410 173V186H218V211" fill="none" stroke="#20242a" stroke-width="2" stroke-linejoin="round" marker-end="url(#arrow)"/>
+<path d="M410 173V186H602V211" fill="none" stroke="#20242a" stroke-width="2" stroke-linejoin="round" marker-end="url(#arrow)"/>
+<rect x="43" y="206" width="350" height="323" fill="none" stroke="#DD344C" stroke-width="1.4" stroke-dasharray="6 4"/>
+<rect x="43" y="206" width="162" height="25" fill="#fff" stroke="none" stroke-width="1"/>
+<text x="52" y="224" font-size="15" text-anchor="start" fill="#DD344C" font-weight="700">Before｜無適用索引</text>
+<rect x="191.0" y="247" width="54" height="54" fill="#DD344C" stroke="none" stroke-width="1"/>
+<g transform="translate(191.0,247) scale(1.125)" fill="none" stroke="white" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 7H29L37 15V41H12Z M29 7V15H37 M18 23H31 M18 30H31"/></g>
+<text x="218" y="323" font-size="19" text-anchor="middle" fill="#20242a" font-weight="700">Parallel Seq Scan</text>
+<text x="218" y="344" font-size="15" text-anchor="middle" fill="#425264" font-weight="400">大量掃描</text>
+<path d="M218 345V369" fill="none" stroke="#20242a" stroke-width="2" stroke-linejoin="round" marker-end="url(#arrow)"/>
+<rect x="191.0" y="373" width="54" height="54" fill="#DD344C" stroke="none" stroke-width="1"/>
+<g transform="translate(191.0,373) scale(1.125)" fill="none" stroke="white" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><rect x="10" y="8" width="28" height="32" rx="2"/><path d="M15 24 21 30 33 17"/></g>
+<text x="218" y="449" font-size="19" text-anchor="middle" fill="#20242a" font-weight="700">篩選、排序</text>
+<text x="218" y="470" font-size="15" text-anchor="middle" fill="#425264" font-weight="400">Gather Merge</text>
+<rect x="64" y="478" width="308" height="36" fill="#fff" stroke="#DD344C" stroke-width="1"/>
+<text x="218" y="502" font-size="19" text-anchor="middle" fill="#DD344C" font-weight="700">平均 11,844.397 ms</text>
+<rect x="427" y="206" width="350" height="323" fill="none" stroke="#3B8B28" stroke-width="1.4" stroke-dasharray="6 4"/>
+<rect x="427" y="206" width="222" height="25" fill="#fff" stroke="none" stroke-width="1"/>
+<text x="436" y="224" font-size="15" text-anchor="start" fill="#3B8B28" font-weight="700">After｜B-tree 複合索引</text>
+<rect x="575.0" y="247" width="54" height="54" fill="#2778B5" stroke="none" stroke-width="1"/>
+<g transform="translate(575.0,247) scale(1.125)" fill="none" stroke="white" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 7H29L37 15V41H12Z M29 7V15H37 M18 23H31 M18 30H31"/></g>
+<text x="602" y="323" font-size="19" text-anchor="middle" fill="#20242a" font-weight="700">Index Scan Backward</text>
+<text x="602" y="344" font-size="15" text-anchor="middle" fill="#425264" font-weight="400">定位 course，往回找最新</text>
+<path d="M602 345V369" fill="none" stroke="#20242a" stroke-width="2" stroke-linejoin="round" marker-end="url(#arrow)"/>
+<rect x="575.0" y="373" width="54" height="54" fill="#3B8B28" stroke="none" stroke-width="1"/>
+<g transform="translate(575.0,373) scale(1.125)" fill="none" stroke="white" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><rect x="10" y="8" width="28" height="32" rx="2"/><path d="M15 24 21 30 33 17"/></g>
+<text x="602" y="449" font-size="19" text-anchor="middle" fill="#20242a" font-weight="700">篩選 status</text>
+<text x="602" y="470" font-size="15" text-anchor="middle" fill="#425264" font-weight="400">找到 20 筆便停止</text>
+<rect x="448" y="478" width="308" height="36" fill="#fff" stroke="#3B8B28" stroke-width="1"/>
+<text x="602" y="502" font-size="19" text-anchor="middle" fill="#3B8B28" font-weight="700">平均 1.357 ms</text>
+<text x="410" y="560" font-size="15" text-anchor="middle" fill="#20242a" font-weight="400">pgbench 平均延遲；固定查詢與實驗環境，不代表全站效能。</text>
+</svg>

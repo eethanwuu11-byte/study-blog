@@ -38,6 +38,10 @@ date: 2026-12-17
 - Google Cloud
 - [[SAA和ACE差在哪|SAA 和 ACE 差在哪]] <a class="minute-badge" href="https://eethanwuu11-byte.github.io/study-blog/static/minute/cert.mp4" target="_blank" rel="noopener" aria-label="播放一分鐘影片，SAA 和 ACE，先學哪一個？">1 分鐘影片</a>
 
+- [[aws-rds-pitr|AWS RDS 災難復原：救回 1,000,003 筆評論]]
+- [[aws-a06-availability|AWS A06 課程網站：從 CloudFormation 到高可用設計]]
+- [[aws-rds-postgresql-optimization|PostgreSQL 百萬筆評論：最小權限、索引與鎖定排查]]
+
 ## 04｜DevOps
 
 - [[git-merge-conflict|Git 合併衝突｜存檔後，為什麼還要 git add？]] <a class="minute-badge" href="https://eethanwuu11-byte.github.io/study-blog/static/minute/git.mp4" target="_blank" rel="noopener" aria-label="播放一分鐘影片，解完衝突，為什麼還要 git add？">1 分鐘影片</a>

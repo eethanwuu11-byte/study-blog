@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 820 535" width="820" height="535" role="img" aria-labelledby="title desc" font-family="Arial, Noto Sans CJK TC, PingFang TC, Microsoft JhengHei, sans-serif">
+<title id="title">PostgreSQL｜交易鎖定與解除</title><desc id="desc">A 持有鎖，B 等待，C 診斷，隔離實驗在授權範圍內解除阻塞並回滾。</desc>
+<defs><marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5 0 10Z" fill="#20242a"/></marker></defs>
+<rect x="0" y="0" width="820" height="535" fill="#fff" stroke="none" stroke-width="1"/>
+<text x="410.0" y="38" font-size="26" text-anchor="middle" fill="#20242a" font-weight="700">PostgreSQL｜交易鎖定與解除</text>
+<rect x="20" y="55" width="780" height="460" fill="none" stroke="#354252" stroke-width="1.3"/>
+<rect x="36" y="74" width="748" height="188" fill="none" stroke="#2778B5" stroke-width="1.4"/>
+<rect x="36" y="74" width="118" height="25" fill="#fff" stroke="none" stroke-width="1"/>
+<text x="45" y="92" font-size="15" text-anchor="start" fill="#2778B5" font-weight="700">01｜阻塞發生</text>
+<path d="M171 142H379" fill="none" stroke="#20242a" stroke-width="2" stroke-linejoin="round" marker-end="url(#arrow)"/>
+<path d="M441 142H649" fill="none" stroke="#20242a" stroke-width="2" stroke-linejoin="round" marker-end="url(#arrow)"/>
+<rect x="113.0" y="115" width="54" height="54" fill="#8C4FFF" stroke="none" stroke-width="1"/>
+<g transform="translate(113.0,115) scale(1.125)" fill="none" stroke="white" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><rect x="7" y="8" width="34" height="32" rx="2"/><path d="M18 16 11 24 18 32 M30 16 37 24 30 32 M27 15 21 33"/></g>
+<text x="140" y="191" font-size="19" text-anchor="middle" fill="#20242a" font-weight="700">Session A</text>
+<text x="140" y="212" font-size="15" text-anchor="middle" fill="#425264" font-weight="400">持有資料列鎖</text>
+<rect x="383.0" y="115" width="54" height="54" fill="#ED7100" stroke="none" stroke-width="1"/>
+<g transform="translate(383.0,115) scale(1.125)" fill="none" stroke="white" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><circle cx="24" cy="24" r="17"/><path d="M24 12V24L33 29"/></g>
+<text x="410" y="191" font-size="19" text-anchor="middle" fill="#20242a" font-weight="700">Session B</text>
+<text x="410" y="212" font-size="15" text-anchor="middle" fill="#425264" font-weight="400">UPDATE 等待</text>
+<rect x="653.0" y="115" width="54" height="54" fill="#2778B5" stroke="none" stroke-width="1"/>
+<g transform="translate(653.0,115) scale(1.125)" fill="none" stroke="white" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><rect x="10" y="8" width="28" height="32" rx="2"/><path d="M15 24 21 30 33 17"/></g>
+<text x="680" y="191" font-size="19" text-anchor="middle" fill="#20242a" font-weight="700">Session C</text>
+<text x="680" y="212" font-size="15" text-anchor="middle" fill="#425264" font-weight="400">診斷阻塞鏈</text>
+<text x="410" y="239" font-size="16" text-anchor="middle" fill="#20242a" font-weight="400">交易未結束時，競爭同一資料列的寫入必須等待。</text>
+<rect x="36" y="276" width="748" height="208" fill="none" stroke="#3B8B28" stroke-width="1.4" stroke-dasharray="6 4"/>
+<rect x="36" y="276" width="150" height="25" fill="#fff" stroke="none" stroke-width="1"/>
+<text x="45" y="294" font-size="15" text-anchor="start" fill="#3B8B28" font-weight="700">02｜隔離環境解除阻塞</text>
+<path d="M171 343H379" fill="none" stroke="#20242a" stroke-width="2" stroke-linejoin="round" marker-end="url(#arrow)"/>
+<path d="M441 343H649" fill="none" stroke="#20242a" stroke-width="2" stroke-linejoin="round" marker-end="url(#arrow)"/>
+<rect x="113.0" y="316" width="54" height="54" fill="#DD344C" stroke="none" stroke-width="1"/>
+<g transform="translate(113.0,316) scale(1.125)" fill="none" stroke="white" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M24 6 39 12V25C39 33 31 39 24 43 17 39 9 33 9 25V12Z M16 23 22 29 33 18"/></g>
+<text x="140" y="392" font-size="19" text-anchor="middle" fill="#20242a" font-weight="700">終止阻塞連線</text>
+<text x="140" y="413" font-size="15" text-anchor="middle" fill="#425264" font-weight="400">A 未提交交易回滾</text>
+<rect x="383.0" y="316" width="54" height="54" fill="#2778B5" stroke="none" stroke-width="1"/>
+<g transform="translate(383.0,316) scale(1.125)" fill="none" stroke="white" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><rect x="7" y="8" width="34" height="32" rx="2"/><path d="M18 16 11 24 18 32 M30 16 37 24 30 32 M27 15 21 33"/></g>
+<text x="410" y="392" font-size="19" text-anchor="middle" fill="#20242a" font-weight="700">B 恢復 UPDATE</text>
+<text x="410" y="413" font-size="15" text-anchor="middle" fill="#425264" font-weight="400">執行 ROLLBACK</text>
+<rect x="653.0" y="316" width="54" height="54" fill="#3B8B28" stroke="none" stroke-width="1"/>
+<g transform="translate(653.0,316) scale(1.125)" fill="none" stroke="white" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><rect x="10" y="8" width="28" height="32" rx="2"/><path d="M15 24 21 30 33 17"/></g>
+<text x="680" y="392" font-size="19" text-anchor="middle" fill="#20242a" font-weight="700">再驗收</text>
+<text x="680" y="413" font-size="15" text-anchor="middle" fill="#425264" font-weight="400">無阻塞者；資料保留</text>
+<text x="410" y="470" font-size="17" text-anchor="middle" fill="#20242a" font-weight="700">正式服務須先確認交易影響及操作授權。</text>
+</svg>

@@ -42,6 +42,7 @@ date: 2026-12-17
 - [[aws-a06-availability|AWS A06 課程網站：從 CloudFormation 到高可用設計]]
 - [[aws-rds-postgresql-optimization|PostgreSQL 百萬筆評論：最小權限、索引與鎖定排查]]
 - [[aws-reviews|高併發評論網站｜看照片、看評論、按愛心分別怎麼走？]]
+- [[aws-serverless|Serverless 評論網站｜Lambda 和 Fargate 怎麼選？]]
 
 ## 04｜DevOps
 

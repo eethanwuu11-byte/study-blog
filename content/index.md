@@ -43,6 +43,7 @@ date: 2026-12-17
 - [[aws-rds-postgresql-optimization|PostgreSQL 百萬筆評論：最小權限、索引與鎖定排查]]
 - [[aws-reviews|高併發評論網站｜看照片、看評論、按愛心分別怎麼走？]]
 - [[aws-serverless|Serverless 評論網站｜Lambda 和 Fargate 怎麼選？]]
+- [[aws-reviews-deployment|評論網站實戰｜ECS 部署、微服務分流與混合雲斷線處理]]
 
 ## 04｜DevOps
 

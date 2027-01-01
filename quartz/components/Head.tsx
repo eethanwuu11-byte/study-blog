@@ -76,6 +76,9 @@ export default (() => {
           </>
         )}
         <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+        {cfg.pageTitle === "Ethan｜Engineering Notebook" && (
+          <script src={joinSegments(baseDir, "static/notebook-layout.js")} defer data-spa-preserve="true" />
+        )}
 
         <meta property="og:site_name" content={cfg.pageTitle} />
         <meta property="og:title" content={title} />

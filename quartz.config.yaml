@@ -1,12 +1,12 @@
 # yaml-language-server: $schema=./quartz/plugins/quartz-plugins.schema.json
 configuration:
-  pageTitle: Quartz 5
+  pageTitle: Ethan｜Engineering Notebook
   pageTitleSuffix: ""
   enableSPA: true
   enablePopovers: true
   analytics:
     provider: plausible
-  locale: en-US
+  locale: zh-TW
   baseUrl: eethanwuu11-byte.github.io/study-blog
   ignorePatterns:
     - private
@@ -16,18 +16,24 @@ configuration:
     fontOrigin: googleFonts
     cdnCaching: true
     typography:
-      header: Schibsted Grotesk
-      body: Source Sans Pro
+      header:
+        name: Inter
+        weights: [400, 500, 600, 700]
+        includeItalic: false
+      body:
+        name: Noto Sans TC
+        weights: [400, 500, 600, 700]
+        includeItalic: false
       code: IBM Plex Mono
     colors:
       lightMode:
-        light: "#faf8f8"
+        light: "#ffffff"
         lightgray: "#e5e5e5"
         gray: "#727272"
-        darkgray: "#4e4e4e"
-        dark: "#2b2b2b"
-        secondary: "#284b63"
-        tertiary: "#587971"
+        darkgray: "#303846"
+        dark: "#172235"
+        secondary: "#254e73"
+        tertiary: "#24716c"
         highlight: rgba(143, 159, 169, 0.15)
         textHighlight: "#fff23688"
       darkMode:
@@ -143,7 +149,7 @@ plugins:
   - source: "@quartz-community/tag-page"
     enabled: true
   - source: "@quartz-community/explorer"
-    enabled: true
+    enabled: false
     layout:
       position: left
       priority: 50
@@ -151,7 +157,7 @@ plugins:
     enabled: true
     layout:
       position: right
-      priority: 10
+      priority: 40
   - source: "@quartz-community/search"
     enabled: true
     layout:
@@ -176,7 +182,7 @@ plugins:
       position: beforeBody
       priority: 20
   - source: "@quartz-community/tag-list"
-    enabled: false
+    enabled: true
     layout:
       position: beforeBody
       priority: 30
@@ -215,8 +221,7 @@ plugins:
     enabled: true
     options:
       links:
-        GitHub: https://github.com/jackyzha0/quartz
-        Discord Community: https://discord.gg/cRFFHYye7t
+        GitHub: https://github.com/eethanwuu11-byte/study-blog
     layout:
       position: footer
       priority: 50
@@ -235,7 +240,7 @@ plugins:
     options: {}
     order: 50
   - source: "@quartz-community/note-properties"
-    enabled: true
+    enabled: false
     options:
       includeAll: false
       includedProperties:
@@ -250,6 +255,9 @@ plugins:
       priority: 15
       display: all
 layout:
+  sidebars:
+    left: scroll
+    right: scroll
   groups:
     toolbar:
       priority: 35

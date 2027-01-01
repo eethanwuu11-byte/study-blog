@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 192 88" shape-rendering="crispEdges" role="img" aria-label="復古像素風的雲端工程冒險場景">
+  <path fill="#152c49" d="M0 0h192v88H0z"/>
+  <path fill="#244a68" d="M0 54h192v24H0z"/>
+  <path fill="#38617b" d="M0 55h22v-5h10v-8h11v-8h8v9h10v9h12v8h20v-3h14v-8h12v-9h10v-6h9v10h12v10h15v7h16v17H0z"/>
+  <path fill="#5a8b8c" d="M0 67h25v-5h17v-5h12v9h22v6h30v-5h13v-7h14v4h16v8h43v8H0z"/>
+  <path fill="#abd7d1" d="M12 13h14v-4h12v4h7v6H12zm105 1h11v-4h16v5h10v5h-37z"/>
+  <path fill="#f4cf79" d="M166 7h13v5h5v13h-5v5h-13v-5h-5V12h5z"/>
+  <path fill="#f4e1ae" d="M8 37h2v2H8zm49-21h2v2h-2zm41-7h2v2h-2zm58 27h2v2h-2zm30 8h2v2h-2z"/>
+  <!-- Ground -->
+  <path fill="#8bb65b" d="M0 75h192v5H0z"/><path fill="#526b46" d="M0 80h192v8H0z"/>
+  <path fill="#69844a" d="M5 83h11v2H5zm27 2h17v2H32zm55-2h13v2H87zm41 2h17v2h-17zm33-2h15v2h-15z"/>
+  <!-- Server rack -->
+  <path fill="#101c32" d="M22 31h36v44H22z"/>
+  <path fill="#b1bfc0" d="M25 34h30v39H25z"/>
+  <path fill="#334962" d="M28 37h24v10H28zm0 13h24v10H28zm0 13h24v8H28z"/>
+  <path fill="#7bd88f" d="M31 40h3v3h-3zm0 13h3v3h-3zm0 13h3v3h-3z"/>
+  <path fill="#f4cf79" d="M36 40h3v3h-3zm0 13h3v3h-3zm0 13h3v3h-3z"/>
+  <path fill="#839da6" d="M43 40h6v3h-6zm0 13h6v3h-6zm0 13h6v3h-6z"/>
+  <!-- Data path -->
+  <path fill="#e9d7a5" d="M59 52h21v3H59zm18 3h3v12h-3zm3 9h28v3H80zm25-3h3v3h-3zm3-3h3v3h-3z"/>
+  <!-- Terminal -->
+  <path fill="#101c32" d="M111 37h43v30h-43zm10 30h24v7h-24z"/>
+  <path fill="#bdc7bc" d="M114 40h37v24h-37z"/>
+  <path fill="#284963" d="M117 43h31v18h-31z"/>
+  <path fill="#7bd88f" d="M121 47h3v3h-3zm3 3h3v3h-3zm-3 3h3v3h-3zm8 0h11v3h-11z"/>
+  <path fill="#8ea8ad" d="M125 67h16v4h-16z"/>
+  <!-- Tiny flag -->
+  <path fill="#e9d7a5" d="M171 47h3v28h-3z"/>
+  <path fill="#c76c48" d="M174 47h14v10h-14z"/>
+  <path fill="#f4cf79" d="M174 47h3v10h-3z"/>
+</svg>

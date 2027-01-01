@@ -1,6 +1,8 @@
 ---
 title: "評論網站實戰｜ECS 部署、微服務分流與混合雲斷線處理"
 date: 2027-01-01
+description: "以評論網站為例，拆解 ECS/Fargate 部署、ALB 微服務分流及混合雲斷線處理。"
+tags: [AWS, ECS, Fargate, DevOps, Networking]
 ---
 
 ## 評論網站 ①｜新版怎麼上線？按愛心時誰在工作？

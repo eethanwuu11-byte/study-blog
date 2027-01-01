@@ -1,6 +1,8 @@
 ---
 title: "Serverless 評論網站｜按一次愛心，Lambda 和 Fargate 各怎麼跑？"
 date: 2027-01-01
+description: "比較 API Gateway、Lambda 與 ALB、ECS Fargate 的請求處理方式。"
+tags: [AWS, Lambda, ECS, Serverless]
 ---
 
 ## Serverless 對照 ①　API Gateway ＋ Lambda

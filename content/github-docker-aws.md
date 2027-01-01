@@ -1,6 +1,8 @@
 ---
 title: "從 GitHub 到 AWS 的 Docker 部署"
 date: 2026-12-31
+description: "以架構圖說明 GitHub Actions、Docker Hub、EC2 與 AWS 服務的部署關係。"
+tags: [AWS, Docker, DevOps, CI-CD]
 ---
 
 GitHub 管程式碼，Docker Hub 管映像檔，EC2 負責執行，AWS 負責提供網路、儲存、資料庫與監控。

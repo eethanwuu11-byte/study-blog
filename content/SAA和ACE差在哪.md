@@ -2,6 +2,7 @@
 title: "SAA 和 ACE 差在哪：我的讀後筆記"
 date: 2026-12-16
 tags: [雲端證照, AWS, GoogleCloud]
+description: "比較 AWS SAA 與 Google Cloud ACE 的能力重點與學習順序。"
 ---
 
 ## 一、學了什麼
